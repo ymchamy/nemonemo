@@ -1,12 +1,16 @@
 package com.example.myapplication
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 
 import android.os.Bundle
@@ -37,6 +41,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,12 +50,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.data.remote.sendUrlToServer
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
+import java.io.IOException
+
+import java.net.SocketTimeoutException
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -124,8 +135,19 @@ fun MainScreen() {
     var qrScanRequestId by rememberSaveable {
         mutableStateOf(0)
     }
-
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val localNetworkPermissionLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            message = if (granted) {
+                "권한이 허용되었습니다. URL 전송을 다시 눌러주세요."
+            } else {
+                "PC 서버에 연결하려면 로컬 네트워크 권한이 필요합니다."
+            }
+        }
 
     //직접 입력한 URL과 QR에서 읽은 URL 중 검사할 대상을 선택
     val urlToCheck = when (inputSource) {
@@ -245,6 +267,7 @@ fun MainScreen() {
             // URL 입력란
             OutlinedTextField(
                 value = urlInput,
+                enabled = !isChecking,
                 onValueChange = { newValue ->
                     inputSource = InputSource.MANUAL
                     urlInput = newValue
@@ -290,6 +313,7 @@ fun MainScreen() {
                         )
                     )
                 },
+                enabled = !isChecking,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -324,35 +348,81 @@ fun MainScreen() {
                 Text("QR에서 주소를 읽고 있습니다.")
             }
 
-            // 검사 버튼
+            // 검사 버튼(URL 전송 버튼)
             Button(
-                onClick = {
+                onClick = sendClick@{
+                    // 버튼 상태가 화면에 반영되기 전의 연속 클릭도 방지합니다.
+                    if (isChecking || isExtracting) {
+                        return@sendClick
+                    }
+
                     focusManager.clearFocus()
                     urlError = null
                     message = null
 
+                    // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
 
                     when {
                         candidate.isBlank() -> {
-                            urlError = "검사할 URL을 입력하거나 QR 이미지를 선택하세요."
+                            urlError = "전송할 URL을 입력하거나 QR 이미지를 선택하세요."
                         }
 
                         !isBasicHttpUrl(candidate) -> {
                             urlError = "http:// 또는 https://로 시작하는 주소를 입력하세요."
                         }
 
+                        Build.VERSION.SDK_INT >= 37 &&
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.ACCESS_LOCAL_NETWORK
+                            ) != PackageManager.PERMISSION_GRANTED -> {
+                            localNetworkPermissionLauncher.launch(
+                                Manifest.permission.ACCESS_LOCAL_NETWORK
+                            )
+                        }
+
                         else -> {
-                            //서버 요청에 candidate 전달
+                            isChecking = true
+
+                            scope.launch {
+                                try {
+                                    val receipt = sendUrlToServer(candidate)
+
+                                    message =
+                                        "${receipt.message}\n수신 URL: ${receipt.url}"
+
+                                } catch (e: CancellationException) {
+                                    // 화면 종료 등에 따른 취소는 오류로 표시하지 않습니다.
+                                    throw e
+
+                                } catch (e: SocketTimeoutException) {
+                                    message = "서버 응답 시간이 초과되었습니다."
+
+                                } catch (e: IOException) {
+                                    message = e.message
+                                        ?: "서버와 통신하지 못했습니다."
+
+                                } catch (e: Exception) {
+                                    message = "서버 응답을 처리하지 못했습니다."
+
+                                } finally {
+                                    isChecking = false
+                                }
+                            }
                         }
                     }
-
-
                 },
                 enabled = !isExtracting && !isChecking,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (isChecking) "검사 중…" else "검사하기")
+                Text(
+                    text = if (isChecking) {
+                        "전송 중…"
+                    } else {
+                        "URL 전송"
+                    }
+                )
             }
 
             // 입력 확인 메시지
@@ -364,7 +434,7 @@ fun MainScreen() {
             }
 
             Text(
-                text = "현재는 입력 확인까지만 동작합니다.",
+                text = "현재는 URL 전송과 서버 수신만 확인합니다.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
