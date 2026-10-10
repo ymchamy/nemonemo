@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.data.remote.UrlReceipt
 import com.example.myapplication.data.remote.sendUrlToServer
 
 import kotlinx.coroutines.CancellationException
@@ -348,7 +349,7 @@ fun MainScreen() {
                 Text("QR에서 주소를 읽고 있습니다.")
             }
 
-            // 검사 버튼(URL 전송 버튼)
+            // URL 검사 버튼
             Button(
                 onClick = sendClick@{
                     // 버튼 상태가 화면에 반영되기 전의 연속 클릭도 방지합니다.
@@ -365,7 +366,7 @@ fun MainScreen() {
 
                     when {
                         candidate.isBlank() -> {
-                            urlError = "전송할 URL을 입력하거나 QR 이미지를 선택하세요."
+                            urlError = "검사할 URL을 입력하거나 QR 이미지를 선택하세요."
                         }
 
                         !isBasicHttpUrl(candidate) -> {
@@ -389,8 +390,22 @@ fun MainScreen() {
                                 try {
                                     val receipt = sendUrlToServer(candidate)
 
-                                    message =
-                                        "${receipt.message}\n수신 URL: ${receipt.url}"
+                                    message = when (receipt) {
+                                        is UrlReceipt.Received ->
+                                            "${receipt.message}\n" +
+                                                "아직 URL 검사는 수행되지 않았습니다.\n" +
+                                                "URL: ${receipt.url}"
+
+                                        is UrlReceipt.Scanned -> {
+                                            val resultOrigin =
+                                                if (receipt.cached) "저장된 검사 결과" else "새 검사 결과"
+
+                                            "${receipt.message}\n" +
+                                                "$resultOrigin\n" +
+                                                "검사 시각: ${receipt.checkedAt}\n" +
+                                                "URL: ${receipt.url}"
+                                        }
+                                    }
 
                                 } catch (e: CancellationException) {
                                     // 화면 종료 등에 따른 취소는 오류로 표시하지 않습니다.
@@ -418,9 +433,9 @@ fun MainScreen() {
             ) {
                 Text(
                     text = if (isChecking) {
-                        "전송 중…"
+                        "검사 중…"
                     } else {
-                        "URL 전송"
+                        "URL 검사"
                     }
                 )
             }

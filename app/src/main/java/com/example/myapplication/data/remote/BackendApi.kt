@@ -11,10 +11,52 @@ import java.net.URL
 // Android 에뮬레이터에서 개발 PC의 Flask 서버에 접근하는 주소입니다.
 private const val SERVER_BASE_URL = "http://10.0.2.2:5000"
 
-data class UrlReceipt(
-    val url: String,
+sealed interface UrlReceipt {
+    val url: String
     val message: String
-)
+
+    data class Received(
+        override val url: String,
+        override val message: String
+    ) : UrlReceipt
+
+    data class Scanned(
+        override val url: String,
+        override val message: String,
+        val isMalicious: Boolean,
+        val cached: Boolean,
+        val checkedAt: String
+    ) : UrlReceipt
+}
+
+private fun JSONObject.requireText(name: String): String =
+    (opt(name) as? String)?.takeIf { it.isNotBlank() }
+        ?: throw JSONException("응답에 올바른 $name 값이 없습니다.")
+
+private fun JSONObject.requireBoolean(name: String): Boolean =
+    opt(name) as? Boolean
+        ?: throw JSONException("응답에 올바른 $name 값이 없습니다.")
+
+internal fun parseUrlReceipt(responseJson: JSONObject): UrlReceipt {
+    try {
+        val url = responseJson.requireText("url")
+        val message = responseJson.requireText("message")
+
+        return when (responseJson.optString("status")) {
+            "RECEIVED" -> UrlReceipt.Received(url, message)
+            "SCANNED" -> UrlReceipt.Scanned(
+                url = url,
+                message = message,
+                isMalicious = responseJson.requireBoolean("is_malicious"),
+                cached = responseJson.requireBoolean("cached"),
+                checkedAt = responseJson.requireText("checked_at")
+            )
+            else -> throw IOException("서버의 응답 상태를 읽지 못했습니다.")
+        }
+    } catch (error: JSONException) {
+        throw IOException("서버의 응답 형식이 올바르지 않습니다.", error)
+    }
+}
 
 suspend fun sendUrlToServer(url: String): UrlReceipt =
     withContext(Dispatchers.IO) {
@@ -72,17 +114,11 @@ suspend fun sendUrlToServer(url: String): UrlReceipt =
                 throw IOException(errorMessage)
             }
 
-            if (
-                responseJson == null ||
-                responseJson.optString("status") != "RECEIVED"
-            ) {
-                throw IOException("서버의 수신 확인 응답을 읽지 못했습니다.")
+            if (responseJson == null) {
+                throw IOException("서버의 응답을 읽지 못했습니다.")
             }
 
-            UrlReceipt(
-                url = responseJson.getString("url"),
-                message = responseJson.getString("message")
-            )
+            parseUrlReceipt(responseJson)
         } finally {
             connection.disconnect()
         }

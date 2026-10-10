@@ -1,6 +1,8 @@
 from urllib.parse import urlsplit
-
 from flask import Flask, jsonify, request
+from mysql.connector import Error as MySQLError
+from reputation import check_url
+from scanner import ScanUnavailable
 
 
 app = Flask(__name__)
@@ -24,7 +26,7 @@ def validate_url_format(value):
         raise ValueError("URL이 비어 있습니다.")
 
     # 입력 길이 제한
-    if len(url) > 8192:
+    if len(url) > 2048:
         raise ValueError("URL이 너무 깁니다.")
 
     if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url):
@@ -72,11 +74,22 @@ def receive_url():
     except ValueError as error:
         return error_response(str(error))
 
-    #URL 수신 여부를 터미널에서 확인하기 위한 프린트문
-    print(f"[수신 URL] {url}", flush=True)
+    # TODO: 검사 기능 연결 후 아래 코드로 교체
+    #
+    # try:
+    #     result = check_url(url)
+    # except ScanUnavailable as error:
+    #     return error_response(str(error), 503)
+    # except MySQLError:
+    #     app.logger.exception("URL 검사 DB 처리 실패")
+    #     return error_response(
+    #         "DB 처리 중 오류가 발생했습니다.",
+    #         503,
+    #     )
+    #
+    # return jsonify(result)
 
-    # 나중에 이 위치에 검사 API 호출을 추가
-
+    # 검사 기능이 연결되기 전 임시 응답
     return jsonify({
         "status": "RECEIVED",
         "url": url,
