@@ -143,7 +143,7 @@ fun MainScreen() {
             contract = ActivityResultContracts.RequestPermission()
         ) { granted ->
             message = if (granted) {
-                "권한이 허용되었습니다. URL 전송을 다시 눌러주세요."
+                "권한이 허용되었습니다. URL 검사를 다시 눌러주세요."
             } else {
                 "PC 서버에 연결하려면 로컬 네트워크 권한이 필요합니다."
             }
@@ -348,7 +348,7 @@ fun MainScreen() {
                 Text("QR에서 주소를 읽고 있습니다.")
             }
 
-            // 검사 버튼(URL 전송 버튼)
+            // URL 검사 버튼
             Button(
                 onClick = sendClick@{
                     // 버튼 상태가 화면에 반영되기 전의 연속 클릭도 방지합니다.
@@ -390,14 +390,14 @@ fun MainScreen() {
                                     val receipt = sendUrlToServer(candidate)
 
                                     message =
-                                        "${receipt.message}\n수신 URL: ${receipt.url}"
+                                        "${receipt.message}\n검사 URL: ${receipt.url}"
 
                                 } catch (e: CancellationException) {
                                     // 화면 종료 등에 따른 취소는 오류로 표시하지 않습니다.
                                     throw e
 
                                 } catch (e: SocketTimeoutException) {
-                                    message = "서버 응답 시간이 초과되었습니다."
+                                    message = "서버 응답 시간이 초과되었습니다. 결과는 확인되지 않았습니다."
 
                                 } catch (e: IOException) {
                                     message = e.message
@@ -418,9 +418,9 @@ fun MainScreen() {
             ) {
                 Text(
                     text = if (isChecking) {
-                        "전송 중…"
+                        "검사 중…"
                     } else {
-                        "URL 전송"
+                        "URL 검사"
                     }
                 )
             }
@@ -434,7 +434,7 @@ fun MainScreen() {
             }
 
             Text(
-                text = "현재는 URL 전송과 서버 수신만 확인합니다.",
+                text = "위험 신호 미탐지는 안전을 보장하지 않습니다. 일부 검사가 실패하면 확인 불가로 표시됩니다.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

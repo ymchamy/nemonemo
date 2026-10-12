@@ -1,6 +1,8 @@
+import json
 from urllib.parse import urlsplit
-
 from flask import Flask, jsonify, request
+from concurrent.futures import ThreadPoolExecutor
+from url_reputation import check
 
 
 app = Flask(__name__)
@@ -59,6 +61,93 @@ def validate_url_format(value):
 def health():
     return jsonify({"status": "ok"})
 
+def run_provider(provider, url):
+    try:
+        data = check(provider, url)
+        # NaN/Infinity가 중첩된 결과도 정상 JSON 응답에 포함하지 않습니다.
+        json.dumps(data, allow_nan=False)
+        return {
+            "status": "OK",
+            "data": data,
+        }
+    except (RuntimeError, ValueError):
+        # 키, 인증 헤더, 업체 응답 원문은 기록하지 않습니다.
+        app.logger.warning(
+            "URL scan failed: provider=%s",
+            provider,
+        )
+        return {
+            "status": "ERROR",
+            "message": "검사 결과 확인 불가",
+        }
+
+
+def flag_text(value):
+    if value is True:
+        return "탐지"
+    if value is False:
+        return "미탐지"
+    return "미확인"
+
+
+def build_scan_message(results, complete):
+    lines = [
+        "검사 완료"
+        if complete
+        else "일부 검사만 완료되었습니다."
+    ]
+
+    linkshield = results["linkshield"]
+
+    if linkshield["status"] == "OK":
+        data = linkshield["data"]
+
+        lines.append(
+            f"LinkShield 위험 점수: {data['risk_score']}"
+        )
+        lines.append(
+            f"도메인 {flag_text(data.get('domain_flagged'))} / "
+            f"URL {flag_text(data.get('url_flagged'))} / "
+            f"AI {flag_text(data.get('ai_flagged'))}"
+        )
+        lines.append(
+            f"근거: {data.get('reason') or '제공되지 않음'}"
+        )
+    else:
+        lines.append("LinkShield: 검사 결과 확인 불가")
+
+    apivoid = results["apivoid"]
+
+    if apivoid["status"] == "OK":
+        data = apivoid["data"]
+        detections = data.get("detections")
+
+        detections_text = (
+            "미확인"
+            if detections is None
+            else str(detections)
+        )
+
+        lines.append(
+            f"APIVoid 위험 점수: {data['risk_score']}"
+        )
+        lines.append(
+            f"도메인 탐지 엔진 수: {detections_text}"
+        )
+        lines.append(
+            f"피싱 규칙: "
+            f"{flag_text(data.get('is_phishing_heuristic'))}"
+        )
+
+        if data.get("is_url_accessible") is not True:
+            lines.append(
+                "대상 페이지 접근 여부를 확인하지 못했습니다."
+            )
+    else:
+        lines.append("APIVoid: 검사 결과 확인 불가")
+
+    return "\n".join(lines)
+
 
 @app.post("/api/v1/scans")
 def receive_url():
@@ -72,15 +161,47 @@ def receive_url():
     except ValueError as error:
         return error_response(str(error))
 
-    #URL 수신 여부를 터미널에서 확인하기 위한 프린트문
-    print(f"[수신 URL] {url}", flush=True)
+    providers = ("linkshield", "apivoid")
 
-    # 나중에 이 위치에 검사 API 호출을 추가
+    # 서로 다른 두 검사 서비스를 동시에 호출합니다.
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = {
+            provider: executor.submit(
+                run_provider,
+                provider,
+                url,
+            )
+            for provider in providers
+        }
+
+        results = {
+            provider: future.result()
+            for provider, future in futures.items()
+        }
+
+    success_count = sum(
+        item["status"] == "OK"
+        for item in results.values()
+    )
+
+    if success_count == 0:
+        return jsonify({
+            "status": "ERROR",
+            "url": url,
+            "message": (
+                "두 서비스 모두 검사 결과를 "
+                "확인하지 못했습니다."
+            ),
+            "results": results,
+        }), 502
+
+    complete = success_count == len(providers)
 
     return jsonify({
-        "status": "RECEIVED",
+        "status": "COMPLETED" if complete else "PARTIAL",
         "url": url,
-        "message": "서버가 URL을 받았습니다.",
+        "message": build_scan_message(results, complete),
+        "results": results,
     })
 
 
