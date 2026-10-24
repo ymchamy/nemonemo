@@ -146,6 +146,22 @@ def build_scan_message(results, complete):
     else:
         lines.append("APIVoid: 검사 결과 확인 불가")
 
+    webrisk = results["webrisk"]
+    if webrisk["status"] == "OK":
+        data = webrisk["data"]
+        if data["threat_detected"]:
+            labels = {
+                "MALWARE": "악성코드",
+                "SOCIAL_ENGINEERING": "피싱·사회공학",
+                "UNWANTED_SOFTWARE": "원치 않는 소프트웨어",
+            }
+            threats = ", ".join(labels.get(item, item) for item in data["threat_types"])
+            lines.append(f"Google Web Risk: 위협 탐지 ({threats})")
+        else:
+            lines.append("Google Web Risk: 위협 목록에서 미탐지 (안전을 보장하지 않음)")
+    else:
+        lines.append("Google Web Risk: 검사 결과 확인 불가")
+
     return "\n".join(lines)
 
 
@@ -161,10 +177,10 @@ def receive_url():
     except ValueError as error:
         return error_response(str(error))
 
-    providers = ("linkshield", "apivoid")
+    providers = ("linkshield", "apivoid", "webrisk")
 
-    # 서로 다른 두 검사 서비스를 동시에 호출합니다.
-    with ThreadPoolExecutor(max_workers=2) as executor:
+    # 서로 다른 검사 서비스를 동시에 호출합니다.
+    with ThreadPoolExecutor(max_workers=len(providers)) as executor:
         futures = {
             provider: executor.submit(
                 run_provider,
@@ -189,7 +205,7 @@ def receive_url():
             "status": "ERROR",
             "url": url,
             "message": (
-                "두 서비스 모두 검사 결과를 "
+                "모든 서비스에서 검사 결과를 "
                 "확인하지 못했습니다."
             ),
             "results": results,

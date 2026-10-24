@@ -34,10 +34,11 @@ class ScanResponseTests(unittest.TestCase):
         )
 
     def scan(self, responses):
+        responses = {"webrisk": {"threat_detected": False, "threat_types": []}, **responses}
         with patch.object(
             backend_app,
             "check",
-            side_effect=lambda provider, url: responses[provider],
+            side_effect=lambda provider, url: self.provider_result(responses[provider]),
         ) as provider_check:
             response = self.client.post(
                 "/api/v1/scans", json={"url": "https://example.com/"}
@@ -46,11 +47,18 @@ class ScanResponseTests(unittest.TestCase):
             [
                 call("linkshield", "https://example.com/"),
                 call("apivoid", "https://example.com/"),
+                call("webrisk", "https://example.com/"),
             ],
             any_order=True,
         )
-        self.assertEqual(provider_check.call_count, 2)
+        self.assertEqual(provider_check.call_count, 3)
         return response, self.strict_json(response)
+
+    @staticmethod
+    def provider_result(value):
+        if isinstance(value, Exception):
+            raise value
+        return value
 
     def test_valid_results_remain_complete(self):
         responses = {
@@ -60,6 +68,7 @@ class ScanResponseTests(unittest.TestCase):
         response, body = self.scan(responses)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(body["status"], "COMPLETED")
+        self.assertIn("Google Web Risk: 위협 목록에서 미탐지", body["message"])
         for provider, data in responses.items():
             self.assertEqual(body["results"][provider], {"status": "OK", "data": data})
 
@@ -83,17 +92,44 @@ class ScanResponseTests(unittest.TestCase):
                         self.assertNotIn("data", body["results"][provider])
                         self.assertEqual(body["results"][other]["data"], valid)
 
-    def test_both_non_finite_results_return_error(self):
+    def test_all_failed_results_return_error(self):
         with self.assertLogs(backend_app.app.logger, level="WARNING"):
             response, body = self.scan({
                 "linkshield": {"risk_score": float("nan")},
                 "apivoid": {"risk_score": 10, "details": [float("inf")]},
+                "webrisk": RuntimeError("Google unavailable"),
             })
         self.assertEqual(response.status_code, 502)
         self.assertEqual(body["status"], "ERROR")
         for result in body["results"].values():
             self.assertEqual(result["status"], "ERROR")
             self.assertNotIn("data", result)
+
+    def test_webrisk_failure_keeps_existing_results(self):
+        with self.assertLogs(backend_app.app.logger, level="WARNING"):
+            response, body = self.scan({
+                "linkshield": {"risk_score": 0},
+                "apivoid": {"risk_score": 0},
+                "webrisk": RuntimeError("missing key"),
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["status"], "PARTIAL")
+        self.assertEqual(body["results"]["webrisk"]["status"], "ERROR")
+        self.assertIn("Google Web Risk: 검사 결과 확인 불가", body["message"])
+
+    def test_webrisk_detection_is_displayed_even_when_others_fail(self):
+        with self.assertLogs(backend_app.app.logger, level="WARNING"):
+            response, body = self.scan({
+                "linkshield": RuntimeError("unavailable"),
+                "apivoid": RuntimeError("unavailable"),
+                "webrisk": {
+                    "threat_detected": True,
+                    "threat_types": ["MALWARE", "SOCIAL_ENGINEERING"],
+                },
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["status"], "PARTIAL")
+        self.assertIn("Google Web Risk: 위협 탐지 (악성코드, 피싱·사회공학)", body["message"])
 
     def test_invalid_input_never_calls_a_provider(self):
         for body in ({}, {"url": ""}, {"url": 123}, {"url": "not-a-url"}, []):

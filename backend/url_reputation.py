@@ -12,6 +12,8 @@ from dotenv import load_dotenv
 # 서버에 이미 설정된 환경 변수는 덮어쓰지 않습니다.
 load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 
+WEB_RISK_THREAT_TYPES = ("MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE")
+
 
 def required_key(name):
     value = os.getenv(name, "").strip()
@@ -28,7 +30,7 @@ def print_safe(value):
     """출력 문자열에 실제 API 키가 포함되면 가립니다."""
     text = json.dumps(value, ensure_ascii=False, indent=2)
 
-    for name in ("LINKSHIELD_API_KEY", "APIVOID_API_KEY"):
+    for name in ("LINKSHIELD_API_KEY", "APIVOID_API_KEY", "GOOGLE_WEB_RISK_API_KEY"):
         secret = os.getenv(name, "").strip()
         if secret:
             text = text.replace(secret, "[REDACTED]")
@@ -88,17 +90,33 @@ def check(action, url=None):
         }
         read_timeout = 90
 
+    elif action == "webrisk":
+        validate_url(url)
+        endpoint = "https://webrisk.googleapis.com/v1/uris:search"
+        headers["X-Goog-Api-Key"] = required_key("GOOGLE_WEB_RISK_API_KEY")
+        read_timeout = 30
+
     else:
         raise ValueError("지원하지 않는 동작입니다.")
 
     try:
-        response = requests.post(
-            endpoint,
-            headers=headers,
-            json=body,
-            timeout=(10, read_timeout),
-            allow_redirects=False,
-        )
+        if action == "webrisk":
+            # 키는 URL에 포함하지 않고, 위협 목록 세 개를 한 요청으로 조회합니다.
+            response = requests.get(
+                endpoint,
+                headers=headers,
+                params={"uri": url, "threatTypes": WEB_RISK_THREAT_TYPES},
+                timeout=(10, read_timeout),
+                allow_redirects=False,
+            )
+        else:
+            response = requests.post(
+                endpoint,
+                headers=headers,
+                json=body,
+                timeout=(10, read_timeout),
+                allow_redirects=False,
+            )
     except requests.Timeout:
         raise RuntimeError(
             "응답 대기 시간이 초과되었습니다. 검사 결과는 미확인입니다. "
@@ -154,6 +172,32 @@ def check(action, url=None):
             "is_url_accessible": checks.get("is_url_accessible"),
         })
 
+    elif action == "webrisk":
+        # 공식 미탐지 응답은 {}입니다. 잘못된 응답을 미탐지로 처리하지 않습니다.
+        if data == {}:
+            threat_types = []
+            expire_time = None
+        else:
+            threat = data.get("threat")
+            if not isinstance(threat, dict):
+                raise RuntimeError("위협 응답 형식이 아닙니다. 검사 결과는 미확인입니다.")
+            threat_types = threat.get("threatTypes")
+            expire_time = threat.get("expireTime")
+            if (
+                not isinstance(threat_types, list)
+                or not threat_types
+                or any(item not in WEB_RISK_THREAT_TYPES for item in threat_types)
+                or not isinstance(expire_time, str)
+                or not expire_time.strip()
+            ):
+                raise RuntimeError("위협 응답 형식이 아닙니다. 검사 결과는 미확인입니다.")
+
+        result.update({
+            "threat_detected": bool(threat_types),
+            "threat_types": threat_types,
+            "expire_time": expire_time,
+        })
+
     else:
         if type(data.get("risk_score")) not in (int, float):
             raise RuntimeError("위험 점수가 없습니다. 검사 결과는 미확인입니다.")
@@ -174,7 +218,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="URL 검사 API 연결 확인")
     parser.add_argument(
         "action",
-        choices=["apivoid-info", "apivoid", "linkshield"],
+        choices=["apivoid-info", "apivoid", "linkshield", "webrisk"],
     )
     parser.add_argument("url", nargs="?")
     args = parser.parse_args()
