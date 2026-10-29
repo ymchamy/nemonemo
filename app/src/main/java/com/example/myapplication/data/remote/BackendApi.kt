@@ -18,7 +18,7 @@ data class UrlReceipt(
 
 suspend fun sendUrlToServer(url: String): UrlReceipt =
     withContext(Dispatchers.IO) {
-        val endpoint = URL("$SERVER_BASE_URL/api/v1/scans")
+        val endpoint = URL("$SERVER_BASE_URL/api/scan")
         val connection = endpoint.openConnection() as HttpURLConnection
 
         try {

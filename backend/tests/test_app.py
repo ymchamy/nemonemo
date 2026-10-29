@@ -7,14 +7,31 @@ import unittest
 from unittest.mock import Mock, call, patch
 
 
-# Load the Flask app without importing the real provider module or its .env.
+# Load the Flask app without importing the real provider module, Celery/Redis, or DNS lookups.
 provider_stub = types.ModuleType("url_reputation")
 provider_stub.check = Mock(side_effect=AssertionError("Use a mocked provider"))
+
+celery_stub = types.ModuleType("celery")
+celery_result_stub = types.ModuleType("celery.result")
+celery_result_stub.AsyncResult = Mock()
+common_stub = types.ModuleType("common")
+celery_app_stub = types.ModuleType("common.celery_app")
+celery_app_stub.app = Mock()
+netguard_stub = types.ModuleType("common.netguard")
+netguard_stub.url_is_public = Mock(return_value=True)
+
 spec = importlib.util.spec_from_file_location(
-    "backend_app_under_test", Path(__file__).with_name("app.py")
+    "backend_app_under_test", Path(__file__).parent.parent / "server" / "app.py"
 )
 backend_app = importlib.util.module_from_spec(spec)
-with patch.dict(sys.modules, {"url_reputation": provider_stub}):
+with patch.dict(sys.modules, {
+    "url_reputation": provider_stub,
+    "celery": celery_stub,
+    "celery.result": celery_result_stub,
+    "common": common_stub,
+    "common.celery_app": celery_app_stub,
+    "common.netguard": netguard_stub,
+}):
     spec.loader.exec_module(backend_app)
 
 
@@ -41,7 +58,7 @@ class ScanResponseTests(unittest.TestCase):
             side_effect=lambda provider, url: self.provider_result(responses[provider]),
         ) as provider_check:
             response = self.client.post(
-                "/api/v1/scans", json={"url": "https://example.com/"}
+                "/api/scan", json={"url": "https://example.com/"}
             )
         provider_check.assert_has_calls(
             [
@@ -134,10 +151,18 @@ class ScanResponseTests(unittest.TestCase):
     def test_invalid_input_never_calls_a_provider(self):
         for body in ({}, {"url": ""}, {"url": 123}, {"url": "not-a-url"}, []):
             with self.subTest(body=body), patch.object(backend_app, "check") as provider_check:
-                response = self.client.post("/api/v1/scans", json=body)
+                response = self.client.post("/api/scan", json=body)
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(self.strict_json(response)["status"], "ERROR")
                 provider_check.assert_not_called()
+
+    def test_private_url_never_calls_a_provider(self):
+        with patch.object(backend_app, "url_is_public", return_value=False), \
+                patch.object(backend_app, "check") as provider_check:
+            response = self.client.post("/api/scan", json={"url": "http://192.168.0.1/"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.strict_json(response)["status"], "ERROR")
+        provider_check.assert_not_called()
 
 
 if __name__ == "__main__":

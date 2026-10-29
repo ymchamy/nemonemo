@@ -1,21 +1,57 @@
+"""Flask API 서버.
+
+- POST /api/scan            1차 검사 (외부 API: LinkShield, APIVoid, Google Web Risk)
+- POST /api/scan/deep       2차 검사 작업 등록 → scan_id 반환
+- GET  /api/scan/<scan_id>  2차 검사 결과 조회
+"""
+import hmac
 import json
-from urllib.parse import urlsplit
-from flask import Flask, jsonify, request
+import os
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse, urlsplit
+
+from celery.result import AsyncResult
+from flask import Flask, abort, jsonify, request
+
+from common.celery_app import app as celery
+from common.netguard import url_is_public
 from url_reputation import check
 
-
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024      # 요청 본문 16KB 제한
+MAX_URL_LEN = 2048
+API_KEY = os.environ.get("API_KEY", "")
 
 
+@app.before_request
+def check_api_key():
+    # API_KEY가 설정돼 있으면 /api/health 외 모든 요청에 X-API-Key 헤더 요구
+    if API_KEY and request.path != "/api/health":
+        given = request.headers.get("X-API-Key", "")
+        if not hmac.compare_digest(given, API_KEY):
+            abort(401)
+
+
+def _validate_url(url):
+    if not isinstance(url, str) or not url or len(url) > MAX_URL_LEN:
+        return "url이 비어 있거나 너무 깁니다"
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return "http/https URL만 허용합니다"
+    if not url_is_public(url):
+        return "내부망·로컬 주소이거나 존재하지 않는 도메인입니다"
+    return None
+
+
+# ---------- 1차 검사 (backend_old/app.py에서 옮김) ----------
+# 앱은 오류일 때 message를 읽으므로 /api/scan은 {"status": "ERROR", "message": ...} 형식을 쓴다.
 def error_response(message, status_code=400):
     return jsonify({
         "status": "ERROR",
         "message": message,
     }), status_code
 
-# URL 형식 검증(추후 URL에 직접 접속하는 부분이 있다면 거기서 별도의 보안요소 추가)
+
 def validate_url_format(value):
     if not isinstance(value, str):
         raise ValueError("url은 문자열이어야 합니다.")
@@ -26,7 +62,7 @@ def validate_url_format(value):
         raise ValueError("URL이 비어 있습니다.")
 
     # 입력 길이 제한
-    if len(url) > 8192:
+    if len(url) > MAX_URL_LEN:
         raise ValueError("URL이 너무 깁니다.")
 
     if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url):
@@ -56,10 +92,6 @@ def validate_url_format(value):
 
     return url
 
-
-@app.get("/health")
-def health():
-    return jsonify({"status": "ok"})
 
 def run_provider(provider, url):
     try:
@@ -165,8 +197,17 @@ def build_scan_message(results, complete):
     return "\n".join(lines)
 
 
-@app.post("/api/v1/scans")
-def receive_url():
+@app.get("/api/health")
+def health():
+    try:
+        celery.backend.client.ping()
+        return jsonify(status="ok", redis="ok")
+    except Exception as e:  # noqa: BLE001
+        return jsonify(status="error", redis=type(e).__name__), 503
+
+
+@app.post("/api/scan")
+def scan_first():
     body = request.get_json(silent=True)
 
     if not isinstance(body, dict):
@@ -176,6 +217,10 @@ def receive_url():
         url = validate_url_format(body.get("url"))
     except ValueError as error:
         return error_response(str(error))
+
+    # 형식 검사 후 내부망·로컬 주소 차단
+    if not url_is_public(url):
+        return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
 
     providers = ("linkshield", "apivoid", "webrisk")
 
@@ -221,14 +266,41 @@ def receive_url():
     })
 
 
+@app.post("/api/scan/deep")
+def scan_deep():
+    data = request.get_json(silent=True) or {}
+    url = data.get("url")
+    if err := _validate_url(url):
+        return jsonify(error=err), 400
+    task = celery.send_task("browser.deep_scan", args=[url])
+    return jsonify(scan_id=task.id, status="queued"), 202
+
+
+@app.get("/api/scan/<scan_id>")
+def scan_result(scan_id):
+    if len(scan_id) > 64:
+        abort(400)
+    res = AsyncResult(scan_id, app=celery)
+    state = res.state  # PENDING / STARTED / SUCCESS / FAILURE
+    if state == "SUCCESS":
+        return jsonify(scan_id=scan_id, status="done", result=res.result)
+    if state == "FAILURE":
+        return jsonify(scan_id=scan_id, status="failed", error=type(res.result).__name__), 500
+    return jsonify(scan_id=scan_id, status=state.lower())
+
+
 @app.errorhandler(413)
 def request_too_large(error):
     return error_response("요청 데이터가 너무 큽니다.", 413)
 
 
-if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=False,
-    )
+# ---------- 개발용: 격리 확인 (DEBUG_ENDPOINTS=1일 때만) ----------
+if os.environ.get("DEBUG_ENDPOINTS") == "1":
+
+    @app.post("/api/debug/sandbox-selftest")
+    def sandbox_selftest():
+        res = celery.send_task("sandbox.selftest")
+        try:
+            return jsonify(res.get(timeout=30))
+        except Exception as e:  # noqa: BLE001
+            return jsonify(error=type(e).__name__), 504

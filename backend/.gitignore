@@ -1,0 +1,6 @@
+.env
+server.env
+__pycache__/
+*.pyc
+models/*
+!models/.gitkeep

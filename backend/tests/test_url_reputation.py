@@ -11,7 +11,7 @@ import requests
 
 # Tests never load real credentials or send network requests.
 spec = importlib.util.spec_from_file_location(
-    "url_reputation_under_test", Path(__file__).with_name("url_reputation.py")
+    "url_reputation_under_test", Path(__file__).parent.parent / "server" / "url_reputation.py"
 )
 provider = importlib.util.module_from_spec(spec)
 with patch("dotenv.load_dotenv"):

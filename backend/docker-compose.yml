@@ -1,0 +1,75 @@
+# 네모네모 2차 검사 서버 구성
+#  - public  : 인터넷 연결 O (flask, redis, worker-browser)
+#  - internal: 외부 차단 (redis, worker-sandbox)  ← internal: true
+services:
+  redis:
+    image: redis:7-alpine
+    # .env에 REDIS_PASSWORD가 없으면 실행 자체를 거부 (비밀번호 없는 redis 방지)
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?.env에 REDIS_PASSWORD를 설정하세요}",
+              "--save", "", "--appendonly", "no"]
+    networks: [public, internal]
+    restart: unless-stopped
+    # ports 없음: PC에서 직접 접근 불가, 컨테이너끼리만 사용
+
+  flask:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    # 외부 API 키(server.env)는 flask에만 전달. worker-sandbox에 들어가지 않게 .env와 분리
+    env_file: [.env, server.env]
+    ports: ["${FLASK_BIND:-127.0.0.1}:5000:5000"]   # 기본은 내 PC에서만 접속
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [redis]
+    networks: [public]
+    restart: unless-stopped
+
+  worker-browser:
+    build:
+      context: .
+      dockerfile: worker_browser/Dockerfile
+    env_file: .env
+    environment:
+      HOME: /tmp
+    volumes:
+      - shared:/shared            # 수집한 JS 저장 (쓰기)
+      - ./models:/models:ro       # 학습된 모델 파일 (읽기 전용)
+    read_only: true
+    tmpfs: ["/tmp:size=512m"]
+    shm_size: "1gb"               # Chromium 공유 메모리
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    pids_limit: 512
+    init: true                    # Chromium 좀비 프로세스 정리
+    depends_on: [redis]
+    networks: [public]
+    restart: unless-stopped
+
+  worker-sandbox:
+    build:
+      context: .
+      dockerfile: worker_sandbox/Dockerfile
+    env_file: .env
+    volumes:
+      - shared:/shared:ro         # browser가 넘긴 파일 (읽기 전용)
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    init: true
+    depends_on: [redis]
+    networks: [internal]          # 인터넷 차단, redis만 연결
+    restart: unless-stopped
+
+volumes:
+  shared:
+
+networks:
+  public:
+  internal:
+    internal: true
