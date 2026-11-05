@@ -1,4 +1,6 @@
 celery[redis]==5.4.0
+# Keep the Redis transport compatible with Celery 5.4's redis<6 requirement.
+kombu==5.3.7
 playwright==1.48.0
 # URL 문자열 모델
 scikit-learn==1.5.2
