@@ -43,6 +43,9 @@ class ScanResponseTests(unittest.TestCase):
     def setUp(self):
         backend_app.app.config["TESTING"] = True
         self.client = backend_app.app.test_client()
+        queue_patch = patch.object(backend_app.celery, "send_task", side_effect=AssertionError("First scan must not enqueue a model"))
+        self.enqueue = queue_patch.start()
+        self.addCleanup(queue_patch.stop)
 
     def strict_json(self, response):
         return json.loads(
@@ -69,6 +72,8 @@ class ScanResponseTests(unittest.TestCase):
             any_order=True,
         )
         self.assertEqual(provider_check.call_count, 3)
+        self.enqueue.assert_not_called()
+        self.assertNotIn("url_model", response.json)
         return response, self.strict_json(response)
 
     @staticmethod
@@ -155,6 +160,7 @@ class ScanResponseTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(self.strict_json(response)["status"], "ERROR")
                 provider_check.assert_not_called()
+                self.enqueue.assert_not_called()
 
     def test_private_url_never_calls_a_provider(self):
         with patch.object(backend_app, "url_is_public", return_value=False), \
@@ -163,6 +169,64 @@ class ScanResponseTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.strict_json(response)["status"], "ERROR")
         provider_check.assert_not_called()
+        self.enqueue.assert_not_called()
+
+
+class UrlModelQueueTests(unittest.TestCase):
+    def setUp(self):
+        backend_app.app.config["TESTING"] = True
+        self.client = backend_app.app.test_client()
+        self.url = "https://example.com/"
+        self.model = {"status": "ok", "score": 0.5587, "phishing": True, "threshold": 0.5}
+
+    def test_url_only_endpoint_never_submits_deep_scan(self):
+        with patch.object(backend_app.celery, "send_task", return_value=Mock(id="task-id")) as send, \
+                patch.object(backend_app, "check") as provider:
+            response = self.client.post("/api/scan/url-model", json={"url": self.url})
+        self.assertEqual(response.status_code, 202)
+        send.assert_called_once_with("browser.url_scan", args=[self.url], expires=30, retry=False)
+        provider.assert_not_called()
+        send.return_value.get.assert_not_called()
+
+    def test_unavailable_queue_returns_retryable_error(self):
+        with patch.object(backend_app.celery, "send_task", side_effect=ConnectionError("private details")):
+            response = self.client.post("/api/scan/url-model", json={"url": self.url})
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("private details", response.get_data(as_text=True))
+
+    def test_non_public_url_is_not_queued(self):
+        with patch.object(backend_app, "url_is_public", return_value=False), \
+                patch.object(backend_app.celery, "send_task") as send:
+            response = self.client.post("/api/scan/url-model", json={"url": "http://127.0.0.1/"})
+        self.assertEqual(response.status_code, 400)
+        send.assert_not_called()
+
+    def test_invalid_input_never_queues_url_task(self):
+        for body in ([], {}, {"url": "not-a-url"}, {"url": "https://user:pass@example.com/"}):
+            with self.subTest(body=body), patch.object(backend_app.celery, "send_task") as send:
+                response = self.client.post("/api/scan/url-model", json=body)
+                self.assertEqual(response.status_code, 400)
+                send.assert_not_called()
+
+    def test_result_lookup_returns_model_and_handles_backend_failure(self):
+        scan_id = "a8437ceb-bd5b-4bf5-a5c8-1008bfcfd7dc"
+        with patch.object(backend_app, "AsyncResult", return_value=Mock(state="SUCCESS", result={"url_model": self.model})):
+            response = self.client.get(f"/api/scan/{scan_id}")
+            self.assertEqual(response.json["result"]["url_model"], self.model)
+        with patch.object(backend_app, "AsyncResult", side_effect=ConnectionError):
+            self.assertEqual(self.client.get(f"/api/scan/{scan_id}").status_code, 503)
+        self.assertEqual(self.client.get("/api/scan/not-a-uuid").status_code, 400)
+
+    def test_polling_pending_and_failed_jobs(self):
+        scan_id = "a8437ceb-bd5b-4bf5-a5c8-1008bfcfd7dc"
+        for state in ("PENDING", "STARTED", "RETRY"):
+            with self.subTest(state=state), patch.object(backend_app, "AsyncResult", return_value=Mock(state=state)):
+                response = self.client.get(f"/api/scan/{scan_id}")
+                self.assertEqual(response.json["status"], state.lower())
+        with patch.object(backend_app, "AsyncResult", return_value=Mock(state="FAILURE")):
+            response = self.client.get(f"/api/scan/{scan_id}")
+            self.assertEqual(response.status_code, 500)
+            self.assertEqual(response.json["status"], "failed")
 
 
 if __name__ == "__main__":

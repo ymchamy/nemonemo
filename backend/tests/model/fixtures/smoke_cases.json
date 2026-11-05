@@ -1,0 +1,110 @@
+[
+  {
+    "name": "case_1",
+    "url": "https://example.com/",
+    "expected": {
+      "score": 0.5587,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_2",
+    "url": "http://example.com/login?account=123",
+    "expected": {
+      "score": 0.8255,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_3",
+    "url": "example.com/a%2Fb?q=1#x",
+    "expected": {
+      "score": 0.9975,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_4",
+    "url": "https://user:pass@example.com:443/path",
+    "expected": {
+      "score": 0.4389,
+      "phishing": false,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_5",
+    "url": "https://xn--bcher-kva.example/",
+    "expected": {
+      "score": 0.9695,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_6",
+    "url": "https://예시.example/경로",
+    "expected": {
+      "score": 0.6974,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_7",
+    "url": "http://192.0.2.1/",
+    "expected": {
+      "score": 0.9991,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_8",
+    "url": "https://[2001:db8::1]:443/a",
+    "expected": {
+      "score": 0.9924,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_9",
+    "url": "http://example.com:invalid/",
+    "expected": {
+      "score": 0.1293,
+      "phishing": false,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_10",
+    "url": "http://[",
+    "expected": {
+      "score": 0.8105,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_11",
+    "url": "",
+    "expected": {
+      "score": 0.8143,
+      "phishing": true,
+      "status": "ok"
+    }
+  },
+  {
+    "name": "case_12",
+    "url": " https://example.com/\t",
+    "expected": {
+      "score": 0.6893,
+      "phishing": true,
+      "status": "ok"
+    }
+  }
+]

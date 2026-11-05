@@ -35,13 +35,52 @@ docker compose exec worker-sandbox python -c "import socket;socket.create_connec
 ```
 
 ## 모델 넣기
-`models/` 폴더에 학습된 파일을 넣고 `docker compose restart worker-browser`
-- `url_model.pkl` : URL 문자열 모델 (없으면 `model_missing`)
+현재 URL 모델은 `20261105T080332_635688Z_4a9f7672`의 HGB31이며 임계값은 0.5입니다.
+모델 바이너리는 Git에 포함하지 않습니다. 새 환경에서는 전달 ZIP의 모델을 `models/url_model.pkl`로 별도 복사하세요.
+`models/url_model.pkl`은 전달 ZIP의 원본 Pipeline 파일이어야 합니다. 로더가 SHA-256을 검증하며 다른 모델은 사용하지 않습니다.
+Python 3.11과 `worker_browser/requirements-url-model.lock.txt`의 버전을 사용합니다.
+모델·코드·의존성 변경 후에는 `docker compose up -d --build worker-browser flask`로 반영하세요.
+- `url_model.pkl` : URL 문자열 모델 (없으면 `model_missing`, 불일치·로드 실패는 검사 불가)
 - `js_static.bin`, `js_static.json` : JS 정적 모델 (없으면 `model_missing`)
 
 교체해야 할 자리 표시 코드
-- `worker_browser/url_model/url_features.py` → 학습에 쓴 URL 특징 추출 코드
 - `worker_browser/static_model/js_features.py` → 학습에 쓴 AST 토큰화 코드
+
+## 앱의 1차 검사와 추가 검사
+URL 직접 입력과 QR 이미지에서 추출한 URL은 모두 `POST /api/scan`으로 전송됩니다.
+1차 검사는 외부 API 3개의 결과만 응답하며 모델 작업을 자동 등록하지 않습니다. DB 조회는 추후 연결 예정입니다.
+일부 외부 API만 성공하면 `PARTIAL`, 전체 실패는 HTTP 502입니다.
+앱은 1차 결과를 먼저 표시하고, 사용자가 "추가 검사"를 눌렀을 때만 `POST /api/scan/url-model`을 호출합니다.
+이 요청은 `browser.url_scan`을 등록하며, 앱은 반환된 `scan_id`로 `GET /api/scan/<scan_id>`를 조회합니다.
+모델은 URL의 71개 특징만 추출하고 브라우저 방문이나 JS 수집은 하지 않습니다.
+추가 결과의 `url_model`에 있는 `score`, `phishing`, `threshold`로 점수(백분율)·피싱 의심/미탐지·50% 기준을 표시합니다.
+모델은 동결된 HGB31/0.5를 그대로 사용하며 판정은 반올림 전 확률 기준입니다.
+모델 누락·오류·45초 대기 시간 초과는 확인 불가로 표시하고 기존 1차 결과는 유지합니다.
+외부 API가 전부 실패해도 유효한 URL의 응답을 받았다면 추가 검사를 실행할 수 있습니다.
+URL이나 QR 이미지를 바꾸면 이전 결과와 추가 검사 버튼을 초기화합니다.
+
+페이지 수집까지 수행하는 기존 `/api/scan/deep`은 별도 경로로 유지합니다.
+서버 재빌드에는 `.env`와 외부 API 키가 담긴 `server.env`가 필요합니다.
+
+검증 명령:
+```powershell
+python -B -m unittest discover -s backend/tests -v   # 저장소 루트에서, Flask 테스트 환경
+py -3.11 -m venv .venv-url-model
+./.venv-url-model/Scripts/python.exe -m pip install -r backend/worker_browser/requirements-url-model.lock.txt
+./.venv-url-model/Scripts/python.exe -B -m unittest discover -s backend/tests/model -v
+./gradlew.bat connectedDebugAndroidTest
+```
+모델 검증에는 위 버전의 `backend/models/url_model.pkl`이 필요합니다.
+검증 기준과 예제는 `backend/tests/model/fixtures/`에 포함되어 있어 로컬 학습 ZIP은 필요하지 않습니다.
+
+에뮬레이터에서 직접 실행 (저장소 루트):
+```powershell
+./gradlew.bat :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.example.myapplication/.MainActivity
+```
+개발 서버 주소는 에뮬레이터의 `http://10.0.2.2:5000`입니다.
+Android 37에서 로컬 네트워크 권한을 요청하면 허용한 뒤 1차 검사를 다시 누르세요.
 
 ## 폰(안드로이드 앱)에서 접속할 때
 기본값은 내 PC에서만 접속 가능(`FLASK_BIND=127.0.0.1`). 폰 테스트할 때만 `.env`에서

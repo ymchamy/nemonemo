@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,10 @@ import androidx.core.content.ContextCompat
 
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.data.remote.sendUrlToServer
+import com.example.myapplication.data.remote.formatUrlModelResult
+import com.example.myapplication.data.remote.UrlReceipt
+import com.example.myapplication.data.remote.UrlModelResult
+import com.example.myapplication.data.remote.requestUrlModelScan
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.isActive
@@ -75,19 +80,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun MainScreenPreview() {
     MyApplicationTheme {
-        Greeting("Android")
+        MainScreen()
     }
 }
 
@@ -98,7 +95,10 @@ enum class InputSource {
 }
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    sendUrl: suspend (String) -> UrlReceipt = ::sendUrlToServer,
+    scanAdditional: suspend (String) -> UrlModelResult = ::requestUrlModelScan,
+) {
     // 1. 화면에서 기억할 값
     var urlInput by rememberSaveable {
         mutableStateOf("")
@@ -115,6 +115,9 @@ fun MainScreen() {
     var message by rememberSaveable {
         mutableStateOf<String?>(null)
     }
+    var checkedUrl by rememberSaveable { mutableStateOf<String?>(null) }
+    var additionalMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isAdditionalChecking by remember { mutableStateOf(false) }
     var inputSource by rememberSaveable {
         mutableStateOf(InputSource.MANUAL)
     }
@@ -130,6 +133,7 @@ fun MainScreen() {
     var isChecking by remember {
         mutableStateOf(false)
     }
+    val isBusy = isChecking || isAdditionalChecking
 
     // 같은 이미지를 다시 선택해도 새로 추출하기 위한 번호
     var qrScanRequestId by rememberSaveable {
@@ -143,7 +147,7 @@ fun MainScreen() {
             contract = ActivityResultContracts.RequestPermission()
         ) { granted ->
             message = if (granted) {
-                "권한이 허용되었습니다. URL 검사를 다시 눌러주세요."
+                "권한이 허용되었습니다. 1차 검사를 다시 눌러주세요."
             } else {
                 "PC 서버에 연결하려면 로컬 네트워크 권한이 필요합니다."
             }
@@ -170,6 +174,8 @@ fun MainScreen() {
             qrDecodedValue = null
             urlError = null
             message = null
+            checkedUrl = null
+            additionalMessage = null
 
             isExtracting = true
             qrScanRequestId += 1
@@ -235,10 +241,6 @@ fun MainScreen() {
         }
     }
 
-    // 3. URL 또는 이미지가 있으면 검사 버튼 활성화
-    val hasInput =
-        urlInput.isNotBlank() || selectedImageUri != null
-
     // 4. 화면 구성
     Scaffold(
         modifier = Modifier.fillMaxSize()
@@ -260,14 +262,14 @@ fun MainScreen() {
             )
 
             Text(
-                text = "검사할 URL을 입력하거나 QR 스크린샷을 선택하세요.",
+                text = "URL 또는 QR 이미지로 1차 검사 후, 필요하면 추가 검사를 실행하세요.",
                 style = MaterialTheme.typography.bodyMedium
             )
 
             // URL 입력란
             OutlinedTextField(
                 value = urlInput,
-                enabled = !isChecking,
+                enabled = !isBusy,
                 onValueChange = { newValue ->
                     inputSource = InputSource.MANUAL
                     urlInput = newValue
@@ -276,8 +278,10 @@ fun MainScreen() {
                     qrDecodedValue = null
                     urlError = null
                     message = null
+                    checkedUrl = null
+                    additionalMessage = null
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("url-input"),
                 label = {
                     Text("URL 입력")
                 },
@@ -313,7 +317,7 @@ fun MainScreen() {
                         )
                     )
                 },
-                enabled = !isChecking,
+                enabled = !isBusy,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -352,13 +356,15 @@ fun MainScreen() {
             Button(
                 onClick = sendClick@{
                     // 버튼 상태가 화면에 반영되기 전의 연속 클릭도 방지합니다.
-                    if (isChecking || isExtracting) {
+                    if (isBusy || isExtracting) {
                         return@sendClick
                     }
 
                     focusManager.clearFocus()
                     urlError = null
                     message = null
+                    checkedUrl = null
+                    additionalMessage = null
 
                     // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
@@ -387,10 +393,9 @@ fun MainScreen() {
 
                             scope.launch {
                                 try {
-                                    val receipt = sendUrlToServer(candidate)
-
-                                    message =
-                                        "${receipt.message}\n검사 URL: ${receipt.url}"
+                                    val receipt = sendUrl(candidate)
+                                    checkedUrl = receipt.url
+                                    message = "${receipt.message}\n검사 URL: ${receipt.url}"
 
                                 } catch (e: CancellationException) {
                                     // 화면 종료 등에 따른 취소는 오류로 표시하지 않습니다.
@@ -413,23 +418,68 @@ fun MainScreen() {
                         }
                     }
                 },
-                enabled = !isExtracting && !isChecking,
-                modifier = Modifier.fillMaxWidth()
+                enabled = !isExtracting && !isBusy,
+                modifier = Modifier.fillMaxWidth().testTag("scan-button")
             ) {
                 Text(
                     text = if (isChecking) {
-                        "검사 중…"
+                        "1차 검사 중…"
                     } else {
-                        "URL 검사"
+                        "1차 검사"
                     }
                 )
             }
 
             // 입력 확인 메시지
             message?.let { currentMessage ->
+                if (checkedUrl != null) {
+                    Text("1차 검사 결과", style = MaterialTheme.typography.titleMedium)
+                }
                 Text(
                     text = currentMessage,
+                    modifier = Modifier.testTag("scan-result"),
                     style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            checkedUrl?.takeIf { it == urlToCheck }?.let { firstCheckedUrl ->
+                OutlinedButton(
+                    onClick = {
+                        if (!isBusy && !isExtracting) {
+                            isAdditionalChecking = true
+                            additionalMessage = null
+                            scope.launch {
+                                try {
+                                    additionalMessage = formatUrlModelResult(scanAdditional(firstCheckedUrl))
+                                } catch (error: CancellationException) {
+                                    throw error
+                                } catch (error: SocketTimeoutException) {
+                                    additionalMessage = "추가 검사 시간이 초과되었습니다. 추가 검사를 다시 눌러주세요."
+                                } catch (error: IOException) {
+                                    additionalMessage = "추가 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
+                                } catch (error: Exception) {
+                                    additionalMessage = "추가 검사 결과를 처리하지 못했습니다. 다시 시도해주세요."
+                                } finally {
+                                    isAdditionalChecking = false
+                                }
+                            }
+                        }
+                    },
+                    enabled = !isBusy && !isExtracting,
+                    modifier = Modifier.fillMaxWidth().testTag("additional-scan-button"),
+                ) {
+                    Text(if (isAdditionalChecking) "추가 검사 중…" else "추가 검사")
+                }
+                if (additionalMessage == null && !isAdditionalChecking) {
+                    Text("추가 검사를 누르면 URL 문자열 모델로 분석합니다.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+
+            additionalMessage?.let { result ->
+                Text(
+                    text = result,
+                    modifier = Modifier.testTag("additional-scan-result"),
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
 

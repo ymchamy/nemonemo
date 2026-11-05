@@ -7,6 +7,15 @@ from static_model import score_js_dir
 from url_model import score_url
 
 
+@app.task(name="browser.url_scan", bind=True, time_limit=15, soft_time_limit=12)
+def url_scan(self, url):
+    """Run lexical inference only; no browser navigation or JS collection."""
+    result = {"scan_id": self.request.id, "url": url}
+    if not url_is_public(url):
+        return {**result, "url_model": {"score": None, "status": "blocked_non_public_url"}}
+    return {**result, "url_model": score_url(url)}
+
+
 @app.task(name="browser.deep_scan", bind=True, time_limit=180, soft_time_limit=150)
 def deep_scan(self, url):
     scan_id = self.request.id

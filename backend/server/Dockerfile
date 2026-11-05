@@ -12,5 +12,5 @@ RUN useradd -u 10001 -m app
 USER app
 
 EXPOSE 5000
-# 외부 API가 최대 90초 걸리고 앱 읽기 제한이 120초라 timeout은 120
+# 1차 외부 API 응답만 기다립니다. 추가 검사는 비동기 작업으로 등록합니다.
 CMD ["gunicorn", "-b", "0.0.0.0:5000", "-w", "2", "--timeout", "120", "app:app"]

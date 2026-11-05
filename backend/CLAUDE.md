@@ -1,8 +1,9 @@
 # 네모네모 2차 검사 서버 (Docker)
 
 화면 캡처 기반 악성 URL 탐지 앱의 서버. 안드로이드 앱이 URL을 보내면
-1차 검사(DB + 외부 API)를 즉시 응답하고, 사용자가 "추가 검사"를 누르면
-Celery 작업으로 2차 검사(URL 문자열 모델, JS 정적 모델, 이후 클로킹·동적 분석)를 수행한다.
+1차 외부 API 검사 결과를 먼저 응답한다. DB 조회는 추후 연결 예정이다.
+사용자가 앱에서 "추가 검사"를 누르면 Celery의 `browser.url_scan`으로 URL 문자열 모델을 실행한다.
+페이지 수집과 JS 정적 검사는 별도 `/api/scan/deep` 작업으로 유지한다.
 
 ## 컨테이너 구성
 
@@ -30,7 +31,7 @@ server/                   # flask
 worker_browser/
   tasks.py                # browser.deep_scan
   collect.py              # Playwright 방문, JS 수집, 요청별 내부망 차단
-  url_model/              # url_features.py(학습 코드로 교체 예정), __init__.py(score_url)
+  url_model/              # 동결된 HGB31/0.5 모델용 71개 특징과 score_url
   static_model/           # js_features.py(학습 코드로 교체 예정), __init__.py(score_js_dir)
 worker_sandbox/
   tasks.py                # sandbox.dynamic_scan(더미), sandbox.selftest(격리 확인)
@@ -38,6 +39,12 @@ models/                   # bind mount, git에 올리지 않음
 ```
 
 ## 요청 흐름
+
+앱의 `POST /api/scan` → 외부 API 검사 결과 표시. 이 경로는 모델 작업을 등록하지 않는다.
+사용자가 "추가 검사" 클릭 → `POST /api/scan/url-model` → `browser.url_scan` 등록 →
+`GET /api/scan/<scan_id>`로 결과 조회 → 점수·피싱 판정·50% 기준 표시.
+추가 검사 대기는 앱에서 45초로 제한한다. 모델 오류는 확인 불가로 표시하며 1차 결과를 유지한다.
+입력 URL 또는 QR 이미지를 변경하면 두 검사 결과를 초기화한다.
 
 1. `POST /api/scan/deep {"url": ...}` → URL 검증(http/https, 공인 IP) → `send_task("browser.deep_scan")` → `scan_id` 반환 (202)
 2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장 → 최종 URL이 다르면 URL 모델 한 번 더 → 정적 모델 점수(max/평균)
@@ -55,6 +62,7 @@ models/                   # bind mount, git에 올리지 않음
 - **파일명은 내용 해시**로만. URL에서 온 문자열을 경로에 쓰지 않는다. 파일 1MB, 검사당 10MB, 100개 상한, 1시간 후 삭제.
 - **모든 컨테이너 non-root(uid 10001)**, `read_only`, `cap_drop: ALL`, `no-new-privileges`. 쓰기는 `/tmp`(tmpfs)와 `/shared`(browser만).
 - **학습·추론 특징 추출 코드는 동일해야 한다.** `url_features.py`, `js_features.py`는 학습 코드로 교체하고 특징 순서를 바꾸지 않는다.
+- URL 모델은 `20261105T080332_635688Z_4a9f7672`의 원본 `url_model.pkl`, 임계값 0.5를 사용한다. SHA-256 검증을 유지한다.
 - 모델 파일이 없으면 에러 대신 `{"status": "model_missing"}`을 반환한다.
 
 ## 미정 / 이후 작업

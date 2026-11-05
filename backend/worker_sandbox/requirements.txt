@@ -1,3 +1,6 @@
 celery[redis]==5.4.0
+# Match the Redis transport supported by Celery 5.4.
+kombu==5.3.7
+redis==5.3.1
 # 동적 분석 방식이 정해지면 여기 추가 (예: playwright)
 # ※ sandbox는 실행 중 인터넷이 없으므로 필요한 건 전부 빌드 단계에서 설치해야 함

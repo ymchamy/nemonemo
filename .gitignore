@@ -1,6 +1,7 @@
 *.iml
 /.idea/
 .gradle
+.kotlin/
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -19,5 +20,11 @@ local.properties
 !.env.example
 
 .venv/
+.venv-*/
 __pycache__/
 *.pyc
+
+# Local training runtime and generated artifacts (deployment fixtures live in backend/tests).
+/ml/url-phishing-ml/.runtime*/
+/ml/url-phishing-ml/models/
+/ml/url-phishing-ml/reports/
