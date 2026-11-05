@@ -1,0 +1,4 @@
+﻿split,rows,legitimate,phishing,domain_groups,pool_percent,phishing_percent
+train,33895,6003,27892,11638,70.00062,82.289423
+validation,7263,1286,5977,2494,14.99969,82.293818
+test,7263,1286,5977,2485,14.99969,82.293818

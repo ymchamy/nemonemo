@@ -1,0 +1,22 @@
+# Keep distribution archives local; version the extracted project instead.
+/*.zip
+
+# 원천 CSV 및 수집 기록
+/url-phishing-ml/data/source_datasets/**/*.csv
+/url-phishing-ml/data/metadata/source/**/*.jsonl
+
+# 합본 분할 데이터 및 학습 가중치 CSV
+/url-phishing-ml/data/processed/**/*.csv
+/url-phishing-ml/data/processed/**/*.jsonl
+
+# 분할 개수와 출처별 요약은 Git에 유지
+!/url-phishing-ml/data/processed/**/split_summary.csv
+!/url-phishing-ml/data/processed/**/source_summary.csv
+
+# 수집한 원본 피드와 도메인 목록
+/url-phishing-ml/data/metadata/source/*.feed.txt
+/url-phishing-ml/data/metadata/source/*.tranco.csv
+
+# 실행별 실험 결과
+/url-phishing-ml/reports/experiments/*
+!/url-phishing-ml/reports/experiments/.gitkeep

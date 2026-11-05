@@ -1,0 +1,5 @@
+﻿file,rows,legitimate,phishing,domain_groups,internal_pool_percent,phishing_percent
+train.csv,7340,3574,3766,4607,69.998093,51.307902
+validation.csv,1573,766,807,989,15.000954,51.303242
+test.csv,1573,766,807,987,15.000954,51.303242
+external_test.csv,600,300,300,235,,50.0

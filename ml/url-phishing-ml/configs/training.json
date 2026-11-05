@@ -1,0 +1,7 @@
+{
+  "threshold": 0.5,
+  "random_state": 42,
+  "rf_n_jobs": 8,
+  "native_threads": 4,
+  "logistic_max_iter": 5000
+}

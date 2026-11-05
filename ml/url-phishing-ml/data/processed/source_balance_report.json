@@ -1,0 +1,196 @@
+{
+  "seed": 42,
+  "method": "whole-domain swaps with identical class-count vectors",
+  "objective": "sum((source_label_count - integer_target)^2 / max(integer_target, 1))",
+  "source_label_targets": {
+    "legitimate_additional_20261031.csv": {
+      "legitimate": {
+        "train": 1792,
+        "validation": 384,
+        "test": 384
+      }
+    },
+    "legitimate_lexical_20261029.csv": {
+      "legitimate": {
+        "train": 210,
+        "validation": 45,
+        "test": 45
+      }
+    },
+    "openphish_lexical_20261029.csv": {
+      "phishing": {
+        "train": 210,
+        "validation": 45,
+        "test": 45
+      }
+    },
+    "phishing_additional_20261031.csv": {
+      "phishing": {
+        "train": 23682,
+        "validation": 5075,
+        "test": 5075
+      }
+    },
+    "url_lexical_training.csv": {
+      "legitimate": {
+        "train": 4001,
+        "validation": 857,
+        "test": 857
+      },
+      "phishing": {
+        "train": 4000,
+        "validation": 857,
+        "test": 857
+      }
+    }
+  },
+  "source_counts_before": {
+    "legitimate_additional_20261031.csv": {
+      "legitimate": {
+        "train": 1758,
+        "validation": 399,
+        "test": 403
+      }
+    },
+    "legitimate_lexical_20261029.csv": {
+      "legitimate": {
+        "train": 211,
+        "validation": 40,
+        "test": 49
+      }
+    },
+    "openphish_lexical_20261029.csv": {
+      "phishing": {
+        "train": 246,
+        "validation": 23,
+        "test": 31
+      }
+    },
+    "phishing_additional_20261031.csv": {
+      "phishing": {
+        "train": 23293,
+        "validation": 5260,
+        "test": 5279
+      }
+    },
+    "url_lexical_training.csv": {
+      "legitimate": {
+        "train": 4034,
+        "validation": 847,
+        "test": 834
+      },
+      "phishing": {
+        "train": 4353,
+        "validation": 694,
+        "test": 667
+      }
+    }
+  },
+  "source_counts_after": {
+    "legitimate_additional_20261031.csv": {
+      "legitimate": {
+        "train": 1792,
+        "validation": 384,
+        "test": 384
+      }
+    },
+    "legitimate_lexical_20261029.csv": {
+      "legitimate": {
+        "train": 210,
+        "validation": 45,
+        "test": 45
+      }
+    },
+    "openphish_lexical_20261029.csv": {
+      "phishing": {
+        "train": 210,
+        "validation": 45,
+        "test": 45
+      }
+    },
+    "phishing_additional_20261031.csv": {
+      "phishing": {
+        "train": 23682,
+        "validation": 5075,
+        "test": 5075
+      }
+    },
+    "url_lexical_training.csv": {
+      "legitimate": {
+        "train": 4001,
+        "validation": 857,
+        "test": 857
+      },
+      "phishing": {
+        "train": 4000,
+        "validation": 857,
+        "test": 857
+      }
+    }
+  },
+  "objective_before": 150.9876969383291,
+  "objective_after": 0.0,
+  "objective_reduction": 150.9876969383291,
+  "num_swaps": 89,
+  "num_group_moves": 178,
+  "num_batches": 62,
+  "passes_completed": 3,
+  "max_passes": 8,
+  "stop_reason": "no_improving_swap",
+  "class_counts_before": {
+    "train": {
+      "legitimate": 6003,
+      "phishing": 27892
+    },
+    "validation": {
+      "legitimate": 1286,
+      "phishing": 5977
+    },
+    "test": {
+      "legitimate": 1286,
+      "phishing": 5977
+    }
+  },
+  "class_counts_after": {
+    "train": {
+      "legitimate": 6003,
+      "phishing": 27892
+    },
+    "validation": {
+      "legitimate": 1286,
+      "phishing": 5977
+    },
+    "test": {
+      "legitimate": 1286,
+      "phishing": 5977
+    }
+  },
+  "row_counts_before": {
+    "train": 33895,
+    "validation": 7263,
+    "test": 7263
+  },
+  "row_counts_after": {
+    "train": 33895,
+    "validation": 7263,
+    "test": 7263
+  },
+  "domain_counts_before": {
+    "train": 11638,
+    "validation": 2494,
+    "test": 2485
+  },
+  "domain_counts_after": {
+    "train": 11638,
+    "validation": 2494,
+    "test": 2485
+  },
+  "class_vector_bucket_count": 135,
+  "source_signature_bucket_count": 193,
+  "guaranteed_global_optimum": false,
+  "notes": [
+    "The objective is a soft source/label preference, not a required quota.",
+    "Only equal-class-count domain pairs can move; larger joint moves are not searched.",
+    "Records and feature values are preserved; class imbalance is not resampled."
+  ]
+}

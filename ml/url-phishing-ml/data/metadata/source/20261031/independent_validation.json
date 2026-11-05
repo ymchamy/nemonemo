@@ -1,0 +1,149 @@
+{
+  "checked_at_utc": "2026-10-31T06:32:10.256494+00:00",
+  "passed": true,
+  "files": {
+    "legitimate_additional_20261031.csv": {
+      "rows": 2560,
+      "label_counts": {
+        "legitimate": 2560
+      },
+      "registered_domain_groups": 376,
+      "ip_host_groups": 0,
+      "sha256": "689c68f67ac8a93ed438d4a7daeaa41afec7d6e3faa86382ee8545aadf78470b"
+    },
+    "phishing_additional_20261031.csv": {
+      "rows": 33832,
+      "label_counts": {
+        "phishing": 33832
+      },
+      "registered_domain_groups": 9423,
+      "ip_host_groups": 26,
+      "sha256": "98af7922a1d996a2c0b3d40f5e99697f5e22a8ad8fb9396c12f78f540d3c0ebc"
+    },
+    "additional_combined_20261031.csv": {
+      "rows": 36392,
+      "label_counts": {
+        "legitimate": 2560,
+        "phishing": 33832
+      },
+      "registered_domain_groups": 9799,
+      "ip_host_groups": 26,
+      "sha256": "86255d84e8c8bf4f221f5be96e280b5e9dee8d016d159da9645d8f4cc37863a5"
+    },
+    "lexical_challenge_subset_20261031.csv": {
+      "rows": 25752,
+      "label_counts": {
+        "legitimate": 1543,
+        "phishing": 24209
+      },
+      "registered_domain_groups": 6853,
+      "ip_host_groups": 0,
+      "sha256": "189c1922cb51c4211acdb18ac70c58645efbfa1b78a5293f9689a5524a5957b7"
+    },
+    "phishing_recent_evidence_subset_20261031.csv": {
+      "rows": 468,
+      "label_counts": {
+        "phishing": 468
+      },
+      "registered_domain_groups": 367,
+      "ip_host_groups": 0,
+      "sha256": "b633229e09aa48f1940df86a405fa0070bf891a25191d983727da94766e6a67a"
+    }
+  },
+  "numeric_feature_cells_recomputed_and_compared": 7029284,
+  "checks_performed": {
+    "expected_feature_schema": 1,
+    "extractor_identity": 1,
+    "psl_identity": 1,
+    "domain_parser_identity": 1,
+    "baseline_original_hash": 3,
+    "manifest_input_hash": 5,
+    "reference_url_count": 1,
+    "reference_domain_count": 1,
+    "known_legacy_canonical_failures_count": 1,
+    "csv_column_order": 5,
+    "allowed_label": 99004,
+    "no_within_file_duplicate": 99004,
+    "no_existing_url_or_domain_overlap": 99004,
+    "finite_numeric_features": 99004,
+    "all_71_features_recomputed": 99004,
+    "file_manifest_counts": 5,
+    "ip_host_group_count": 5,
+    "file_manifest_hash": 5,
+    "combined_is_disjoint_union": 1,
+    "subset_rows_identical": 2,
+    "challenge_exact_definition": 1,
+    "no_new_cross_label_domain": 1,
+    "benign_max_eight_per_domain": 1,
+    "separate_file_labels": 1,
+    "phishing_domain_screen_hash": 1,
+    "benign_screened_against_all_observed_phishing_domains": 1,
+    "input_row_count": 2,
+    "source_rows_reconcile_exact_multiset": 1,
+    "exclusion_counts": 1,
+    "provenance_complete_unique": 1,
+    "provenance_label_domain": 36392,
+    "source_time_profile_from_evidence": 36392,
+    "provenance_original_record_exact": 36399,
+    "provenance_canonical_url": 36399,
+    "benign_https_http200": 2560,
+    "benign_content_and_weak_label": 2560,
+    "benign_robots_status": 2560,
+    "benign_robots_snapshot_hash": 431,
+    "benign_saved_robots_allows_target": 2498,
+    "benign_html_snapshot_hash": 2492,
+    "benign_time_and_rank": 2560,
+    "benign_observed_href_fields": 2479,
+    "benign_observed_link_same_registered_domain": 2479,
+    "benign_anchor_resolution_matches_request": 1426,
+    "benign_no_robots_policy_hash_for_404_410": 62,
+    "benign_landing_evidence": 81,
+    "recent_membership_reasons": 33832,
+    "feed_snapshot_hash": 16,
+    "phishing_raw_source_record_exact": 34618,
+    "phishing_source_url_matches": 34618,
+    "phishing_has_confirmed_feed_evidence": 33832,
+    "recent_exact_definition_and_subset": 1,
+    "baseline_hash_after_audit": 3
+  },
+  "errors": [],
+  "reference_unique_urls": 12029,
+  "reference_registered_domain_groups": 6818,
+  "reference_canonical_key_failures": 3,
+  "benign_max_rows_per_registered_domain": 8,
+  "source_input_rows": 36402,
+  "unique_combined_rows": 36392,
+  "assembly_excluded_rows": 10,
+  "source_names_by_unique_row": {
+    "Tranco + observed public HTML": 2560,
+    "OpenPhish": 1070,
+    "PhishTank": 32421,
+    "PhishTank;Phishunt": 16,
+    "Phishunt": 113,
+    "OpenPhish;Phishunt": 19,
+    "OpenPhish;PhishTank": 192,
+    "OpenPhish;PhishTank;Phishunt": 1
+  },
+  "evidence_checks": {
+    "observed_link_source_snapshot_verified": 1426,
+    "observed_internal_links": 2479,
+    "observed_link_source_snapshot_not_linked": 1053,
+    "ranked_landing_pages": 81,
+    "phishing_with_provider_evidence_checked": 33832
+  },
+  "temporal_evidence_flags": {
+    "examined_openphish_first_observation_after_reference": 340,
+    "provider_submission_after_reference": 143,
+    "provider_first_seen_after_reference": 18
+  },
+  "source_snapshots_hash_checked": 16,
+  "benign_html_snapshots_hash_checked": 2492,
+  "benign_robots_snapshots_hash_checked": 431,
+  "limitations": [
+    "Offline audit verifies saved evidence, not current website safety or provider correctness.",
+    "Benign labels remain weak inferred labels. Missing source-page snapshot links limit independent recovery of some anchor observations.",
+    "Provider report, verification, first-seen and examined feed-snapshot times are distinct; none alone proves attack onset.",
+    "Challenge and recent files are subsets and add no extra unique URLs to the combined count.",
+    "No model artifacts, performance reports or test predictions were read; no network requests were made."
+  ]
+}

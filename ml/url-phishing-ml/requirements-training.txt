@@ -1,0 +1,8 @@
+# Dependencies for scikit-learn training and validation reports.
+# Preparation, splitting and data checks use the Python standard library only.
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
+threadpoolctl

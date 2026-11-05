@@ -1,0 +1,456 @@
+{
+  "created_at_utc": "2026-10-31T06:57:38.341290+00:00",
+  "version": "combined-20261031-v1",
+  "seed": 42,
+  "inputs": [
+    {
+      "name": "url_lexical_training.csv",
+      "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\source_datasets\\url_lexical_training.csv",
+      "rows": 11430,
+      "label_counts": {
+        "legitimate": 5715,
+        "phishing": 5715
+      },
+      "sha256": "b820cf35c0278f7803e4f218f0e3644663b51e81b80a8986e4fbcd9771981fe3"
+    },
+    {
+      "name": "openphish_lexical_20261029.csv",
+      "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\source_datasets\\openphish_lexical_20261029.csv",
+      "rows": 300,
+      "label_counts": {
+        "phishing": 300
+      },
+      "sha256": "d7409207ecd05fed6047319916a319d9e7bfb4d052947940b71f346fee8cd400"
+    },
+    {
+      "name": "legitimate_lexical_20261029.csv",
+      "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\source_datasets\\legitimate_lexical_20261029.csv",
+      "rows": 300,
+      "label_counts": {
+        "legitimate": 300
+      },
+      "sha256": "60102da9e040c30ab5ee5bc337e05e0b6df3129b3c2139d33e42bef5b6bf9022"
+    },
+    {
+      "name": "phishing_additional_20261031.csv",
+      "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\source_datasets\\phishing_additional_20261031.csv",
+      "rows": 33832,
+      "label_counts": {
+        "phishing": 33832
+      },
+      "sha256": "98af7922a1d996a2c0b3d40f5e99697f5e22a8ad8fb9396c12f78f540d3c0ebc"
+    },
+    {
+      "name": "legitimate_additional_20261031.csv",
+      "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\source_datasets\\legitimate_additional_20261031.csv",
+      "rows": 2560,
+      "label_counts": {
+        "legitimate": 2560
+      },
+      "sha256": "689c68f67ac8a93ed438d4a7daeaa41afec7d6e3faa86382ee8545aadf78470b"
+    }
+  ],
+  "outputs": {
+    "train.csv": {
+      "rows": 33895,
+      "label_counts": {
+        "phishing": 27892,
+        "legitimate": 6003
+      },
+      "domain_groups": 11638,
+      "ip_groups": 73,
+      "sha256": "321f0e6cce690bfbb7e6c5b2638ec3de78b535cdf50cac4769cdd9cbb54e6fb0"
+    },
+    "validation.csv": {
+      "rows": 7263,
+      "label_counts": {
+        "legitimate": 1286,
+        "phishing": 5977
+      },
+      "domain_groups": 2494,
+      "ip_groups": 9,
+      "sha256": "1d65aee93414b6d5dcff4047cf127bf096761cc7fae88636c003ad0a4da0776c"
+    },
+    "test.csv": {
+      "rows": 7263,
+      "label_counts": {
+        "phishing": 5977,
+        "legitimate": 1286
+      },
+      "domain_groups": 2485,
+      "ip_groups": 11,
+      "sha256": "43e876192e1b9c18e4c551f10c3baa8a2bcf59cdbb7182bd9e533bfb86a4b493"
+    }
+  },
+  "rows_before": 48422,
+  "rows_after": 48421,
+  "label_counts": {
+    "legitimate": 8575,
+    "phishing": 39846
+  },
+  "excluded_exact_duplicates": 1,
+  "domain_groups": 16617,
+  "mixed_label_domain_groups": 27,
+  "largest_domain_rows": 4588,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "per_label_integer_targets": {
+    "legitimate": [
+      6003,
+      1286,
+      1286
+    ],
+    "phishing": [
+      27892,
+      5977,
+      5977
+    ]
+  },
+  "per_label_integer_targets_met": true,
+  "columns": [
+    "url",
+    "lex_url_length",
+    "lex_hostname_length",
+    "lex_path_length",
+    "lex_query_length",
+    "lex_fragment_length",
+    "lex_count_dot",
+    "lex_count_hyphen",
+    "lex_count_at",
+    "lex_count_question",
+    "lex_count_ampersand",
+    "lex_count_pipe",
+    "lex_count_equal",
+    "lex_count_underscore",
+    "lex_count_tilde",
+    "lex_count_percent",
+    "lex_count_slash",
+    "lex_count_star",
+    "lex_count_colon",
+    "lex_count_comma",
+    "lex_count_semicolon",
+    "lex_count_dollar",
+    "lex_count_space",
+    "lex_count_backslash",
+    "lex_count_hash",
+    "lex_count_plus",
+    "lex_url_digit_count",
+    "lex_url_digit_ratio",
+    "lex_hostname_digit_ratio",
+    "lex_url_uppercase_ratio",
+    "lex_url_non_ascii_ratio",
+    "lex_url_whitespace_count",
+    "lex_has_control_char",
+    "lex_parse_error",
+    "lex_has_hostname",
+    "lex_is_http",
+    "lex_is_https",
+    "lex_has_userinfo",
+    "lex_has_explicit_port",
+    "lex_invalid_port",
+    "lex_has_query",
+    "lex_has_fragment",
+    "lex_hostname_is_ipv4",
+    "lex_hostname_is_ipv6",
+    "lex_hostname_label_count",
+    "lex_hostname_hyphen_count",
+    "lex_hostname_has_empty_label",
+    "lex_hostname_trailing_dot",
+    "lex_has_punycode_label",
+    "lex_path_segment_count",
+    "lex_query_part_count",
+    "lex_path_has_extension",
+    "lex_percent_escape_count",
+    "lex_invalid_percent_count",
+    "lex_encoded_delimiter_count",
+    "lex_url_token_count",
+    "lex_url_token_min_length",
+    "lex_url_token_max_length",
+    "lex_url_token_mean_length",
+    "lex_hostname_token_count",
+    "lex_hostname_token_min_length",
+    "lex_hostname_token_max_length",
+    "lex_hostname_token_mean_length",
+    "lex_path_token_count",
+    "lex_path_token_min_length",
+    "lex_path_token_max_length",
+    "lex_path_token_mean_length",
+    "lex_url_max_char_run",
+    "lex_url_entropy",
+    "lex_hostname_max_char_run",
+    "lex_hostname_entropy",
+    "lex_url_unique_char_ratio",
+    "status"
+  ],
+  "feature_count": 71,
+  "column_count": 73,
+  "grouping": {
+    "parser_version": "icann-psl-grouping-v1",
+    "psl_path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\reference\\public_suffix_list_20261029.dat",
+    "psl_sha256": "0232f4df0831911356e8ee1f4d5c3b6b12c0ed3f6bd66b0f81c8ab5d3d49e9ca",
+    "psl_bytes": 338012,
+    "sections_used": [
+      "ICANN"
+    ],
+    "private_rules_ignored": true,
+    "exact_rule_count": 6925,
+    "wildcard_rule_count": 16,
+    "exception_rule_count": 8,
+    "default_rule": "*",
+    "idna_normalization": "Python standard-library IDNA 2003 codec",
+    "trailing_root_dot": "One terminal dot removed for grouping",
+    "hostname_underscore_policy": "Accepted for dataset compatibility; no DNS syntax certification",
+    "lookup": "Pure local PSL parser; no network, DNS, or ownership verification"
+  },
+  "canonical_url_audit": {
+    "cross_split_overlap": 0,
+    "within_split_variant_rows": {
+      "train": 145,
+      "validation": 29,
+      "test": 43
+    },
+    "canonical_unavailable": [
+      {
+        "split": "train",
+        "source_file": "url_lexical_training.csv",
+        "source_row": 5626,
+        "reason": "Whitespace/control character in URL",
+        "exact_and_domain_checks_retained": true
+      },
+      {
+        "split": "train",
+        "source_file": "url_lexical_training.csv",
+        "source_row": 4839,
+        "reason": "Whitespace/control character in URL",
+        "exact_and_domain_checks_retained": true
+      },
+      {
+        "split": "train",
+        "source_file": "url_lexical_training.csv",
+        "source_row": 8942,
+        "reason": "Whitespace/control character in URL",
+        "exact_and_domain_checks_retained": true
+      }
+    ],
+    "policy": "Only exact duplicate URLs are removed. Spelling variants remain within the same domain split; malformed historical URLs retain exact/domain checks."
+  },
+  "source_balance_report": {
+    "seed": 42,
+    "method": "whole-domain swaps with identical class-count vectors",
+    "objective": "sum((source_label_count - integer_target)^2 / max(integer_target, 1))",
+    "source_label_targets": {
+      "legitimate_additional_20261031.csv": {
+        "legitimate": {
+          "train": 1792,
+          "validation": 384,
+          "test": 384
+        }
+      },
+      "legitimate_lexical_20261029.csv": {
+        "legitimate": {
+          "train": 210,
+          "validation": 45,
+          "test": 45
+        }
+      },
+      "openphish_lexical_20261029.csv": {
+        "phishing": {
+          "train": 210,
+          "validation": 45,
+          "test": 45
+        }
+      },
+      "phishing_additional_20261031.csv": {
+        "phishing": {
+          "train": 23682,
+          "validation": 5075,
+          "test": 5075
+        }
+      },
+      "url_lexical_training.csv": {
+        "legitimate": {
+          "train": 4001,
+          "validation": 857,
+          "test": 857
+        },
+        "phishing": {
+          "train": 4000,
+          "validation": 857,
+          "test": 857
+        }
+      }
+    },
+    "source_counts_before": {
+      "legitimate_additional_20261031.csv": {
+        "legitimate": {
+          "train": 1758,
+          "validation": 399,
+          "test": 403
+        }
+      },
+      "legitimate_lexical_20261029.csv": {
+        "legitimate": {
+          "train": 211,
+          "validation": 40,
+          "test": 49
+        }
+      },
+      "openphish_lexical_20261029.csv": {
+        "phishing": {
+          "train": 246,
+          "validation": 23,
+          "test": 31
+        }
+      },
+      "phishing_additional_20261031.csv": {
+        "phishing": {
+          "train": 23293,
+          "validation": 5260,
+          "test": 5279
+        }
+      },
+      "url_lexical_training.csv": {
+        "legitimate": {
+          "train": 4034,
+          "validation": 847,
+          "test": 834
+        },
+        "phishing": {
+          "train": 4353,
+          "validation": 694,
+          "test": 667
+        }
+      }
+    },
+    "source_counts_after": {
+      "legitimate_additional_20261031.csv": {
+        "legitimate": {
+          "train": 1792,
+          "validation": 384,
+          "test": 384
+        }
+      },
+      "legitimate_lexical_20261029.csv": {
+        "legitimate": {
+          "train": 210,
+          "validation": 45,
+          "test": 45
+        }
+      },
+      "openphish_lexical_20261029.csv": {
+        "phishing": {
+          "train": 210,
+          "validation": 45,
+          "test": 45
+        }
+      },
+      "phishing_additional_20261031.csv": {
+        "phishing": {
+          "train": 23682,
+          "validation": 5075,
+          "test": 5075
+        }
+      },
+      "url_lexical_training.csv": {
+        "legitimate": {
+          "train": 4001,
+          "validation": 857,
+          "test": 857
+        },
+        "phishing": {
+          "train": 4000,
+          "validation": 857,
+          "test": 857
+        }
+      }
+    },
+    "objective_before": 150.9876969383291,
+    "objective_after": 0.0,
+    "objective_reduction": 150.9876969383291,
+    "num_swaps": 89,
+    "num_group_moves": 178,
+    "num_batches": 62,
+    "passes_completed": 3,
+    "max_passes": 8,
+    "stop_reason": "no_improving_swap",
+    "class_counts_before": {
+      "train": {
+        "legitimate": 6003,
+        "phishing": 27892
+      },
+      "validation": {
+        "legitimate": 1286,
+        "phishing": 5977
+      },
+      "test": {
+        "legitimate": 1286,
+        "phishing": 5977
+      }
+    },
+    "class_counts_after": {
+      "train": {
+        "legitimate": 6003,
+        "phishing": 27892
+      },
+      "validation": {
+        "legitimate": 1286,
+        "phishing": 5977
+      },
+      "test": {
+        "legitimate": 1286,
+        "phishing": 5977
+      }
+    },
+    "row_counts_before": {
+      "train": 33895,
+      "validation": 7263,
+      "test": 7263
+    },
+    "row_counts_after": {
+      "train": 33895,
+      "validation": 7263,
+      "test": 7263
+    },
+    "domain_counts_before": {
+      "train": 11638,
+      "validation": 2494,
+      "test": 2485
+    },
+    "domain_counts_after": {
+      "train": 11638,
+      "validation": 2494,
+      "test": 2485
+    },
+    "class_vector_bucket_count": 135,
+    "source_signature_bucket_count": 193,
+    "guaranteed_global_optimum": false,
+    "notes": [
+      "The objective is a soft source/label preference, not a required quota.",
+      "Only equal-class-count domain pairs can move; larger joint moves are not searched.",
+      "Records and feature values are preserved; class imbalance is not resampled."
+    ]
+  },
+  "train_weight_metadata": "class_weights.json",
+  "train_weights": "train_sample_weights.csv",
+  "input_hashes_unchanged": true,
+  "pairwise_url_overlap": 0,
+  "pairwise_domain_group_overlap": 0,
+  "pairwise_canonical_url_overlap": 0,
+  "feature_values_preserved": true,
+  "training_performed": false,
+  "resampling_performed": false,
+  "notes": [
+    "All five source files participate, including the two former 300-row external-test sources.",
+    "This is a new evaluation design. Previous trained models may have seen URLs now assigned to test; do not report their score here as an independent test.",
+    "Exact URL duplicates are removed; conflicting feature or label rows fail.",
+    "ICANN registered domain or canonical IP is indivisible. PRIVATE suffix rules are ignored conservatively.",
+    "Class ratios are preserved in all splits. Class weights are computed using train only; validation/test have no sampling or weights.",
+    "No scaling, imputation, feature selection, threshold selection, or model fitting was performed.",
+    "Fit future preprocessing only on train. Tune model and thresholds using validation; use test after the choices are fixed.",
+    "Labels from ranked public websites are weak benign labels; provider phishing labels and source/time shifts remain relevant.",
+    "A mixed-source random domain split is not a pure future-time test."
+  ]
+}

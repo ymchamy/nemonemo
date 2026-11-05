@@ -1,0 +1,44 @@
+{
+  "project_name": "url-phishing-ml",
+  "profile": "combined-20261031-v1",
+  "path_base": "project_root",
+  "activation": "Active split description. train.py reads the matching paths.json and validates train sample weights before fit.",
+  "data": {
+    "source_datasets_dir": "data/source_datasets",
+    "collection_metadata_dir": "data/metadata/source/20261031",
+    "collection_manifest": "data/metadata/source/20261031/dataset_manifest.json",
+    "train": "data/processed/train.csv",
+    "validation": "data/processed/validation.csv",
+    "test": "data/processed/test.csv",
+    "external_test": null,
+    "split_manifest": "data/processed/split_manifest.json",
+    "split_summary": "data/processed/split_summary.csv",
+    "source_summary": "data/processed/source_summary.csv",
+    "train_sample_weights": "data/processed/train_sample_weights.csv",
+    "class_weights": "data/processed/class_weights.json",
+    "public_suffix_list": "data/reference/public_suffix_list_20261029.dat"
+  },
+  "features": {
+    "prefix": "lex_",
+    "count": 71,
+    "url_column": "url",
+    "label_column": "status"
+  },
+  "labels": {"legitimate": 0, "phishing": 1},
+  "random_seed": 42,
+  "imbalance": {
+    "strategy": "train_only_balanced_sample_weight",
+    "formula": "n_train / (2 * n_train_class)",
+    "pipeline_fit_parameter": "model__sample_weight",
+    "also_set_class_weight": false,
+    "resample_validation_or_test": false,
+    "automatically_connected_to_training_runner": true
+  },
+  "evaluation": {
+    "fit_model_from_scratch": true,
+    "fit_preprocessing_on": "train",
+    "select_model_and_threshold_on": "validation",
+    "evaluate_test_after_selection": true,
+    "previous_external_600_included_in_new_split": true
+  }
+}

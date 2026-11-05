@@ -1,0 +1,215 @@
+{
+  "checked_at_utc": "2026-11-01T06:41:02.183520+00:00",
+  "passed": true,
+  "source_files": {
+    "data/source_datasets/url_lexical_training.csv": {
+      "rows": 11430,
+      "label_counts": {
+        "legitimate": 5715,
+        "phishing": 5715
+      },
+      "sha256": "b820cf35c0278f7803e4f218f0e3644663b51e81b80a8986e4fbcd9771981fe3"
+    },
+    "data/source_datasets/openphish_lexical_20261029.csv": {
+      "rows": 300,
+      "label_counts": {
+        "phishing": 300
+      },
+      "sha256": "d7409207ecd05fed6047319916a319d9e7bfb4d052947940b71f346fee8cd400"
+    },
+    "data/source_datasets/legitimate_lexical_20261029.csv": {
+      "rows": 300,
+      "label_counts": {
+        "legitimate": 300
+      },
+      "sha256": "60102da9e040c30ab5ee5bc337e05e0b6df3129b3c2139d33e42bef5b6bf9022"
+    },
+    "data/source_datasets/phishing_additional_20261031.csv": {
+      "rows": 33832,
+      "label_counts": {
+        "phishing": 33832
+      },
+      "sha256": "98af7922a1d996a2c0b3d40f5e99697f5e22a8ad8fb9396c12f78f540d3c0ebc"
+    },
+    "data/source_datasets/legitimate_additional_20261031.csv": {
+      "rows": 2560,
+      "label_counts": {
+        "legitimate": 2560
+      },
+      "sha256": "689c68f67ac8a93ed438d4a7daeaa41afec7d6e3faa86382ee8545aadf78470b"
+    }
+  },
+  "total_source_rows": 48422,
+  "exact_duplicate_rows_removed": 1,
+  "unique_rows": 48421,
+  "unique_label_counts": {
+    "legitimate": 8575,
+    "phishing": 39846
+  },
+  "registered_domain_groups_including_IP": 16617,
+  "legacy_canonical_failure_rows_retained": 3,
+  "splits": {
+    "train": {
+      "rows": 33895,
+      "label_counts": {
+        "phishing": 27892,
+        "legitimate": 6003
+      },
+      "registered_domain_groups_including_IP": 11638,
+      "IP_host_groups": 73,
+      "actual_ratio": 0.7000061956589083,
+      "target_ratio": 0.7,
+      "ratio_deviation_percentage_points": 0.0006195658908358936,
+      "sha256": "321f0e6cce690bfbb7e6c5b2638ec3de78b535cdf50cac4769cdd9cbb54e6fb0"
+    },
+    "validation": {
+      "rows": 7263,
+      "label_counts": {
+        "legitimate": 1286,
+        "phishing": 5977
+      },
+      "registered_domain_groups_including_IP": 2494,
+      "IP_host_groups": 9,
+      "actual_ratio": 0.14999690217054584,
+      "target_ratio": 0.15,
+      "ratio_deviation_percentage_points": -0.00030978294541517126,
+      "sha256": "1d65aee93414b6d5dcff4047cf127bf096761cc7fae88636c003ad0a4da0776c"
+    },
+    "test": {
+      "rows": 7263,
+      "label_counts": {
+        "phishing": 5977,
+        "legitimate": 1286
+      },
+      "registered_domain_groups_including_IP": 2485,
+      "IP_host_groups": 11,
+      "actual_ratio": 0.14999690217054584,
+      "target_ratio": 0.15,
+      "ratio_deviation_percentage_points": -0.00030978294541517126,
+      "sha256": "43e876192e1b9c18e4c551f10c3baa8a2bcf59cdbb7182bd9e533bfb86a4b493"
+    }
+  },
+  "pairwise_overlap_counts": {
+    "train_vs_validation": {
+      "urls": 0,
+      "canonical": 0,
+      "groups": 0
+    },
+    "train_vs_test": {
+      "urls": 0,
+      "canonical": 0,
+      "groups": 0
+    },
+    "validation_vs_test": {
+      "urls": 0,
+      "canonical": 0,
+      "groups": 0
+    }
+  },
+  "training_class_weights_independently_calculated": {
+    "phishing": 0.6076115015058081,
+    "legitimate": 2.8231717474596034
+  },
+  "weight_checks": {
+    "training_rows": 33895,
+    "training_class_counts": {
+      "phishing": 27892,
+      "legitimate": 6003
+    },
+    "class_weights": {
+      "phishing": 0.6076115015058081,
+      "legitimate": 2.8231717474596034
+    },
+    "weighted_mass_by_class": {
+      "phishing": 16947.5,
+      "legitimate": 16947.5
+    },
+    "weighted_mass_total": 33895.0,
+    "validation_and_test_weights_created": false
+  },
+  "checks_performed": {
+    "feature_schema_73_columns": 1,
+    "unchanged_feature_extractor": 1,
+    "unchanged_ICANN_PSL": 1,
+    "original_or_protected_hash_before": 24,
+    "input_column_order": 5,
+    "source_row_shape_label": 48422,
+    "exact_duplicate_has_same_features_and_label": 1,
+    "additional_source_manifest_hash": 2,
+    "five_source_dedup_counts": 1,
+    "deduplicated_label_counts": 1,
+    "known_legacy_canonical_failures_retained": 1,
+    "split_has_no_added_weight_or_metadata_columns": 3,
+    "split_row_shape_label": 48421,
+    "all_73_original_field_strings_preserved": 48421,
+    "no_duplicate_url_within_split": 48421,
+    "finite_numeric_features": 48421,
+    "only_known_legacy_canonical_failures": 3,
+    "pairwise_split_disjoint": 9,
+    "deduplicated_input_output_full_row_multiset_equal": 1,
+    "all_registered_domain_groups_preserved": 1,
+    "exact_classwise_70_15_15_integer_targets": 3,
+    "weight_formula_metadata": 1,
+    "weight_application_train_only_once": 1,
+    "weight_label_mapping": 1,
+    "weight_training_counts": 1,
+    "class_weight_formula_from_train": 2,
+    "sample_weight_schema": 1,
+    "sample_weight_row_count": 1,
+    "sample_weight_exact_train_order": 33895,
+    "sample_weight_value": 33895,
+    "weighted_class_mass_is_half_training_rows": 2,
+    "mean_training_sample_weight_one": 1,
+    "no_validation_or_test_weight_files": 1,
+    "manifest_pool_counts": 1,
+    "manifest_seed": 1,
+    "manifest_target_ratios": 1,
+    "manifest_classwise_integer_targets": 2,
+    "manifest_exact_five_sources": 1,
+    "manifest_input_counts_hash": 5,
+    "manifest_output_counts_hash": 3,
+    "assignment_count": 1,
+    "assignment_unique_position": 48421,
+    "assignment_source_full_row_and_position": 48421,
+    "only_one_excluded_exact_duplicate": 1,
+    "excluded_row_is_actual_identical_duplicate": 1,
+    "original_or_protected_hash_after": 24,
+    "protected_file_inventory_unchanged": 3
+  },
+  "errors": [],
+  "source_file_and_label_counts_by_split": {
+    "train": {
+      "url_lexical_training.csv|phishing": 4000,
+      "legitimate_additional_20261031.csv|legitimate": 1792,
+      "url_lexical_training.csv|legitimate": 4001,
+      "phishing_additional_20261031.csv|phishing": 23682,
+      "openphish_lexical_20261029.csv|phishing": 210,
+      "legitimate_lexical_20261029.csv|legitimate": 210
+    },
+    "validation": {
+      "url_lexical_training.csv|legitimate": 857,
+      "phishing_additional_20261031.csv|phishing": 5075,
+      "legitimate_additional_20261031.csv|legitimate": 384,
+      "url_lexical_training.csv|phishing": 857,
+      "legitimate_lexical_20261029.csv|legitimate": 45,
+      "openphish_lexical_20261029.csv|phishing": 45
+    },
+    "test": {
+      "url_lexical_training.csv|phishing": 857,
+      "phishing_additional_20261031.csv|phishing": 5075,
+      "url_lexical_training.csv|legitimate": 857,
+      "legitimate_additional_20261031.csv|legitimate": 384,
+      "openphish_lexical_20261029.csv|phishing": 45,
+      "legitimate_lexical_20261029.csv|legitimate": 45
+    }
+  },
+  "scope": [
+    "All five source datasets participate in this new version, including the former external holdout.",
+    "Source data and combined split CSV content hashes are unchanged. Superseded legacy split CSVs were deleted as requested.",
+    "The active combined split is data/processed. Expected configuration/model-code hashes reflect the authorized weighted-training integration on 2026-11-01.",
+    "The 2026-10-31 collection manifest is read from data/metadata/source/20261031; all five source CSV files are read from data/source_datasets.",
+    "Every one of the 73 field strings is preserved from its source row; exact duplicate removal is the only row removal.",
+    "Validation and test are unweighted, unsampled rows. Training weight values are derived only from training labels.",
+    "No model training, model deserialization, prediction or performance evaluation was performed."
+  ]
+}

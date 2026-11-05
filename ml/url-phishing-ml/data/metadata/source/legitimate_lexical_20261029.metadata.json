@@ -1,0 +1,74 @@
+{
+  "schema_version": "url-lexical-v1",
+  "rows": 300,
+  "feature_count": 71,
+  "column_count": 73,
+  "label_counts": {
+    "legitimate": 300
+  },
+  "label_basis": "weak label: ranked domain, observed public same-site URL, TLS verified HTTP 200 HTML, known-reference phishing hosts excluded; not an independent security verdict",
+  "collection_started_utc": "2026-10-29T06:52:20.460565+00:00",
+  "collection_completed_utc": "2026-10-29T06:54:32.659551+00:00",
+  "collection_completed_kst": "2026-10-29T15:54:32.659551+09:00",
+  "tranco": {
+    "list_id": "ZJ8PG",
+    "available": true,
+    "failed": false,
+    "download": "https://tranco-list.eu/download/ZJ8PG/1000000",
+    "created_on": "2026-10-28T22:00:01.873044",
+    "configuration": {
+      "filterPLD": "on",
+      "listPrefix": "1000000",
+      "endDate": "2026-10-28",
+      "combinationMethod": "dowdall",
+      "startDate": "2026-09-29",
+      "providers": [
+        "crux",
+        "farsight",
+        "majestic",
+        "radar",
+        "umbrella"
+      ],
+      "filterTLD": "false",
+      "isDailyList": true
+    },
+    "download_url": "https://tranco-list.eu/download/ZJ8PG/1000000",
+    "list_page": "https://tranco-list.eu/list/ZJ8PG"
+  },
+  "ranking_rows_saved": 1500,
+  "root_urls": 25,
+  "non_root_urls": 275,
+  "query_urls": 38,
+  "seed_domains": 117,
+  "maximum_urls_per_seed": 3,
+  "site_outcomes": {
+    "known_phishing_host": 7,
+    "ok": 121,
+    "ValueError": 71,
+    "gaierror": 94,
+    "HTTPError": 35,
+    "URLError": 31,
+    "TimeoutError": 1
+  },
+  "reference_csv_hashes_unchanged": {
+    "url_lexical_training.csv": "b820cf35c0278f7803e4f218f0e3644663b51e81b80a8986e4fbcd9771981fe3",
+    "openphish_lexical_20261029.csv": "d7409207ecd05fed6047319916a319d9e7bfb4d052947940b71f346fee8cd400"
+  },
+  "reference_url_overlap": 0,
+  "known_phishing_host_overlap": 0,
+  "csv_sha256": "60102da9e040c30ab5ee5bc337e05e0b6df3129b3c2139d33e42bef5b6bf9022",
+  "sources_sha256": "201df55a1948ab8075ad1b37da00df2bca0dcb98322b50ac26356002fac66489",
+  "ranking_excerpt_sha256": "61f9a02e814b12b9753a55c8e0a6985eb829c7c3587dfc8607c1dce4d754fcab",
+  "extractor_sha256": "600bcace2df8fcb7621fafd140d21067961a53fae1256d6c1be073824d41bd06",
+  "notes": [
+    "X는 기존 추출기로 계산한 lex_ 71개 열, y는 status입니다. 원본 두 CSV와 병합하지 않았습니다.",
+    "순위는 인기도 근거이며 정상성 보증이 아닙니다. HTTP 200도 안전 판정이 아닙니다.",
+    "내부 URL은 공개 홈페이지의 실제 링크에서 얻었습니다. fragment는 제거했고 리다이렉트가 있으면 최종 URL을 저장했습니다.",
+    "HTTPS 공개 HTML만 선정하며 인증서 오류/403/404/자동화 차단은 우회하지 않습니다. 사이트당 최대3개, 루트 경로 최대20%입니다.",
+    "기존 파일과의 중복은 URL 원문 및 www/스킴을 무시한 host+path+query 기준으로 제외했습니다.",
+    "피싱 제외 기준은 기존 두 CSV의 정확한 호스트(www 무시)입니다. 최신 전체 위협 피드 검증이나 수동 보안 감사는 하지 않았습니다.",
+    "새 표본은 인기 사이트의 접근 가능한 HTTPS 공개 페이지에 편향됩니다. 정상 URL 전체를 대표하지 않습니다.",
+    "평가 데이터 분할 시 같은 사이트의 URL이 학습과 평가에 동시에 포함되는지 확인하세요."
+  ],
+  "source_citation": "Le Pochat et al. (2019), Tranco, https://doi.org/10.14722/ndss.2019.23386"
+}

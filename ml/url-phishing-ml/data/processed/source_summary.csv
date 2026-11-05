@@ -1,0 +1,16 @@
+﻿split,source_file,rows,legitimate,phishing
+train,url_lexical_training.csv,8001,4001,4000
+train,openphish_lexical_20261029.csv,210,0,210
+train,legitimate_lexical_20261029.csv,210,210,0
+train,phishing_additional_20261031.csv,23682,0,23682
+train,legitimate_additional_20261031.csv,1792,1792,0
+validation,url_lexical_training.csv,1714,857,857
+validation,openphish_lexical_20261029.csv,45,0,45
+validation,legitimate_lexical_20261029.csv,45,45,0
+validation,phishing_additional_20261031.csv,5075,0,5075
+validation,legitimate_additional_20261031.csv,384,384,0
+test,url_lexical_training.csv,1714,857,857
+test,openphish_lexical_20261029.csv,45,0,45
+test,legitimate_lexical_20261029.csv,45,45,0
+test,phishing_additional_20261031.csv,5075,0,5075
+test,legitimate_additional_20261031.csv,384,384,0

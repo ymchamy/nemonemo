@@ -1,0 +1,33 @@
+{
+  "strategy": "balanced",
+  "formula": "n_train / (n_classes * class_count)",
+  "fit_split": "train",
+  "label_mapping": {
+    "legitimate": 0,
+    "phishing": 1
+  },
+  "train_rows": 33895,
+  "train_class_counts": {
+    "phishing": 27892,
+    "legitimate": 6003
+  },
+  "weights_by_status": {
+    "legitimate": 2.8231717474596034,
+    "phishing": 0.6076115015058081
+  },
+  "weights_by_encoded_label": {
+    "0": 2.8231717474596034,
+    "1": 0.6076115015058081
+  },
+  "weighted_class_mass": {
+    "legitimate": 16947.5,
+    "phishing": 16947.5
+  },
+  "apply_only_to_train": true,
+  "combine_with_class_weight": false,
+  "train_csv_sha256": "321f0e6cce690bfbb7e6c5b2638ec3de78b535cdf50cac4769cdd9cbb54e6fb0",
+  "sample_weights_csv_sha256": "d56e87ca0c67e2fdb3bf9a066a12248b6f0e440ebc2cd017a17eb00cb5a263be",
+  "pipeline_fit_parameter": "model__sample_weight",
+  "activation": "Loaded and validated through configs/paths.json by the training code, then passed to the train-only fit as model__sample_weight.",
+  "purpose": "Equalize class contributions to training loss without deleting phishing rows or duplicating normal rows."
+}

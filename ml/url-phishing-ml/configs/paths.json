@@ -1,0 +1,40 @@
+{
+  "project_name": "url-phishing-ml",
+  "path_base": "project_root",
+  "data": {
+    "source_datasets_dir": "data/source_datasets",
+    "train": "data/processed/train.csv",
+    "validation": "data/processed/validation.csv",
+    "test": "data/processed/test.csv",
+    "external_test": null,
+    "split_manifest": "data/processed/split_manifest.json",
+    "split_summary": "data/processed/split_summary.csv",
+    "source_summary": "data/processed/source_summary.csv",
+    "train_sample_weights": "data/processed/train_sample_weights.csv",
+    "class_weights": "data/processed/class_weights.json",
+    "collection_manifest": "data/metadata/source/20261031/dataset_manifest.json",
+    "source_metadata_dir": "data/metadata/source",
+    "public_suffix_list": "data/reference/public_suffix_list_20261029.dat"
+  },
+  "features": {
+    "prefix": "lex_",
+    "count": 71,
+    "url_column": "url",
+    "label_column": "status"
+  },
+  "labels": {
+    "negative": "legitimate",
+    "positive": "phishing",
+    "suggested_encoding": {
+      "legitimate": 0,
+      "phishing": 1
+    }
+  },
+  "random_seed": 42,
+  "outputs": {
+    "models_dir": "models",
+    "metrics_dir": "reports/metrics",
+    "figures_dir": "reports/figures",
+    "experiments_dir": "reports/experiments"
+  }
+}

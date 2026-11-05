@@ -1,0 +1,22 @@
+{
+  "data/source_datasets/url_lexical_training.csv": "b820cf35c0278f7803e4f218f0e3644663b51e81b80a8986e4fbcd9771981fe3",
+  "data/source_datasets/openphish_lexical_20261029.csv": "d7409207ecd05fed6047319916a319d9e7bfb4d052947940b71f346fee8cd400",
+  "data/source_datasets/legitimate_lexical_20261029.csv": "60102da9e040c30ab5ee5bc337e05e0b6df3129b3c2139d33e42bef5b6bf9022",
+  "data/processed/train.csv": "e1eb76ec38d1bf3d7a3ace8e58656921a34d9a17df7106cc079a42b556f36866",
+  "data/processed/validation.csv": "5b22c56568c453523e5395f431099601bc31aaaa76a2163e6700148f9924755c",
+  "data/processed/test.csv": "261cb476fdbc5349f1c76921eb5e48406ca519f68f6d5b662955c274e7391fda",
+  "data/processed/external_test.csv": "f094e320ae9b90a3ba2404ffadc6661e100cc4fa7052c4bcdf91e193490c93b9",
+  "data/metadata/split/split_summary.csv": "650b8b29392db6d0be1a7a185b9bd599a626200b199a891a375bfef0f41cfc4a",
+  "data/metadata/split/split_manifest.json": "83f957308b523b212b98f40fa9b6b718a5cd069a00da35efa074028321db2a24",
+  "data/metadata/split/excluded_rows.jsonl": "f9a3e80ff3263057bab760d91b51fd30840aad11d0aea34aa5fb9e7a2e1b5789",
+  "data/metadata/split/row_assignments.jsonl": "fd2a52b67a44795d38f1d911af34a4ef2199861d6987fcdc86c884adc11ad97e",
+  "data/metadata/source/url_lexical_training.metadata.json": "3f323f6491e6e97a8d983fd8ab035fb82e27e9b762abb5d237115ee5a9e12c0c",
+  "data/metadata/source/openphish_lexical_20261029.metadata.json": "ad8eecbc80c10e80cedb132d05649526d0eb8abdf8fe940e52a6f4147dca317a",
+  "data/metadata/source/legitimate_lexical_20261029.metadata.json": "b90c18e9481383feac695b41a3dde88491980f558354982c246e2a219317ab80",
+  "data/metadata/source/openphish_lexical_20261029.feed.txt": "17c6d6a6d7b2d4761595702614501b3bd91fe95a632435eec7a7a1dd94f22956",
+  "data/metadata/source/legitimate_lexical_20261029.sources.jsonl": "201df55a1948ab8075ad1b37da00df2bca0dcb98322b50ac26356002fac66489",
+  "data/metadata/source/legitimate_lexical_20261029.tranco.csv": "61f9a02e814b12b9753a55c8e0a6985eb829c7c3587dfc8607c1dce4d754fcab",
+  "data/reference/public_suffix_list_20261029.dat": "0232f4df0831911356e8ee1f4d5c3b6b12c0ed3f6bd66b0f81c8ab5d3d49e9ca",
+  "src/features/url_features.py": "600bcace2df8fcb7621fafd140d21067961a53fae1256d6c1be073824d41bd06",
+  "src/data/registered_domain.py": "ef9204eb60e95784d46004271cfd978e5cecc68b4525dda25925bce0096172c0"
+}
