@@ -1,0 +1,298 @@
+{
+  "run_id": "20261101T064700_675033Z_5358be80",
+  "completed_at_utc": "2026-11-01T06:47:29.262195+00:00",
+  "project_root": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml",
+  "command": ".\\.venv\\Scripts\\python.exe -m src.models.train",
+  "selected_candidate": "random_forest_depthNone",
+  "feature_names_in_order": [
+    "lex_url_length",
+    "lex_hostname_length",
+    "lex_path_length",
+    "lex_query_length",
+    "lex_fragment_length",
+    "lex_count_dot",
+    "lex_count_hyphen",
+    "lex_count_at",
+    "lex_count_question",
+    "lex_count_ampersand",
+    "lex_count_pipe",
+    "lex_count_equal",
+    "lex_count_underscore",
+    "lex_count_tilde",
+    "lex_count_percent",
+    "lex_count_slash",
+    "lex_count_star",
+    "lex_count_colon",
+    "lex_count_comma",
+    "lex_count_semicolon",
+    "lex_count_dollar",
+    "lex_count_space",
+    "lex_count_backslash",
+    "lex_count_hash",
+    "lex_count_plus",
+    "lex_url_digit_count",
+    "lex_url_digit_ratio",
+    "lex_hostname_digit_ratio",
+    "lex_url_uppercase_ratio",
+    "lex_url_non_ascii_ratio",
+    "lex_url_whitespace_count",
+    "lex_has_control_char",
+    "lex_parse_error",
+    "lex_has_hostname",
+    "lex_is_http",
+    "lex_is_https",
+    "lex_has_userinfo",
+    "lex_has_explicit_port",
+    "lex_invalid_port",
+    "lex_has_query",
+    "lex_has_fragment",
+    "lex_hostname_is_ipv4",
+    "lex_hostname_is_ipv6",
+    "lex_hostname_label_count",
+    "lex_hostname_hyphen_count",
+    "lex_hostname_has_empty_label",
+    "lex_hostname_trailing_dot",
+    "lex_has_punycode_label",
+    "lex_path_segment_count",
+    "lex_query_part_count",
+    "lex_path_has_extension",
+    "lex_percent_escape_count",
+    "lex_invalid_percent_count",
+    "lex_encoded_delimiter_count",
+    "lex_url_token_count",
+    "lex_url_token_min_length",
+    "lex_url_token_max_length",
+    "lex_url_token_mean_length",
+    "lex_hostname_token_count",
+    "lex_hostname_token_min_length",
+    "lex_hostname_token_max_length",
+    "lex_hostname_token_mean_length",
+    "lex_path_token_count",
+    "lex_path_token_min_length",
+    "lex_path_token_max_length",
+    "lex_path_token_mean_length",
+    "lex_url_max_char_run",
+    "lex_url_entropy",
+    "lex_hostname_max_char_run",
+    "lex_hostname_entropy",
+    "lex_url_unique_char_ratio"
+  ],
+  "feature_count": 71,
+  "input_contract": "pandas DataFrame of numeric lex_ columns; pipeline selects names in saved order; URL is not a feature",
+  "label_mapping": {
+    "legitimate": 0,
+    "phishing": 1
+  },
+  "positive_class": 1,
+  "threshold": 0.5,
+  "threshold_rule": "phishing_probability >= 0.5",
+  "random_state": 42,
+  "selection_rule": [
+    "max validation phishing F1",
+    "max phishing recall",
+    "max AP",
+    "fixed candidate order if all tie"
+  ],
+  "settings": {
+    "threshold": 0.5,
+    "random_state": 42,
+    "rf_n_jobs": 8,
+    "native_threads": 4,
+    "logistic_max_iter": 5000
+  },
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "pipeline_parameters": {
+    "scale": "passthrough"
+  },
+  "preprocessing": "feature selection; numeric values passed through",
+  "fit_splits": [
+    "train"
+  ],
+  "selection_split": "validation",
+  "refit_on_train_plus_validation": false,
+  "threshold_search": false,
+  "cross_validation": false,
+  "oversampling": false,
+  "training_weighting": {
+    "status": "validated",
+    "strategy": "balanced",
+    "formula": "n_train / (n_classes * class_count)",
+    "fit_split": "train",
+    "apply_only_to_train": true,
+    "combine_with_class_weight": false,
+    "pipeline_fit_parameter": "model__sample_weight",
+    "label_mapping": {
+      "legitimate": 0,
+      "phishing": 1
+    },
+    "train_rows": 33895,
+    "train_class_counts": {
+      "phishing": 27892,
+      "legitimate": 6003
+    },
+    "weights_by_status": {
+      "phishing": 0.6076115015058081,
+      "legitimate": 2.8231717474596034
+    },
+    "weights_by_encoded_label": {
+      "1": 0.6076115015058081,
+      "0": 2.8231717474596034
+    },
+    "weighted_class_mass": {
+      "legitimate": 16947.5,
+      "phishing": 16947.5
+    },
+    "weighted_mass_total": 33895.0,
+    "mean_sample_weight": 1.0,
+    "validation_and_test_weighted": false,
+    "resampling_performed": false,
+    "files": {
+      "train": {
+        "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\processed\\train.csv",
+        "sha256": "321f0e6cce690bfbb7e6c5b2638ec3de78b535cdf50cac4769cdd9cbb54e6fb0"
+      },
+      "train_sample_weights": {
+        "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\processed\\train_sample_weights.csv",
+        "sha256": "d56e87ca0c67e2fdb3bf9a066a12248b6f0e440ebc2cd017a17eb00cb5a263be"
+      },
+      "class_weights": {
+        "path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\processed\\class_weights.json",
+        "sha256": "ea787d28640c64350e5d912d79eb5ce687677ff15a6dbeba5ce2e581cbefda23"
+      }
+    }
+  },
+  "validation_weighted": false,
+  "threshold_selection_weighted": false,
+  "test_csv_loaded": false,
+  "external_test_csv_loaded": false,
+  "data_sha256": {
+    "train": "321f0e6cce690bfbb7e6c5b2638ec3de78b535cdf50cac4769cdd9cbb54e6fb0",
+    "validation": "1d65aee93414b6d5dcff4047cf127bf096761cc7fae88636c003ad0a4da0776c"
+  },
+  "data_audit": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\reports\\experiments\\20261101T064700_675033Z_5358be80\\data_audit.json",
+  "psl": {
+    "parser_version": "icann-psl-grouping-v1",
+    "psl_path": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\data\\reference\\public_suffix_list_20261029.dat",
+    "psl_sha256": "0232f4df0831911356e8ee1f4d5c3b6b12c0ed3f6bd66b0f81c8ab5d3d49e9ca",
+    "psl_bytes": 338012,
+    "sections_used": [
+      "ICANN"
+    ],
+    "private_rules_ignored": true,
+    "exact_rule_count": 6925,
+    "wildcard_rule_count": 16,
+    "exception_rule_count": 8,
+    "default_rule": "*",
+    "idna_normalization": "Python standard-library IDNA 2003 codec",
+    "trailing_root_dot": "One terminal dot removed for grouping",
+    "hostname_underscore_policy": "Accepted for dataset compatibility; no DNS syntax certification",
+    "lookup": "Pure local PSL parser; no network, DNS, or ownership verification"
+  },
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "library_versions": {
+    "cloudpickle": "3.1.2",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.68.0",
+    "joblib": "1.6.0",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "narwhals": "2.28.0",
+    "numpy": "2.5.4",
+    "packaging": "26.3",
+    "pandas": "3.1.0",
+    "pillow": "13.0.0",
+    "pip": "25.2",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "3.0.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "six": "1.17.0",
+    "threadpoolctl": "3.7.0",
+    "tzdata": "2026.6"
+  },
+  "native_threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 4,
+      "prefix": "libscipy_openblas",
+      "filepath": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\.venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+      "version": "0.3.34.106.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 4,
+      "prefix": "vcomp",
+      "filepath": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\.venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 4,
+      "prefix": "libscipy_openblas",
+      "filepath": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\.venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "source_sha256": {
+    "configs/paths.json": "877a6bbdfa91d096a0f0831737b999f592747540e8dea8f87fb813985ff435e8",
+    "configs/training.json": "39e0826823625c40a3192386e84ca195b186662a6aaddc7a6e6b0640cf2e2e90",
+    "src/data/training_data.py": "10d81bb6aeca998104c6edfdba438ca9f2bceaa3523d61a02daec35521fcb07f",
+    "src/data/split_combined_datasets.py": "0e60e11a392f9acdaa74c291bdef26bc82f0675255d080bdca6e5849d5bc54fc",
+    "src/data/registered_domain.py": "ef9204eb60e95784d46004271cfd978e5cecc68b4525dda25925bce0096172c0",
+    "src/features/url_features.py": "600bcace2df8fcb7621fafd140d21067961a53fae1256d6c1be073824d41bd06",
+    "src/models/estimators.py": "d0c52600ea7a8994bdf7cbfd0fd4e9fadb5da2f65726a5e26284245cab85c7d9",
+    "src/models/train.py": "dff6a9eedfbd984df966b619b3fc7e8d72ef6cf8ff94589dd8d46161a37c75ea"
+  },
+  "model_sha256": "4c6eb6e66c6f89c8e96a820e4b34f70e3d66b9970b9aaf82b68dc088906fbcc0",
+  "reload_check": {
+    "labels_identical": true,
+    "probabilities_exactly_identical": false,
+    "probabilities_allclose_rtol_1e_12_atol_1e_15": true,
+    "max_absolute_probability_difference": 1.3877787807814457e-17,
+    "rows": 7263
+  },
+  "outputs": {
+    "models_dir": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\models\\20261101T064700_675033Z_5358be80",
+    "metrics_dir": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\reports\\metrics\\20261101T064700_675033Z_5358be80",
+    "figures_dir": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\reports\\figures\\20261101T064700_675033Z_5358be80",
+    "experiments_dir": "D:\\AndroidStudioProjects\\nemonemo\\ml\\url-phishing-ml\\reports\\experiments\\20261101T064700_675033Z_5358be80"
+  },
+  "warnings": {
+    "logistic_c0.1": [],
+    "logistic_c1.0": [],
+    "random_forest_depth20": [],
+    "random_forest_depthNone": [],
+    "hist_gradient_boosting_leaves15": [],
+    "hist_gradient_boosting_leaves31": []
+  }
+}

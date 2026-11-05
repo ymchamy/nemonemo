@@ -2,13 +2,15 @@
 
 - POST /api/scan            1차 검사 (외부 API: LinkShield, APIVoid, Google Web Risk)
 - POST /api/scan/deep       2차 검사 작업 등록 → scan_id 반환
+- POST /api/scan/url-model  URL 문자열 모델만 검사 → scan_id 반환
 - GET  /api/scan/<scan_id>  2차 검사 결과 조회
 """
 import hmac
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlparse, urlsplit
+from urllib.parse import urlsplit
+from uuid import UUID
 
 from celery.result import AsyncResult
 from flask import Flask, abort, jsonify, request
@@ -30,17 +32,6 @@ def check_api_key():
         given = request.headers.get("X-API-Key", "")
         if not hmac.compare_digest(given, API_KEY):
             abort(401)
-
-
-def _validate_url(url):
-    if not isinstance(url, str) or not url or len(url) > MAX_URL_LEN:
-        return "url이 비어 있거나 너무 깁니다"
-    parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        return "http/https URL만 허용합니다"
-    if not url_is_public(url):
-        return "내부망·로컬 주소이거나 존재하지 않는 도메인입니다"
-    return None
 
 
 # ---------- 1차 검사 (backend_old/app.py에서 옮김) ----------
@@ -268,24 +259,48 @@ def scan_first():
 
 @app.post("/api/scan/deep")
 def scan_deep():
-    data = request.get_json(silent=True) or {}
-    url = data.get("url")
-    if err := _validate_url(url):
-        return jsonify(error=err), 400
-    task = celery.send_task("browser.deep_scan", args=[url])
-    return jsonify(scan_id=task.id, status="queued"), 202
+    return submit_scan("browser.deep_scan")
+
+
+@app.post("/api/scan/url-model")
+def scan_url_model():
+    return submit_scan("url.scan")
+
+
+def submit_scan(task_name):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error_response("JSON 객체로 요청하세요.")
+    try:
+        url = validate_url_format(data.get("url"))
+    except ValueError as error:
+        return error_response(str(error))
+    if not url_is_public(url):
+        return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
+    try:
+        task = celery.send_task(task_name, args=[url], expires=120, retry=False)
+    except Exception:
+        app.logger.warning("Scan queue unavailable: task=%s", task_name)
+        return error_response("추가 검사를 등록하지 못했습니다. 잠시 후 다시 시도하세요.", 503)
+    return jsonify(scan_id=task.id, status="queued", url=url), 202
 
 
 @app.get("/api/scan/<scan_id>")
 def scan_result(scan_id):
-    if len(scan_id) > 64:
-        abort(400)
-    res = AsyncResult(scan_id, app=celery)
-    state = res.state  # PENDING / STARTED / SUCCESS / FAILURE
+    try:
+        if str(UUID(scan_id)) != scan_id:
+            raise ValueError
+    except ValueError:
+        return error_response("올바른 검사 ID가 아닙니다.")
+    try:
+        res = AsyncResult(scan_id, app=celery)
+        state = res.state  # PENDING / STARTED / SUCCESS / FAILURE
+    except Exception:
+        return error_response("추가 검사 결과를 조회하지 못했습니다.", 503)
     if state == "SUCCESS":
         return jsonify(scan_id=scan_id, status="done", result=res.result)
-    if state == "FAILURE":
-        return jsonify(scan_id=scan_id, status="failed", error=type(res.result).__name__), 500
+    if state in ("FAILURE", "REVOKED"):
+        return jsonify(scan_id=scan_id, status="failed", message="추가 검사가 실패하거나 만료되었습니다."), 500
     return jsonify(scan_id=scan_id, status=state.lower())
 
 

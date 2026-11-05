@@ -4,7 +4,7 @@ from common.netguard import url_is_public
 
 from collect import cleanup_old, collect
 from static_model import score_js_dir
-from url_model import score_url
+from common.url_model_client import score_url
 
 
 @app.task(name="browser.deep_scan", bind=True, time_limit=180, soft_time_limit=150)

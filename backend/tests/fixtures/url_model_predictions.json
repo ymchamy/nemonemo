@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://example.com/",
+    "score": 0.6415943454491986
+  },
+  {
+    "url": "https://www.google.com/search?q=hello",
+    "score": 0.0989506330734327
+  },
+  {
+    "url": "http://account-verify-login.example.com/secure/login.php?token=123456789",
+    "score": 0.6247809956302477
+  },
+  {
+    "url": "https://example.com/%2Fadmin%3Fid%3D123#section",
+    "score": 0.8555523832782563
+  },
+  {
+    "url": "https://xn--bcher-kva.example/path",
+    "score": 0.9980007961334161
+  },
+  {
+    "url": "http://192.0.2.1:8080/login",
+    "score": 0.9998464084604345
+  },
+  {
+    "url": "https://[2001:db8::1]/",
+    "score": 0.9895025556375073
+  },
+  {
+    "url": "https://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/ahttps://example.com/a",
+    "score": 0.9964180073048999
+  }
+]

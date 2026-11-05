@@ -1,0 +1,4 @@
+# The frozen model manifest checks the extractor's exact bytes.
+/ml/url-phishing-ml/src/features/url_features.py -text
+/backend/worker_browser/url_model/url_features.py -text
+*.joblib binary

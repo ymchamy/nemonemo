@@ -54,6 +54,8 @@ import androidx.core.content.ContextCompat
 
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.data.remote.sendUrlToServer
+import com.example.myapplication.data.remote.startUrlModelScan
+import com.example.myapplication.data.remote.awaitUrlModelResult
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.isActive
@@ -130,6 +132,12 @@ fun MainScreen() {
     var isChecking by remember {
         mutableStateOf(false)
     }
+    var submittedUrl by rememberSaveable { mutableStateOf<String?>(null) }
+    var modelScanId by rememberSaveable { mutableStateOf<String?>(null) }
+    var modelMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isSubmittingModel by remember { mutableStateOf(false) }
+    val isModelChecking = isSubmittingModel || modelScanId != null
+    val isBusy = isChecking || isModelChecking
 
     // 같은 이미지를 다시 선택해도 새로 추출하기 위한 번호
     var qrScanRequestId by rememberSaveable {
@@ -170,6 +178,8 @@ fun MainScreen() {
             qrDecodedValue = null
             urlError = null
             message = null
+            submittedUrl = null
+            modelMessage = null
 
             isExtracting = true
             qrScanRequestId += 1
@@ -235,9 +245,21 @@ fun MainScreen() {
         }
     }
 
-    // 3. URL 또는 이미지가 있으면 검사 버튼 활성화
-    val hasInput =
-        urlInput.isNotBlank() || selectedImageUri != null
+    // 저장한 검사 ID로 화면 회전 후에도 같은 작업의 결과를 계속 조회합니다.
+    LaunchedEffect(modelScanId) {
+        val scanId = modelScanId ?: return@LaunchedEffect
+        val checkedUrl = submittedUrl ?: return@LaunchedEffect
+        try {
+            val receipt = awaitUrlModelResult(scanId, checkedUrl)
+            modelMessage = "${receipt.message}\n검사 URL: ${receipt.url}"
+            modelScanId = null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            modelMessage = if (e is IOException) e.message else "추가 검사 결과를 처리하지 못했습니다."
+            modelScanId = null
+        }
+    }
 
     // 4. 화면 구성
     Scaffold(
@@ -267,7 +289,7 @@ fun MainScreen() {
             // URL 입력란
             OutlinedTextField(
                 value = urlInput,
-                enabled = !isChecking,
+                enabled = !isBusy,
                 onValueChange = { newValue ->
                     inputSource = InputSource.MANUAL
                     urlInput = newValue
@@ -276,6 +298,8 @@ fun MainScreen() {
                     qrDecodedValue = null
                     urlError = null
                     message = null
+                    submittedUrl = null
+                    modelMessage = null
                 },
                 modifier = Modifier.fillMaxWidth(),
                 label = {
@@ -313,7 +337,7 @@ fun MainScreen() {
                         )
                     )
                 },
-                enabled = !isChecking,
+                enabled = !isBusy,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -352,13 +376,15 @@ fun MainScreen() {
             Button(
                 onClick = sendClick@{
                     // 버튼 상태가 화면에 반영되기 전의 연속 클릭도 방지합니다.
-                    if (isChecking || isExtracting) {
+                    if (isChecking || isSubmittingModel || modelScanId != null || isExtracting) {
                         return@sendClick
                     }
 
                     focusManager.clearFocus()
                     urlError = null
                     message = null
+                    modelMessage = null
+                    submittedUrl = null
 
                     // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
@@ -384,10 +410,12 @@ fun MainScreen() {
 
                         else -> {
                             isChecking = true
+                            submittedUrl = candidate
 
                             scope.launch {
                                 try {
                                     val receipt = sendUrlToServer(candidate)
+                                    submittedUrl = receipt.url
 
                                     message =
                                         "${receipt.message}\n검사 URL: ${receipt.url}"
@@ -413,7 +441,7 @@ fun MainScreen() {
                         }
                     }
                 },
-                enabled = !isExtracting && !isChecking,
+                enabled = !isExtracting && !isBusy && urlToCheck.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -431,6 +459,36 @@ fun MainScreen() {
                     text = currentMessage,
                     style = MaterialTheme.typography.bodyMedium
                 )
+            }
+
+            if (submittedUrl != null && !isChecking) {
+                OutlinedButton(
+                    onClick = modelClick@{
+                        if (isChecking || isSubmittingModel || modelScanId != null) return@modelClick
+                        val checkedUrl = submittedUrl ?: return@modelClick
+                        isSubmittingModel = true
+                        modelMessage = null
+                        scope.launch {
+                            try {
+                                modelScanId = startUrlModelScan(checkedUrl)
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                modelMessage = if (e is IOException) e.message else "추가 검사를 시작하지 못했습니다."
+                            } finally {
+                                isSubmittingModel = false
+                            }
+                        }
+                    },
+                    enabled = !isBusy,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(if (isModelChecking) "URL 문자열 모델 검사 중…" else "추가 검사: URL 문자열 모델")
+                }
+            }
+
+            modelMessage?.let {
+                Text(text = it, style = MaterialTheme.typography.bodyMedium)
             }
 
             Text(

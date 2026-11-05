@@ -10,12 +10,13 @@ Celery 작업으로 2차 검사(URL 문자열 모델, JS 정적 모델, 이후 �
 | --- | --- | --- | --- | --- |
 | redis | redis:7-alpine | public, internal | 없음 | Celery 브로커 + 결과 저장. requirepass, 호스트 포트 미노출 |
 | flask | python:3.11-slim | public | 없음 | API 서버 (gunicorn, :5000) |
+| worker-url | python:3.13.7-slim | public | ./models(ro) | URL 문자열 모델 (학습 환경 버전 고정) |
 | worker-browser | python:3.11-slim + Playwright Chromium | public | shared(rw), ./models(ro) | JS 수집, URL 모델, JS 정적 모델 |
 | worker-sandbox | python:3.11-slim | internal (인터넷 차단) | shared(ro) | 동적 분석 자리. 현재 더미 |
 
 - `internal` 네트워크는 `internal: true` → 외부·DNS·호스트 PC 접근 불가. redis만 양쪽 네트워크에 연결.
 - `shared` 볼륨: browser가 `/shared/{scan_id}/js/{sha256}.js`로 저장, sandbox는 읽기 전용.
-- `./models`: 학습된 모델 파일만 둔다 (코드 아님). `url_model.pkl`, `js_static.bin`, `js_static.json`.
+- `./models`: 모델·추론 설정만 둔다. `hist_gradient_boosting_leaves31.joblib`, `url_model.json`, `js_static.bin`, `js_static.json`.
 
 ## 폴더 구조
 
@@ -30,8 +31,10 @@ server/                   # flask
 worker_browser/
   tasks.py                # browser.deep_scan
   collect.py              # Playwright 방문, JS 수집, 요청별 내부망 차단
-  url_model/              # url_features.py(학습 코드로 교체 예정), __init__.py(score_url)
+  url_model/              # 학습 원본 71개 특징, frozen pipeline 추론 (worker-url 이미지에서 사용)
   static_model/           # js_features.py(학습 코드로 교체 예정), __init__.py(score_js_dir)
+worker_url/
+  tasks.py                # url.scan(추가 검사), url.score(browser에서 호출)
 worker_sandbox/
   tasks.py                # sandbox.dynamic_scan(더미), sandbox.selftest(격리 확인)
 models/                   # bind mount, git에 올리지 않음
@@ -39,16 +42,22 @@ models/                   # bind mount, git에 올리지 않음
 
 ## 요청 흐름
 
+앱 기본 흐름: URL 직접 입력 / QR 추출 → `POST /api/scan` (외부 API) → 사용자 추가 검사 →
+`POST /api/scan/url-model` → `url.scan` 작업 → `GET /api/scan/<scan_id>` 조회.
+URL 모델은 학습 기록의 71개 열·클래스 1·권장 임계값 0.8을 사용한다.
+`scripts/prepare_url_model.py`로 모델·특징 추출기 SHA-256을 검증하고 배치한다.
+아래는 별도로 유지되는 브라우저 수집 흐름이다.
+
 1. `POST /api/scan/deep {"url": ...}` → URL 검증(http/https, 공인 IP) → `send_task("browser.deep_scan")` → `scan_id` 반환 (202)
-2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장 → 최종 URL이 다르면 URL 모델 한 번 더 → 정적 모델 점수(max/평균)
+2. worker-browser: 별도 url 큐에 URL 모델 요청 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장 → 최종 URL이 다르면 URL 모델 한 번 더 → 정적 모델 점수(max/평균)
 3. 결과를 redis에 저장. `cloaking`, `dynamic_js`는 아직 `null`
 4. `GET /api/scan/<scan_id>` → queued / started / done / failed
 
 ## 반드시 지킬 규칙
 
-- **Python 3.11 고정** (esprima 빌드 문제). fastText는 `fasttext-wheel` + `numpy<2`.
+- **브라우저/JS 환경은 Python 3.11 고정** (esprima 빌드 문제). fastText는 `fasttext-wheel` + `numpy<2`. URL 전용 워커는 학습 당시 Python 3.13.7·NumPy 2.5.4·sklearn 1.9.1을 별도로 사용한다.
 - **Celery는 JSON 직렬화만** (`task_serializer`, `result_serializer`, `accept_content` 모두 json). pickle 금지.
-- **flask는 워커 코드를 import하지 않는다.** 작업은 `send_task("이름")`으로만 등록. 작업 이름 접두어 `browser.*` / `sandbox.*`로 큐가 갈린다.
+- **flask는 워커 코드를 import하지 않는다.** 작업은 `send_task("이름")`으로만 등록. 작업 이름 접두어 `url.*` / `browser.*` / `sandbox.*`로 큐가 갈린다.
 - **sandbox는 실행 중 인터넷이 없다.** 필요한 패키지·브라우저는 전부 Dockerfile 빌드 단계에서 설치.
 - **수집 JS는 browser에서 절대 Node 등으로 실행하지 않는다.** 정적 분석은 코드 읽기만.
 - **SSRF 방지 유지**: flask 입력 검사 + 워커 재검사 + Playwright `ctx.route`로 모든 요청 검사, WebSocket 미연결, Service Worker 차단, 다운로드 거부.

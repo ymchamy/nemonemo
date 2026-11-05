@@ -1,0 +1,9 @@
+celery[redis]==5.4.0
+kombu==5.3.7
+# Exact numeric runtime used to freeze the selected pipeline.
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+threadpoolctl==3.7.0

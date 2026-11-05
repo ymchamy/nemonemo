@@ -16,6 +16,7 @@ app.conf.update(
     accept_content=["json"],
     # 작업 이름 접두어로 큐 분리
     task_routes={
+        "url.*": {"queue": "url"},
         "browser.*": {"queue": "browser"},
         "sandbox.*": {"queue": "sandbox"},
     },
