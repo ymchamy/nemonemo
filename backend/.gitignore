@@ -5,3 +5,4 @@ __pycache__/
 models/*
 !models/.gitkeep
 !models/url_model.pkl
+!models/dynamic_rf.pkl
