@@ -27,3 +27,15 @@ __pycache__/
 /backend/server.env
 /backend/models/*
 !/backend/models/.gitkeep
+
+# 동적 분석 데이터셋·피처 CSV (용량이 커서 커밋하지 않음)
+/backend/data/
+
+# 동적 분석 학습·테스트용 (로컬에만 보관)
+/backend/worker_sandbox/build_dataset.py
+/backend/worker_sandbox/build_from_processed.py
+/backend/worker_sandbox/prepare_compphish.py
+/backend/worker_sandbox/train_dynamic.py
+/backend/worker_sandbox/train_with_extra.py
+/backend/worker_sandbox/run_tests.py
+/backend/worker_sandbox/test_samples
