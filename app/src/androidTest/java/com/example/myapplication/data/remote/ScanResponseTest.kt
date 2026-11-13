@@ -136,6 +136,105 @@ class ScanResponseTest {
         }
     }
 
+    private fun deepResponse(result: JSONObject) = BackendResponse(
+        JSONObject().put("status", "done").put("scan_id", scanId).put("result", result.put("url", url)).toString(),
+        200, "application/json",
+    )
+
+    private fun fullDeepResult(staticScore: Double, suspicious: Boolean) = JSONObject()
+        .put("url_model", JSONObject().put("status", "ok").put("score", 0.12).put("phishing", false).put("threshold", 0.5))
+        .put("collect", JSONObject().put("final_url", "https://example.com/home").put("status", 200)
+            .put("redirect_chain", JSONArray().put(url)).put("js_files", 4).put("error", JSONObject.NULL))
+        .put("url_model_final", JSONObject().put("status", "ok").put("score", 0.2).put("phishing", false).put("threshold", 0.5))
+        .put("static_js", JSONObject().put("status", "ok").put("score_max", staticScore).put("score_mean", 0.3)
+            .put("threshold", 0.66).put("suspicious", suspicious).put("files", 4).put("failed", 1))
+        .put("cloaking", JSONObject.NULL)
+        .put("dynamic_js", JSONObject.NULL)
+
+    @Test
+    fun deepScanSubmitsOnceAndParsesEverySection() = runBlocking {
+        val calls = mutableListOf<String>()
+        val replies = ArrayDeque(listOf(
+            BackendResponse("""{"status":"queued","scan_id":"$scanId","url":"$url"}""", 202, "application/json"),
+            BackendResponse("""{"status":"started","scan_id":"$scanId"}""", 200, "application/json"),
+            deepResponse(fullDeepResult(0.8123, true)),
+        ))
+        val result = awaitDeepScan(url, request = { method, path, _ ->
+            calls += "$method $path"
+            replies.removeFirst()
+        }, pause = {})
+        assertEquals(listOf("POST /api/scan/deep", "GET /api/scan/$scanId", "GET /api/scan/$scanId"), calls)
+        assertEquals(UrlModelResult.Detection(0.12, false, 0.5), result.urlModel)
+        assertEquals(UrlModelResult.Detection(0.2, false, 0.5), result.finalUrlModel)
+        assertEquals(PageVisit("https://example.com/home", 200, 1, 4, null), result.visit)
+        assertEquals(StaticJsResult.Detection(0.8123, 0.3, 0.66, true, 4, 1), result.staticJs)
+        assertEquals(DynamicJsResult.NotConnected, result.dynamicJs)
+
+        val display = formatDeepScanResult(result)
+        assertTrue(display.contains("위험 신호가 발견"))
+        assertTrue(display.contains("최고 81.23%"))
+        assertTrue(display.contains("의심 스크립트 있음"))
+        assertTrue(display.contains("기준 66%"))
+        assertTrue(display.contains("최종 URL: https://example.com/home"))
+        assertTrue(display.contains("JS 동적 분석: 준비 중"))
+    }
+
+    @Test
+    fun deepScanWithMissingModelsNeverClaimsBenign() {
+        val result = (parseJobState(deepResponse(JSONObject()
+            .put("url_model", JSONObject().put("status", "model_missing"))
+            .put("collect", JSONObject().put("final_url", JSONObject.NULL).put("error", "TimeoutError"))
+            .put("static_js", JSONObject().put("status", "model_missing").put("files", 0))
+            .put("dynamic_js", JSONObject().put("status", "error"))), scanId, url, ::parseDeepScanResult)
+            as JobState.Complete).result
+        assertEquals(UrlModelResult.Unavailable, result.urlModel)
+        assertNull(result.finalUrlModel)
+        assertEquals(StaticJsResult.Unavailable, result.staticJs)
+        assertEquals(DynamicJsResult.Unavailable, result.dynamicJs)
+        val display = formatDeepScanResult(result)
+        assertTrue(display.contains("일부 항목을 확인하지 못했습니다"))
+        assertTrue(display.contains("페이지 방문: 실패"))
+        assertFalse(display.contains("미탐지 (안전"))
+    }
+
+    @Test
+    fun deepScanBenignOnlyWhenEverySectionWasChecked() {
+        val result = parseDeepScanResult(fullDeepResult(0.1, false).put("url", url))
+        assertTrue(formatDeepScanResult(result).contains("위험 신호 미탐지 (안전을 보장하지 않음)"))
+    }
+
+    @Test
+    fun dynamicSandboxResultIsShownWhenServerConnectsIt() {
+        val result = parseDeepScanResult(fullDeepResult(0.1, false).put("url", url).put("dynamic_js", JSONObject()
+            .put("status", "ok").put("model", JSONObject().put("status", "ok")
+                .put("score", 0.91).put("threshold", 0.5).put("phishing", true))))
+        assertEquals(DynamicJsResult.Detection(0.91, 0.5, true), result.dynamicJs)
+        assertTrue(formatDeepScanResult(result).contains("JS 동적 분석: 91.00% · 피싱 의심"))
+    }
+
+    @Test
+    fun pageWithoutScriptsShowsNoScriptsInsteadOfUnavailable() {
+        val result = parseDeepScanResult(fullDeepResult(0.1, false).put("url", url)
+            .put("dynamic_js", JSONObject().put("status", "no_js")))
+        assertEquals(DynamicJsResult.NoScripts, result.dynamicJs)
+        assertTrue(formatDeepScanResult(result).contains("JS 동적 분석: 분석할 스크립트 없음"))
+
+        val timedOut = parseDeepScanResult(fullDeepResult(0.1, false).put("url", url)
+            .put("dynamic_js", JSONObject().put("status", "error:TimeoutError")))
+        assertEquals(DynamicJsResult.Unavailable, timedOut.dynamicJs)
+        assertTrue(formatDeepScanResult(timedOut).contains("일부 항목을 확인하지 못했습니다"))
+    }
+
+    @Test
+    fun blockedDeepScanIsReportedAsError() {
+        try {
+            parseDeepScanResult(JSONObject().put("url", url).put("error", "blocked_non_public_url"))
+            throw AssertionError("Expected blocked result to be rejected")
+        } catch (expected: IOException) {
+            assertTrue(expected.message.orEmpty().contains("내부망"))
+        }
+    }
+
     @Test
     fun allProvidersFailedStillReturnsFirstStageResultForAdditionalScan() {
         val result = parseScanResponse(

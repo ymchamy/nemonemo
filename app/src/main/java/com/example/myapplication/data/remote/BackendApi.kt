@@ -28,6 +28,54 @@ internal sealed interface ModelScanState {
     data class Complete(val result: UrlModelResult) : ModelScanState
 }
 
+/** Celery 작업 조회 상태. URL 모델 검사와 정밀 검사가 함께 사용합니다. */
+internal sealed interface JobState<out T> {
+    data object Pending : JobState<Nothing>
+    data class Complete<T>(val result: T) : JobState<T>
+}
+
+/** 정밀 검사(/api/scan/deep) 결과. 각 항목은 확인 불가일 수 있습니다. */
+data class DeepScanResult(
+    val visit: PageVisit,
+    val urlModel: UrlModelResult,
+    // 최종 URL이 입력 URL과 다를 때만 서버가 한 번 더 검사합니다.
+    val finalUrlModel: UrlModelResult?,
+    val staticJs: StaticJsResult,
+    val dynamicJs: DynamicJsResult,
+)
+
+data class PageVisit(
+    val finalUrl: String?,
+    val httpStatus: Int?,
+    val redirectCount: Int,
+    val jsFiles: Int,
+    val error: String?,
+)
+
+sealed interface StaticJsResult {
+    data class Detection(
+        val scoreMax: Double,
+        val scoreMean: Double,
+        val threshold: Double,
+        val suspicious: Boolean,
+        val files: Int,
+        val failed: Int,
+    ) : StaticJsResult
+
+    /** 수집한 스크립트가 없거나 모두 분석할 수 없는 경우 */
+    data class NoScripts(val files: Int) : StaticJsResult
+    data object Unavailable : StaticJsResult
+}
+
+sealed interface DynamicJsResult {
+    data class Detection(val score: Double, val threshold: Double, val phishing: Boolean) : DynamicJsResult
+    /** 서버에서 동적 분석을 아직 연결하지 않은 경우(dynamic_js = null) */
+    data object NotConnected : DynamicJsResult
+    /** 페이지에서 수집한 스크립트가 없어 동적 분석을 하지 않은 경우(status = no_js) */
+    data object NoScripts : DynamicJsResult
+    data object Unavailable : DynamicJsResult
+}
+
 sealed interface UrlModelResult {
     data class Detection(
         val score: Double,
@@ -69,14 +117,43 @@ internal suspend fun awaitUrlModelScan(
     url: String,
     request: suspend (String, String, String?) -> BackendResponse,
     pause: suspend () -> Unit,
-): UrlModelResult {
-    val submission = request("POST", "/api/scan/url-model", url)
+): UrlModelResult = awaitScanJob("/api/scan/url-model", url, request, pause) { result ->
+    parseUrlModelResult(result.optJSONObject("url_model"))
+}
+
+// 서버 작업 제한 180초 + 큐 대기를 고려한 앱 대기 시간입니다.
+private const val DEEP_SCAN_TIMEOUT_MS = 200_000L
+
+suspend fun requestDeepScan(url: String): DeepScanResult =
+    withTimeoutOrNull(DEEP_SCAN_TIMEOUT_MS) {
+        awaitDeepScan(
+            url,
+            request = { method, path, bodyUrl -> requestBackend(method, path, bodyUrl, readTimeout = 10_000) },
+            pause = { delay(1_500) },
+        )
+    } ?: throw SocketTimeoutException("정밀 검사 대기 시간이 초과되었습니다.")
+
+internal suspend fun awaitDeepScan(
+    url: String,
+    request: suspend (String, String, String?) -> BackendResponse,
+    pause: suspend () -> Unit,
+): DeepScanResult = awaitScanJob("/api/scan/deep", url, request, pause, ::parseDeepScanResult)
+
+/** 작업을 한 번 등록하고 완료될 때까지 조회합니다. 조회 중 재등록하지 않습니다. */
+private suspend fun <T> awaitScanJob(
+    submitPath: String,
+    url: String,
+    request: suspend (String, String, String?) -> BackendResponse,
+    pause: suspend () -> Unit,
+    parseResult: (JSONObject) -> T,
+): T {
+    val submission = request("POST", submitPath, url)
     val scanId = parseModelSubmission(submission, url)
     while (true) {
         val response = request("GET", "/api/scan/$scanId", null)
-        when (val state = parseModelScanState(response, scanId, url)) {
-            is ModelScanState.Complete -> return state.result
-            ModelScanState.Pending -> pause()
+        when (val state = parseJobState(response, scanId, url, parseResult)) {
+            is JobState.Complete -> return state.result
+            JobState.Pending -> pause()
         }
     }
 }
@@ -207,20 +284,182 @@ internal fun parseModelSubmission(response: BackendResponse, expectedUrl: String
     return id!!
 }
 
-internal fun parseModelScanState(response: BackendResponse, scanId: String, expectedUrl: String): ModelScanState {
+internal fun parseModelScanState(response: BackendResponse, scanId: String, expectedUrl: String): ModelScanState =
+    when (val state = parseJobState(response, scanId, expectedUrl) { parseUrlModelResult(it.optJSONObject("url_model")) }) {
+        is JobState.Complete -> ModelScanState.Complete(state.result)
+        JobState.Pending -> ModelScanState.Pending
+    }
+
+internal fun <T> parseJobState(
+    response: BackendResponse,
+    scanId: String,
+    expectedUrl: String,
+    parseResult: (JSONObject) -> T,
+): JobState<T> {
     val json = parseResponseObject(response.text, response.code, response.contentType)
     requireSuccess(response, json)
     if (json.opt("scan_id") != scanId) throw IOException("추가 검사 ID가 일치하지 않습니다.")
     return when (json.optString("status")) {
-        "queued", "pending", "started", "retry" -> ModelScanState.Pending
+        "queued", "pending", "started", "retry" -> JobState.Pending
         "done" -> {
             val result = json.optJSONObject("result")
             if (result?.opt("url") != expectedUrl) throw IOException("추가 검사 URL이 일치하지 않습니다.")
-            ModelScanState.Complete(parseUrlModelResult(result.optJSONObject("url_model")))
+            JobState.Complete(parseResult(result))
         }
         "failed" -> throw IOException("추가 검사가 실패했습니다. 다시 시도해주세요.")
         else -> throw IOException("알 수 없는 추가 검사 상태를 받았습니다.")
     }
+}
+
+internal fun parseDeepScanResult(result: JSONObject): DeepScanResult {
+    // 워커가 URL을 다시 검사해 차단한 경우 결과 항목 없이 error만 옵니다.
+    if (result.has("error")) {
+        throw IOException(
+            if (result.opt("error") == "blocked_non_public_url") {
+                "내부망·로컬 주소라 정밀 검사를 하지 않았습니다."
+            } else {
+                "정밀 검사를 완료하지 못했습니다."
+            }
+        )
+    }
+    return DeepScanResult(
+        visit = parsePageVisit(result.optJSONObject("collect")),
+        urlModel = parseUrlModelResult(result.optJSONObject("url_model")),
+        finalUrlModel = result.optJSONObject("url_model_final")?.let(::parseUrlModelResult),
+        staticJs = parseStaticJsResult(result.optJSONObject("static_js")),
+        dynamicJs = parseDynamicJsResult(result, "dynamic_js"),
+    )
+}
+
+private fun JSONObject.optCount(name: String): Int =
+    (opt(name) as? Number)?.toInt()?.takeIf { it >= 0 } ?: 0
+
+private fun JSONObject.optProbability(name: String): Double? =
+    (opt(name) as? Number)?.toDouble()?.takeIf { it.isFinite() && it in 0.0..1.0 }
+
+internal fun parsePageVisit(collect: JSONObject?): PageVisit {
+    if (collect == null) return PageVisit(null, null, 0, 0, "missing")
+    val finalUrl = (collect.opt("final_url") as? String)?.takeIf { it.isNotBlank() }
+    return PageVisit(
+        finalUrl = finalUrl,
+        httpStatus = (collect.opt("status") as? Number)?.toInt()?.takeIf { it in 100..599 },
+        redirectCount = collect.optJSONArray("redirect_chain")?.length() ?: 0,
+        jsFiles = collect.optCount("js_files"),
+        error = (collect.opt("error") as? String)?.takeIf { it.isNotBlank() }
+            ?: if (finalUrl == null) "unknown" else null,
+    )
+}
+
+internal fun parseStaticJsResult(js: JSONObject?): StaticJsResult {
+    return when (js?.optString("status")) {
+        "ok" -> {
+            val scoreMax = js.optProbability("score_max") ?: return StaticJsResult.Unavailable
+            val scoreMean = js.optProbability("score_mean") ?: return StaticJsResult.Unavailable
+            val threshold = js.optProbability("threshold") ?: return StaticJsResult.Unavailable
+            val suspicious = js.opt("suspicious") as? Boolean ?: return StaticJsResult.Unavailable
+            StaticJsResult.Detection(
+                scoreMax, scoreMean, threshold, suspicious,
+                files = js.optCount("files"),
+                failed = js.optCount("failed"),
+            )
+        }
+        "no_scorable_js" -> StaticJsResult.NoScripts(js.optCount("files"))
+        else -> StaticJsResult.Unavailable
+    }
+}
+
+internal fun parseDynamicJsResult(result: JSONObject, key: String): DynamicJsResult {
+    if (!result.has(key) || result.isNull(key)) return DynamicJsResult.NotConnected
+    // sandbox.dynamic_scan 형식: {"status":"ok", "model":{"status":"ok","score","threshold","phishing"}}
+    val dynamic = result.optJSONObject(key) ?: return DynamicJsResult.Unavailable
+    when (dynamic.optString("status")) {
+        "ok" -> Unit
+        "no_js" -> return DynamicJsResult.NoScripts
+        else -> return DynamicJsResult.Unavailable   // error:TimeoutError 등
+    }
+    val model = dynamic.optJSONObject("model") ?: return DynamicJsResult.Unavailable
+    if (model.optString("status") != "ok") return DynamicJsResult.Unavailable
+    val score = model.optProbability("score") ?: return DynamicJsResult.Unavailable
+    val threshold = model.optProbability("threshold") ?: return DynamicJsResult.Unavailable
+    val phishing = model.opt("phishing") as? Boolean ?: return DynamicJsResult.Unavailable
+    return DynamicJsResult.Detection(score, threshold, phishing)
+}
+
+private fun percent(value: Double, digits: Int = 2): String =
+    String.format(Locale.KOREA, "%.${digits}f%%", value * 100)
+
+private fun visitErrorText(error: String): String = when (error) {
+    "timeout" -> "시간 초과"
+    "missing", "unknown" -> "결과 없음"
+    else -> "접속 오류"
+}
+
+private fun urlModelLine(label: String, result: UrlModelResult): String = when (result) {
+    is UrlModelResult.Detection ->
+        "$label: ${percent(result.score)} · ${if (result.phishing) "피싱 의심" else "피싱 미탐지"} " +
+            "(기준 ${percent(result.threshold, 0)})"
+    UrlModelResult.Unavailable -> "$label: 확인 불가"
+}
+
+fun formatDeepScanResult(result: DeepScanResult): String {
+    val lines = mutableListOf<String>()
+    val visit = result.visit
+
+    val risky = listOfNotNull(
+        (result.urlModel as? UrlModelResult.Detection)?.phishing,
+        (result.finalUrlModel as? UrlModelResult.Detection)?.phishing,
+        (result.staticJs as? StaticJsResult.Detection)?.suspicious,
+        (result.dynamicJs as? DynamicJsResult.Detection)?.phishing,
+    ).any { it }
+    val allChecked = result.urlModel is UrlModelResult.Detection &&
+        (result.finalUrlModel == null || result.finalUrlModel is UrlModelResult.Detection) &&
+        result.staticJs is StaticJsResult.Detection &&
+        result.dynamicJs !is DynamicJsResult.Unavailable
+    lines += when {
+        risky -> "종합: 위험 신호가 발견되었습니다. 접속에 주의하세요."
+        allChecked -> "종합: 정밀 검사에서 위험 신호 미탐지 (안전을 보장하지 않음)"
+        else -> "종합: 위험 신호는 없었지만 일부 항목을 확인하지 못했습니다."
+    }
+
+    lines += if (visit.error == null) {
+        val status = visit.httpStatus?.let { " (HTTP $it)" }.orEmpty()
+        "페이지 방문: 완료$status"
+    } else if (visit.finalUrl != null) {
+        // 로딩 시간 초과여도 그때까지 받은 스크립트는 분석합니다.
+        "페이지 방문: 일부 완료 (${visitErrorText(visit.error)})"
+    } else {
+        "페이지 방문: 실패 (${visitErrorText(visit.error)})"
+    }
+    visit.finalUrl?.let { finalUrl ->
+        if (result.finalUrlModel != null || visit.redirectCount > 0) {
+            lines += "최종 URL: $finalUrl (리다이렉트 ${visit.redirectCount}회)"
+        }
+    }
+
+    lines += urlModelLine("URL 모델 (입력 URL)", result.urlModel)
+    result.finalUrlModel?.let { lines += urlModelLine("URL 모델 (최종 URL)", it) }
+
+    lines += when (val js = result.staticJs) {
+        is StaticJsResult.Detection -> {
+            val verdict = if (js.suspicious) "의심 스크립트 있음" else "의심 스크립트 미탐지"
+            val failed = if (js.failed > 0) ", 분석 실패 ${js.failed}개" else ""
+            "JS 정적 분석: 최고 ${percent(js.scoreMax)} · $verdict (기준 ${percent(js.threshold, 0)})\n" +
+                "  스크립트 ${js.files}개$failed, 평균 ${percent(js.scoreMean)}"
+        }
+        is StaticJsResult.NoScripts -> "JS 정적 분석: 분석할 스크립트 없음 (수집 ${js.files}개)"
+        StaticJsResult.Unavailable -> "JS 정적 분석: 확인 불가"
+    }
+
+    lines += when (val dynamic = result.dynamicJs) {
+        is DynamicJsResult.Detection ->
+            "JS 동적 분석: ${percent(dynamic.score)} · ${if (dynamic.phishing) "피싱 의심" else "피싱 미탐지"} " +
+                "(기준 ${percent(dynamic.threshold, 0)})"
+        DynamicJsResult.NotConnected -> "JS 동적 분석: 준비 중"
+        DynamicJsResult.NoScripts -> "JS 동적 분석: 분석할 스크립트 없음"
+        DynamicJsResult.Unavailable -> "JS 동적 분석: 확인 불가"
+    }
+
+    return "정밀 검사 결과\n" + lines.joinToString("\n")
 }
 
 internal fun parseUrlModelResult(model: JSONObject?): UrlModelResult {

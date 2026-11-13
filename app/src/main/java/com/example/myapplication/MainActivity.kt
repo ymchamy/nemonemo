@@ -59,6 +59,9 @@ import com.example.myapplication.data.remote.formatUrlModelResult
 import com.example.myapplication.data.remote.UrlReceipt
 import com.example.myapplication.data.remote.UrlModelResult
 import com.example.myapplication.data.remote.requestUrlModelScan
+import com.example.myapplication.data.remote.DeepScanResult
+import com.example.myapplication.data.remote.formatDeepScanResult
+import com.example.myapplication.data.remote.requestDeepScan
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.isActive
@@ -98,6 +101,7 @@ enum class InputSource {
 fun MainScreen(
     sendUrl: suspend (String) -> UrlReceipt = ::sendUrlToServer,
     scanAdditional: suspend (String) -> UrlModelResult = ::requestUrlModelScan,
+    scanDeep: suspend (String) -> DeepScanResult = ::requestDeepScan,
 ) {
     // 1. 화면에서 기억할 값
     var urlInput by rememberSaveable {
@@ -118,6 +122,8 @@ fun MainScreen(
     var checkedUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var additionalMessage by rememberSaveable { mutableStateOf<String?>(null) }
     var isAdditionalChecking by remember { mutableStateOf(false) }
+    var deepMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isDeepChecking by remember { mutableStateOf(false) }
     var inputSource by rememberSaveable {
         mutableStateOf(InputSource.MANUAL)
     }
@@ -133,7 +139,7 @@ fun MainScreen(
     var isChecking by remember {
         mutableStateOf(false)
     }
-    val isBusy = isChecking || isAdditionalChecking
+    val isBusy = isChecking || isAdditionalChecking || isDeepChecking
 
     // 같은 이미지를 다시 선택해도 새로 추출하기 위한 번호
     var qrScanRequestId by rememberSaveable {
@@ -176,6 +182,7 @@ fun MainScreen(
             message = null
             checkedUrl = null
             additionalMessage = null
+            deepMessage = null
 
             isExtracting = true
             qrScanRequestId += 1
@@ -280,6 +287,7 @@ fun MainScreen(
                     message = null
                     checkedUrl = null
                     additionalMessage = null
+                    deepMessage = null
                 },
                 modifier = Modifier.fillMaxWidth().testTag("url-input"),
                 label = {
@@ -365,6 +373,7 @@ fun MainScreen(
                     message = null
                     checkedUrl = null
                     additionalMessage = null
+                    deepMessage = null
 
                     // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
@@ -473,12 +482,54 @@ fun MainScreen(
                 if (additionalMessage == null && !isAdditionalChecking) {
                     Text("추가 검사를 누르면 URL 문자열 모델로 분석합니다.", style = MaterialTheme.typography.bodySmall)
                 }
+
+                OutlinedButton(
+                    onClick = {
+                        if (!isBusy && !isExtracting) {
+                            isDeepChecking = true
+                            deepMessage = null
+                            scope.launch {
+                                try {
+                                    deepMessage = formatDeepScanResult(scanDeep(firstCheckedUrl))
+                                } catch (error: CancellationException) {
+                                    throw error
+                                } catch (error: SocketTimeoutException) {
+                                    deepMessage = "정밀 검사 시간이 초과되었습니다. 정밀 검사를 다시 눌러주세요."
+                                } catch (error: IOException) {
+                                    deepMessage = "정밀 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
+                                } catch (error: Exception) {
+                                    deepMessage = "정밀 검사 결과를 처리하지 못했습니다. 다시 시도해주세요."
+                                } finally {
+                                    isDeepChecking = false
+                                }
+                            }
+                        }
+                    },
+                    enabled = !isBusy && !isExtracting,
+                    modifier = Modifier.fillMaxWidth().testTag("deep-scan-button"),
+                ) {
+                    Text(if (isDeepChecking) "정밀 검사 중… (최대 3분)" else "정밀 검사")
+                }
+                if (deepMessage == null && !isDeepChecking) {
+                    Text(
+                        "정밀 검사는 서버가 페이지를 직접 방문해 스크립트를 분석합니다. 1~3분 걸릴 수 있습니다.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
             }
 
             additionalMessage?.let { result ->
                 Text(
                     text = result,
                     modifier = Modifier.testTag("additional-scan-result"),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+
+            deepMessage?.let { result ->
+                Text(
+                    text = result,
+                    modifier = Modifier.testTag("deep-scan-result"),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

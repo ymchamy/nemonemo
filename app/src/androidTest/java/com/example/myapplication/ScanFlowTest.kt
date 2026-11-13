@@ -12,6 +12,10 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.myapplication.data.remote.DeepScanResult
+import com.example.myapplication.data.remote.DynamicJsResult
+import com.example.myapplication.data.remote.PageVisit
+import com.example.myapplication.data.remote.StaticJsResult
 import com.example.myapplication.data.remote.UrlModelResult
 import com.example.myapplication.data.remote.UrlReceipt
 import com.example.myapplication.ui.theme.MyApplicationTheme
@@ -101,6 +105,50 @@ class ScanFlowTest {
             .assertTextContains("외부 API 검사 완료", substring = true)
         compose.onNodeWithTag("additional-scan-result").performScrollTo()
             .assertTextContains("확인 불가", substring = true)
+    }
+
+    @Test
+    fun deepScanRunsAfterFirstScanAndKeepsOtherResults() {
+        val deepResponse = CompletableDeferred<DeepScanResult>()
+        var deepUrl: String? = null
+        compose.setContent {
+            MyApplicationTheme {
+                MainScreen(
+                    sendUrl = { UrlReceipt(it, "외부 API 검사 완료") },
+                    scanAdditional = { UrlModelResult.Detection(0.4389, false, 0.5) },
+                    scanDeep = { url ->
+                        deepUrl = url
+                        deepResponse.await()
+                    },
+                )
+            }
+        }
+        compose.onNodeWithTag("deep-scan-button").assertDoesNotExist()
+        compose.onNodeWithTag("url-input").performTextInput("https://example.com/")
+        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("additional-scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("deep-scan-button").performScrollTo().performClick()
+        compose.onNodeWithText("정밀 검사 중… (최대 3분)").assertIsDisplayed()
+        compose.onNodeWithTag("additional-scan-button").assertIsNotEnabled()
+        compose.onNodeWithTag("scan-button").assertIsNotEnabled()
+        compose.runOnIdle {
+            assertEquals("https://example.com/", deepUrl)
+            deepResponse.complete(DeepScanResult(
+                visit = PageVisit("https://example.com/", 200, 0, 3, null),
+                urlModel = UrlModelResult.Detection(0.4389, false, 0.5),
+                finalUrlModel = null,
+                staticJs = StaticJsResult.Detection(0.7, 0.4, 0.66, true, 3, 0),
+                dynamicJs = DynamicJsResult.NotConnected,
+            ))
+        }
+        compose.onNodeWithTag("deep-scan-result").performScrollTo()
+            .assertTextContains("의심 스크립트 있음", substring = true)
+            .assertTextContains("페이지 방문: 완료 (HTTP 200)", substring = true)
+        compose.onNodeWithTag("additional-scan-result").performScrollTo()
+            .assertTextContains("피싱 미탐지", substring = true)
+        compose.onNodeWithTag("url-input").performScrollTo().performTextReplacement("https://example.org/")
+        compose.onNodeWithTag("deep-scan-result").assertDoesNotExist()
+        compose.onNodeWithTag("deep-scan-button").assertDoesNotExist()
     }
 
     @Test
