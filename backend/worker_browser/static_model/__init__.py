@@ -1,59 +1,56 @@
 """JS 정적 모델 추론 (실행 없이 코드만 분석).
 
 필요 파일
-- /models/js_static.bin   : fastText 모델
-- /models/js_static.json  : {"positive_label": "__label__malicious", "threshold": 0.5}
-- static_model/js_features.py 의 to_tokens(code) : 학습 때와 같은 AST 토큰화
+- $MODEL_DIR/js_static.bin   : fastText 모델 (v3: CompPhish + PhreshPhish, 확장 토큰)
+- $MODEL_DIR/js_static.json  : {"file_threshold": 0.66, "features": "js_features_v2", ...}
+- static_model/scorer.py, js_features.py, js_features_v2.py
 
+토큰화 방식은 js_static.json 의 "features" 를 scorer.py 가 자동으로 따른다.
 모델 파일이 없으면 수집 개수만 반환한다.
 """
-import json
 import os
 from pathlib import Path
 
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", "/models"))
 BIN = MODEL_DIR / "js_static.bin"
-CFG = MODEL_DIR / "js_static.json"
-_model, _cfg = None, None
+_scorer = None
 
 
 def _load():
-    global _model, _cfg
-    if _model is None and BIN.exists():
-        import fasttext
-        _model = fasttext.load_model(str(BIN))
-        _cfg = json.loads(CFG.read_text()) if CFG.exists() else {}
-    return _model
+    global _scorer
+    if _scorer is None and BIN.exists():
+        from .scorer import JSStaticScorer
+        _scorer = JSStaticScorer(str(BIN), use_pool=False)   # Celery 워커 안이라 use_pool=False 필수
+    return _scorer
 
 
 def score_js_dir(js_dir):
     files = sorted(Path(js_dir).glob("*.js"))
-    if _load() is None:
+    scorer = _load()
+    if scorer is None:
         return {"status": "model_missing", "files": len(files)}
 
-    from .js_features import to_tokens
-
-    pos = _cfg.get("positive_label", "__label__malicious")
-    scores, failed = [], 0
+    scripts = []
     for f in files:
         try:
-            tokens = to_tokens(f.read_text(errors="ignore"))
-            labels, probs = _model.predict(tokens, k=-1)
-            prob = dict(zip(labels, probs)).get(pos, 0.0)
-            scores.append({"sha256": f.stem, "score": round(float(prob), 4)})
-        except Exception:  # noqa: BLE001  (파싱 실패 등)
-            failed += 1
+            scripts.append({"src": f.stem, "code": f.read_text(encoding="utf-8", errors="ignore")})
+        except OSError:
+            pass
 
-    if not scores:
+    r = scorer.score_page(scripts)
+    failed = r["n_files"] - r["n_scored"]          # 파싱 실패, 너무 작거나 큰 파일
+    agg = r["aggregate"]
+    if agg is None:
         return {"status": "no_scorable_js", "files": len(files), "failed": failed}
 
-    vals = [s["score"] for s in scores]
-    top = sorted(scores, key=lambda s: s["score"], reverse=True)[:5]
+    top = [{"sha256": t["src"], "score": t["score"]} for t in r["top_files"]]
     return {
         "status": "ok",
-        "score_max": max(vals),
-        "score_mean": round(sum(vals) / len(vals), 4),
+        "score_max": agg["max"],                   # 0~1, 합산에는 이 값을 사용
+        "score_mean": agg["mean"],
+        "threshold": scorer.file_threshold,        # 0.66 (단독 판정용)
+        "suspicious": agg["max"] >= scorer.file_threshold,
         "files": len(files),
         "failed": failed,
         "top_scripts": top,
-    }
+    }v
