@@ -1,12 +1,14 @@
 """Playwright로 URL을 방문해 JS를 수집한다.
 
 저장 위치: /shared/{scan_id}/js/{sha256}.js
+실행 순서: /shared/{scan_id}/manifest.json  {"js_order": [sha256, ...]}  (sandbox 동적 분석용)
 보안
 - 모든 요청(리다이렉트, 하위 리소스 포함)을 가로채 내부망·로컬 주소면 차단 (SSRF 방지)
 - WebSocket은 서버에 연결하지 않음, Service Worker 차단, 다운로드 거부
 - 파일명은 내용 해시 (경로 조작 방지), 파일·전체 크기 상한
 """
 import hashlib
+import json
 import os
 import shutil
 import time
@@ -41,17 +43,30 @@ def cleanup_old(now=None):
 class _Store:
     def __init__(self, js_dir):
         self.js_dir, self.saved, self.total = js_dir, set(), 0
+        self.order = []          # 저장한 순서 (해시)
 
     def save(self, content):
-        if (not content or len(content) > MAX_FILE_BYTES or len(self.saved) >= MAX_FILES
-                or self.total + len(content) > MAX_TOTAL_BYTES):
-            return
+        """저장했거나 이미 있으면 해시를, 상한 초과 등으로 못 하면 None을 돌려준다."""
+        if not content:
+            return None
         h = hashlib.sha256(content).hexdigest()
         if h in self.saved:
-            return
+            return h
+        if (len(content) > MAX_FILE_BYTES or len(self.saved) >= MAX_FILES
+                or self.total + len(content) > MAX_TOTAL_BYTES):
+            return None
         (self.js_dir / f"{h}.js").write_bytes(content)
         self.saved.add(h)
+        self.order.append(h)
         self.total += len(content)
+        return h
+
+
+def _write_manifest(scan_dir, store, dom_order):
+    """DOM에 있던 <script> 순서를 먼저, 동적으로 들어왔다 사라진 스크립트는 뒤에 붙인다."""
+    order = [h for h in dict.fromkeys(dom_order) if h in store.saved]
+    order += [h for h in store.order if h not in order]
+    (scan_dir / "manifest.json").write_text(json.dumps({"js_order": order}), encoding="utf-8")
 
 
 def _guard(route):
@@ -97,21 +112,38 @@ def collect(url, scan_id):
                 out["error"] = type(e).__name__
                 return out
 
+            url_to_hash = {}
             for r in script_responses:
                 try:
                     size = int(r.headers.get("content-length", "0") or 0)
                     if r.ok and size <= MAX_FILE_BYTES:
-                        store.save(r.body())
+                        h = store.save(r.body())
+                        if h:
+                            url_to_hash[r.url] = h
                 except Exception:  # noqa: BLE001
                     pass
 
+            # 페이지의 <script> 태그를 DOM 순서대로 읽어 인라인은 저장하고, 실행 순서를 기록
+            dom_order = []
             try:
-                inline = page.eval_on_selector_all(
-                    "script:not([src])", "els => els.map(e => e.textContent || '')")
-                for code in inline:
-                    if code.strip():
-                        store.save(code.encode("utf-8", "ignore"))
+                scripts = page.eval_on_selector_all(
+                    "script",
+                    "els => els.map(e => e.src ? {src: e.src} : {code: e.textContent || ''})")
+                for item in scripts:
+                    if item.get("src"):
+                        h = url_to_hash.get(item["src"])
+                    elif item.get("code", "").strip():
+                        h = store.save(item["code"].encode("utf-8", "ignore"))
+                    else:
+                        h = None
+                    if h:
+                        dom_order.append(h)
             except Exception:  # noqa: BLE001
+                pass
+
+            try:
+                _write_manifest(js_dir.parent, store, dom_order)
+            except OSError:
                 pass
 
             out["final_url"] = page.url
