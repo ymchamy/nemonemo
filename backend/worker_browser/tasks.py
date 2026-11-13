@@ -1,10 +1,22 @@
-"""browser 큐 작업: 수집 + URL 모델 + JS 정적 모델."""
+"""browser 큐 작업: 수집 + URL 모델 + JS 정적 모델 + 동적 분석 호출."""
 from common.celery_app import app  # noqa: F401  (celery -A tasks 가 app을 찾음)
 from common.netguard import url_is_public
 
 from collect import cleanup_old, collect
 from static_model import score_js_dir
 from common.url_model_client import score_url
+
+SANDBOX_WAIT_SEC = 45
+
+
+def run_dynamic(scan_id):
+    """수집이 끝난 뒤 sandbox 큐에 동적 분석을 맡기고 결과를 기다린다.
+    (url.score와 같은 방식: 다른 큐의 워커가 처리하므로 교착 없음)"""
+    try:
+        task = app.send_task("sandbox.dynamic_scan", args=[scan_id], expires=60)
+        return task.get(timeout=SANDBOX_WAIT_SEC, disable_sync_subtasks=False)
+    except Exception as error:  # noqa: BLE001
+        return {"status": f"error:{type(error).__name__}"}
 
 
 @app.task(name="browser.deep_scan", bind=True, time_limit=180, soft_time_limit=150)
@@ -27,5 +39,5 @@ def deep_scan(self, url):
 
     result["static_js"] = score_js_dir(col["js_dir"]) if col.get("js_dir") else None
     result["cloaking"] = None
-    result["dynamic_js"] = None
+    result["dynamic_js"] = run_dynamic(scan_id) if col.get("js_files") else {"status": "no_js"}
     return result
