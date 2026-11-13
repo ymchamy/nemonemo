@@ -36,8 +36,8 @@ docker compose exec worker-sandbox python -c "import socket;socket.create_connec
 
 ## 모델 넣기
 현재 URL 모델은 `20261105T080332_635688Z_4a9f7672`의 HGB31이며 임계값은 0.5입니다.
-모델 바이너리는 Git에 포함하지 않습니다. 새 환경에서는 전달 ZIP의 모델을 `models/url_model.pkl`로 별도 복사하세요.
-`models/url_model.pkl`은 전달 ZIP의 원본 Pipeline 파일이어야 합니다. 로더가 SHA-256을 검증하며 다른 모델은 사용하지 않습니다.
+배포용 URL 모델 바이너리 `models/url_model.pkl`은 Git에 포함되므로 저장소를 clone/pull하면 함께 내려받습니다.
+로더가 모델의 SHA-256을 검증하며, 검증값과 다른 모델은 사용하지 않습니다.
 Python 3.11과 `worker_browser/requirements-url-model.lock.txt`의 버전을 사용합니다.
 모델·코드·의존성 변경 후에는 `docker compose up -d --build worker-browser flask`로 반영하세요.
 - `url_model.pkl` : URL 문자열 모델 (없으면 `model_missing`, 불일치·로드 실패는 검사 불가)

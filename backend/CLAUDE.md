@@ -35,7 +35,7 @@ worker_browser/
   static_model/           # js_features.py(학습 코드로 교체 예정), __init__.py(score_js_dir)
 worker_sandbox/
   tasks.py                # sandbox.dynamic_scan(더미), sandbox.selftest(격리 확인)
-models/                   # bind mount, git에 올리지 않음
+models/                   # bind mount; 검증된 배포용 url_model.pkl만 Git에 포함
 ```
 
 ## 요청 흐름
@@ -93,5 +93,5 @@ curl.exe -X POST http://localhost:5000/api/debug/sandbox-selftest   # isolated_o
 ## 작업 시 주의
 
 - `docker compose down -v`는 shared 볼륨을 지운다. 실행 전 확인.
-- `.env`, `models/` 안의 파일은 커밋하지 않는다.
+- `.env`와 `models/`의 다른 파일은 커밋하지 않는다. SHA-256이 코드에 고정된 배포용 `models/url_model.pkl`만 예외다.
 - 환경은 Windows + Docker Desktop. 명령 예시는 PowerShell 기준.
