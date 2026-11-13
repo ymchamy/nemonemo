@@ -53,4 +53,4 @@ def score_js_dir(js_dir):
         "files": len(files),
         "failed": failed,
         "top_scripts": top,
-    }v
+    }
