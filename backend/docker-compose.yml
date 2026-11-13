@@ -34,16 +34,34 @@ services:
     environment:
       HOME: /tmp
     volumes:
-      - shared:/shared            # 수집한 JS 저장 (쓰기)
-      - ./models:/models:ro       # 학습된 모델 파일 (읽기 전용)
+      - shared:/shared:ro         # browser가 넘긴 파일 (읽기 전용)
+      - ./models:/models:ro       # 동적 모델 dynamic_rf.pkl (읽기 전용)
     read_only: true
-    tmpfs: ["/tmp:size=512m"]
+    tmpfs: ["/tmp:size=512m"]     # Chromium 임시 프로필
     shm_size: "1gb"               # Chromium 공유 메모리
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 3g
+    mem_limit: 2g                 # Chromium 실행으로 1g → 2g
     pids_limit: 512
     init: true                    # Chromium 좀비 프로세스 정리
+    depends_on: [redis]
+    networks: [public]
+    restart: unless-stopped
+
+  worker-url:
+    build:
+      context: .
+      dockerfile: worker_url/Dockerfile
+    env_file: .env
+    volumes:
+      - ./models:/models:ro
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 128
+    init: true
     depends_on: [redis]
     networks: [public]
     restart: unless-stopped
@@ -55,13 +73,15 @@ services:
     env_file: .env
     volumes:
       - shared:/shared:ro         # browser가 넘긴 파일 (읽기 전용)
+      - ./models:/models:ro       # 동적 모델 dynamic_rf.pkl (읽기 전용)
     read_only: true
-    tmpfs: ["/tmp:size=256m"]
+    tmpfs: ["/tmp:size=512m"]     # Chromium 임시 프로필
+    shm_size: "1gb"               # Chromium 공유 메모리
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 1g
-    pids_limit: 256
-    init: true
+    mem_limit: 2g                 # Chromium 실행으로 1g → 2g
+    pids_limit: 512
+    init: true                    # Chromium 좀비 프로세스 정리
     depends_on: [redis]
     networks: [internal]          # 인터넷 차단, redis만 연결
     restart: unless-stopped
