@@ -4,21 +4,18 @@ from common.netguard import url_is_public
 
 from collect import cleanup_old, collect
 from static_model import score_js_dir
-from common.url_model_client import score_url
+from url_model import score_url
 
 SANDBOX_WAIT_SEC = 45
 
-SANDBOX_WAIT_SEC = 45
 
-
-def run_dynamic(scan_id):
-    """수집이 끝난 뒤 sandbox 큐에 동적 분석을 맡기고 결과를 기다린다.
-    (url.score와 같은 방식: 다른 큐의 워커가 처리하므로 교착 없음)"""
-    try:
-        task = app.send_task("sandbox.dynamic_scan", args=[scan_id], expires=60)
-        return task.get(timeout=SANDBOX_WAIT_SEC, disable_sync_subtasks=False)
-    except Exception as error:  # noqa: BLE001
-        return {"status": f"error:{type(error).__name__}"}
+@app.task(name="browser.url_scan", bind=True, time_limit=15, soft_time_limit=12)
+def url_scan(self, url):
+    """Run lexical inference only; no browser navigation or JS collection."""
+    result = {"scan_id": self.request.id, "url": url}
+    if not url_is_public(url):
+        return {**result, "url_model": {"score": None, "status": "blocked_non_public_url"}}
+    return {**result, "url_model": score_url(url)}
 
 
 def run_dynamic(scan_id):
