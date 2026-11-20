@@ -62,6 +62,9 @@ import com.example.myapplication.data.remote.requestUrlModelScan
 import com.example.myapplication.data.remote.DeepScanResult
 import com.example.myapplication.data.remote.formatDeepScanResult
 import com.example.myapplication.data.remote.requestDeepScan
+import com.example.myapplication.data.remote.CloakingResult
+import com.example.myapplication.data.remote.formatCloakingResult
+import com.example.myapplication.data.remote.requestCloakingScan
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.isActive
@@ -102,6 +105,7 @@ fun MainScreen(
     sendUrl: suspend (String) -> UrlReceipt = ::sendUrlToServer,
     scanAdditional: suspend (String) -> UrlModelResult = ::requestUrlModelScan,
     scanDeep: suspend (String) -> DeepScanResult = ::requestDeepScan,
+    scanCloaking: suspend (String) -> CloakingResult = ::requestCloakingScan,
 ) {
     // 1. 화면에서 기억할 값
     var urlInput by rememberSaveable {
@@ -124,6 +128,12 @@ fun MainScreen(
     var isAdditionalChecking by remember { mutableStateOf(false) }
     var deepMessage by rememberSaveable { mutableStateOf<String?>(null) }
     var isDeepChecking by remember { mutableStateOf(false) }
+    var cloakingMessage by rememberSaveable {
+        mutableStateOf<String?>(null)
+    }
+    var isCloakingChecking by remember {
+        mutableStateOf(false)
+    }
     var inputSource by rememberSaveable {
         mutableStateOf(InputSource.MANUAL)
     }
@@ -139,7 +149,7 @@ fun MainScreen(
     var isChecking by remember {
         mutableStateOf(false)
     }
-    val isBusy = isChecking || isAdditionalChecking || isDeepChecking
+    val isBusy = isChecking || isAdditionalChecking || isDeepChecking || isCloakingChecking
 
     // 같은 이미지를 다시 선택해도 새로 추출하기 위한 번호
     var qrScanRequestId by rememberSaveable {
@@ -183,6 +193,7 @@ fun MainScreen(
             checkedUrl = null
             additionalMessage = null
             deepMessage = null
+            cloakingMessage = null
 
             isExtracting = true
             qrScanRequestId += 1
@@ -288,6 +299,7 @@ fun MainScreen(
                     checkedUrl = null
                     additionalMessage = null
                     deepMessage = null
+                    cloakingMessage = null
                 },
                 modifier = Modifier.fillMaxWidth().testTag("url-input"),
                 label = {
@@ -374,6 +386,7 @@ fun MainScreen(
                     checkedUrl = null
                     additionalMessage = null
                     deepMessage = null
+                    cloakingMessage = null
 
                     // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
@@ -516,6 +529,57 @@ fun MainScreen(
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
+
+                OutlinedButton(
+                    onClick = cloakingClick@{
+                        if (isBusy || isExtracting) {
+                            return@cloakingClick
+                        }
+
+                        isCloakingChecking = true
+                        cloakingMessage = null
+
+                        scope.launch {
+                            try {
+                                val result = scanCloaking(firstCheckedUrl)
+                                cloakingMessage = formatCloakingResult(result)
+                            } catch (error: CancellationException) {
+                                throw error
+                            } catch (error: SocketTimeoutException) {
+                                cloakingMessage =
+                                    "클로킹 검사 시간이 초과되었습니다."
+                            } catch (error: IOException) {
+                                cloakingMessage =
+                                    "클로킹 검사 확인 불가: " +
+                                        (error.message ?: "서버와 통신하지 못했습니다.")
+                            } catch (error: Exception) {
+                                cloakingMessage =
+                                    "클로킹 검사 결과를 처리하지 못했습니다."
+                            } finally {
+                                isCloakingChecking = false
+                            }
+                        }
+                    },
+                    enabled = !isBusy && !isExtracting,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("cloaking-scan-button"),
+                ) {
+                    Text(
+                        if (isCloakingChecking) {
+                            "클로킹 검사 중…"
+                        } else {
+                            "Android 클로킹 검사"
+                        }
+                    )
+                }
+
+                if (cloakingMessage == null && !isCloakingChecking) {
+                    Text(
+                        text = "Android Chrome·WebView·검색 프로필을 반복 비교합니다.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
             }
 
             additionalMessage?.let { result ->
@@ -530,6 +594,14 @@ fun MainScreen(
                 Text(
                     text = result,
                     modifier = Modifier.testTag("deep-scan-result"),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+
+            cloakingMessage?.let { result ->
+                Text(
+                    text = result,
+                    modifier = Modifier.testTag("cloaking-scan-result"),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

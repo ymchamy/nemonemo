@@ -17,6 +17,22 @@ import kotlinx.coroutines.CancellationException
 @RunWith(AndroidJUnit4::class)
 class ScanResponseTest {
     @Test
+    fun cloakingVerdictsExplainNoSignalAndUnstableRepeatsPrecisely() {
+        val base = CloakingResult(
+            verdict = CloakingVerdict.NO_SIGNAL,
+            completion = CloakingCompletion.COMPLETE,
+            comparableVisits = 6,
+            totalVisits = 6,
+            calibrated = false,
+            ruleVersion = "android-cloaking-v1-uncalibrated",
+        )
+        assertTrue(formatCloakingResult(base).contains("비교 가능한 조건에서 차이 신호가 관찰되지 않음"))
+
+        val inconclusive = base.copy(verdict = CloakingVerdict.INCONCLUSIVE)
+        assertTrue(formatCloakingResult(inconclusive).contains("같은 환경의 반복 결과가 불안정해 프로필 간 차이를 판단할 수 없음"))
+    }
+
+    @Test
     fun modelScoreAndBothVerdictsAppearInTheDisplayMessage() {
         for ((score, phishing, label) in listOf(
             Triple(0.5587, true, "피싱 의심"),
@@ -60,6 +76,37 @@ class ScanResponseTest {
             .put("status", "ok").put("score", 0.5)
             .put("phishing", false).put("threshold", 0.5))
         assertTrue(formatUrlModelResult(result).contains("피싱 미탐지"))
+    }
+
+    @Test
+    fun externalTestCloakingResultDisplaysUnverifiedIsolationWarning() {
+        val result = CloakingResult(
+            verdict = CloakingVerdict.INCONCLUSIVE,
+            completion = CloakingCompletion.PARTIAL,
+            comparableVisits = 4,
+            totalVisits = 6,
+            calibrated = false,
+            ruleVersion = "android-cloaking-v1-uncalibrated",
+            isolationMode = "external-test",
+            isolationVerified = false,
+        )
+
+        assertTrue(formatCloakingResult(result).contains("격리 미검증 개발용 검사"))
+    }
+
+    @Test
+    fun targetPolicyFailureIsNotPresentedAsPageInstabilityOnly() {
+        val result = CloakingResult(
+            verdict = CloakingVerdict.INCONCLUSIVE,
+            completion = CloakingCompletion.FAILED,
+            comparableVisits = 0,
+            totalVisits = 6,
+            calibrated = false,
+            ruleVersion = "android-cloaking-v1-uncalibrated",
+            errorCode = "runner_target_policy",
+        )
+
+        assertTrue(formatCloakingResult(result).contains("external-test 허용 목록에 없는 origin"))
     }
 
     private val scanId = "a8437ceb-bd5b-4bf5-a5c8-1008bfcfd7dc"

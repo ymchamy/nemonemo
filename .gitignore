@@ -1,3 +1,4 @@
+# Android Studio/IntelliJ의 개인 설정과 Gradle/Kotlin 캐시
 *.iml
 /.idea/
 .gradle
@@ -9,20 +10,89 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+
+# 운영체제 메타데이터와 Android 빌드/캡처 산출물
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
+
+# 개발 PC마다 다른 SDK 경로
 local.properties
+
+# 비공개 실행 설정과 사본: API 키, Redis 비밀번호, 실행기 인증 토큰 등
 .env
 .env.*
+*.env
+*.env.*
+# 비밀값이 없는 설정 예시는 설치/재현에 필요하므로 공유
 !.env.example
+!*.env.example
 
+# 로컬 Python 환경, 바이트코드 및 도구 캐시
 .venv/
 .venv-*/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 실행할 때 다시 생성되는 Python 테스트 커버리지 결과
+.coverage
+.coverage.*
+htmlcov/
+/coverage.xml
+/backend/coverage.xml
+
+# npm으로 재설치할 수 있는 의존성. package.json/package-lock.json은 공유
+node_modules/
+
+# Android 실행기의 작업 기록, URL, 스크린샷 및 임시 저장 파일
+/backend/android_runner/state/
+/backend/android_runner/*.log
+/backend/android_runner/*.pid
+
+# Android 실행기/워커의 실제 인증 설정 (위 *.env 규칙의 주요 대상)
+/backend/android_runner/runner.env
+/backend/android-worker.env
+
+# 검사 전용 WebView 앱의 생성된 APK와 중간 빌드 파일
+/cloakingProbe/build/
+
+# fixture-extension 결과를 포함한 실제 장치 테스트 산출물(JSON/PNG 증거, 로그/PID, 진단 사본)
+/backend/test-output/
+# 실행 위치를 바꿔도 자체 테스트 증거가 소스 디렉터리에 섞이지 않도록 명시적으로 제외
+/backend/android_runner/test-output/
+/backend/android_runner/evidence/
+/backend/fixture_extension/test-output/
+/backend/fixture_extension/.test-state/
+/backend/tests/audit-output/
+/backend/tests/android-reproduction/
+
+# 로컬 VM 사전검사의 대상 URL과 결과에는 내부/외부 검사 대상 정보가 들어갈 수 있으므로 공유 금지
+/backend/vm_precheck/selected_urls.txt
+/backend/vm_precheck/precheck-results/
+/backend/vm_precheck/*-results/
+
+# 운영자별 외부 테스트베드 감사 도구는 로컬 실측 전용이다.
+# 팀 재현용 테스트는 android_runner/test 및 fixture_extension/tests만 공유한다.
+/backend/tests/audit_cloak_testbed.mjs
+/backend/tests/audit_cloak_testbed.py
+/backend/tests/audit_live_runner.py
+/backend/tests/external_testbed_server.py
+/backend/tests/run_cloak_testbed_android.py
+
+# AVD 이미지·스냅샷·가상 디스크는 크고 호스트 종속적이며 계정/방문 흔적을 포함할 수 있어 공유 금지
+/.android/
+/backend/android_runner/avd/
+/backend/android_runner/*.avd/
+/backend/android_runner/snapshots/
+/backend/android_runner/*.qcow2
+/backend/android_runner/*.img
+# backend/tests/, backend/android_runner/test/, src/fixture.mjs와 cloakingProbe/src/는
+# 재현 가능한 테스트 및 실제 검사 기능의 소스이므로 제외하지 않음
 
 # Local training runtime and generated artifacts (deployment fixtures live in backend/tests).
 /ml/url-phishing-ml/.runtime*/

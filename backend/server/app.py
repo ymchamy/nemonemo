@@ -8,9 +8,10 @@
 import hmac
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from celery.result import AsyncResult
 from flask import Flask, abort, jsonify, request
@@ -266,7 +267,12 @@ def scan_url_model():
     return submit_scan("browser.url_scan")
 
 
-def submit_scan(task_name):
+@app.post("/api/scan/cloaking")
+def scan_cloaking():
+    return submit_scan("android.cloaking_scan", expires=int(os.environ.get("ANDROID_QUEUE_EXPIRES_SECONDS", "1800")))
+
+
+def submit_scan(task_name, expires=30):
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return error_response("JSON 객체로 요청하세요.")
@@ -276,9 +282,25 @@ def submit_scan(task_name):
         return error_response(str(error))
     if not url_is_public(url):
         return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
+    registry_key = None
     try:
-        task = celery.send_task(task_name, args=[url], expires=30, retry=False)
+        options = {"args": [url], "expires": expires, "retry": False}
+        if task_name == "android.cloaking_scan":
+            # Keep a small registration marker so an expired, never-consumed Android
+            # message does not look PENDING forever. Existing task contracts are unchanged.
+            task_id = str(uuid4())
+            registry_key = f"nemonemo:cloaking:{task_id}"
+            result_ttl = int(os.environ.get("ANDROID_RESULT_EXPIRES_SECONDS", "86400"))
+            celery.backend.client.setex(registry_key, expires + result_ttl + 900,
+                                       json.dumps({"queue_deadline": time.time() + expires}))
+            options["task_id"] = task_id
+        task = celery.send_task(task_name, **options)
     except Exception:
+        if registry_key:
+            try:
+                celery.backend.client.delete(registry_key)
+            except Exception:
+                pass
         return error_response("추가 검사를 등록하지 못했습니다.", 503)
     return jsonify(scan_id=task.id, status="queued", url=url), 202
 
@@ -293,6 +315,10 @@ def scan_result(scan_id):
     try:
         res = AsyncResult(scan_id, app=celery)
         state = res.state  # PENDING / STARTED / SUCCESS / FAILURE
+        marker = celery.backend.client.get(f"nemonemo:cloaking:{scan_id}")
+        if state == "PENDING" and isinstance(marker, (bytes, str)):
+            if time.time() > json.loads(marker)["queue_deadline"]:
+                return jsonify(scan_id=scan_id, status="failed", message="클로킹 검사 작업 또는 결과 보관 기간이 만료되었습니다."), 500
     except Exception:
         return error_response("추가 검사 결과를 조회하지 못했습니다.", 503)
     if state == "SUCCESS":
