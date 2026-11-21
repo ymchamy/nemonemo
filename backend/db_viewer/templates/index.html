@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block body %}
+{% include "_header.html" %}
+<main>
+  {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+
+  <div class="toolbar">
+    <span>전체 <b>{{ stats.n }}</b>개 · 악성 <b>{{ stats.bad }}</b>개</span>
+    {% if stats.n > max_rows %}<span class="muted">(최근 {{ max_rows }}개만 표시)</span>{% endif %}
+    <input id="filter" placeholder="URL·위협·출처 검색" style="width:260px">
+    <select id="kind">
+      <option value="">전체</option>
+      <option value="1">악성만</option>
+      <option value="0">정상만</option>
+    </select>
+    <button class="danger" type="submit" form="delete-form"
+            onclick="return confirm('선택한 행을 삭제할까요? 되돌릴 수 없습니다.')">선택 삭제</button>
+    <span class="muted">시간은 한국 시간(KST). 헤더를 누르면 정렬.</span>
+  </div>
+
+  <form id="delete-form" method="post" action="{{ url_for('delete_rows') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  </form>
+
+  <table class="grid" id="grid">
+    <thead>
+      <tr>
+        <th data-nosort><input type="checkbox" id="all" title="전체 선택"></th>
+        <th>ID</th>
+        <th>URL</th>
+        <th>판정</th>
+        <th>위협 유형</th>
+        <th>출처</th>
+        <th>검사 시각</th>
+        <th>재검사</th>
+        <th data-nosort>저장된 응답</th>
+        <th data-nosort></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in rows %}
+      {% set fid = 'f' ~ r.id %}
+      <tr class="{{ 'bad' if r.is_malicious }}" data-kind="{{ r.is_malicious }}">
+        <td><input type="checkbox" name="ids" value="{{ r.id }}" form="delete-form"></td>
+        <td class="num" data-v="{{ r.id }}">{{ r.id }}</td>
+        <td class="url">{{ r.url }}</td>
+        <td data-v="{{ r.is_malicious }}">
+          <select name="is_malicious" form="{{ fid }}">
+            <option value="1" {{ 'selected' if r.is_malicious }}>악성</option>
+            <option value="0" {{ 'selected' if not r.is_malicious }}>정상</option>
+          </select>
+        </td>
+        <td data-v="{{ r.threat_type or '' }}"><input name="threat_type" form="{{ fid }}" value="{{ r.threat_type or '' }}" maxlength="100" style="width:170px"></td>
+        <td>{{ r.source }}</td>
+        <td data-v="{{ r.checked_at_input }}">
+          <input type="datetime-local" step="1" name="checked_at" form="{{ fid }}" value="{{ r.checked_at_input }}" required>
+          {% if r.expired %}<br><span class="tag warn">14일 지남 · 다음 요청 때 재검사</span>{% endif %}
+        </td>
+        <td data-v="{{ r.recheck_required }}">
+          <select name="recheck_required" form="{{ fid }}">
+            <option value="1" {{ 'selected' if r.recheck_required }}>1 재검사</option>
+            <option value="0" {{ 'selected' if not r.recheck_required }}>0 캐시 사용</option>
+          </select>
+        </td>
+        <td><details><summary>보기</summary><pre>{{ r.result_json }}</pre></details></td>
+        <td>
+          <form id="{{ fid }}" method="post" action="{{ url_for('update_row', row_id=r.id) }}" style="margin:0">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button type="submit">저장</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="10" class="muted">저장된 검사 결과가 없습니다.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+<script>
+(function () {
+  const grid = document.getElementById('grid');
+  const body = grid.tBodies[0];
+  const filter = document.getElementById('filter');
+  const kind = document.getElementById('kind');
+
+  function apply() {
+    const q = filter.value.trim().toLowerCase();
+    for (const tr of body.rows) {
+      if (!tr.dataset.kind) continue;
+      const text = tr.cells[2].textContent + ' ' + tr.cells[4].dataset.v + ' ' + tr.cells[5].textContent;
+      const show = (!q || text.toLowerCase().includes(q)) && (!kind.value || tr.dataset.kind === kind.value);
+      tr.style.display = show ? '' : 'none';
+    }
+  }
+  filter.addEventListener('input', apply);
+  kind.addEventListener('change', apply);
+
+  document.getElementById('all').addEventListener('change', function () {
+    for (const box of body.querySelectorAll('input[name=ids]')) {
+      if (box.closest('tr').style.display !== 'none') box.checked = this.checked;
+    }
+  });
+
+  // 헤더 클릭 정렬
+  grid.tHead.rows[0].querySelectorAll('th').forEach(function (th, index) {
+    if (th.hasAttribute('data-nosort')) return;
+    let asc = true;
+    th.addEventListener('click', function () {
+      const rows = Array.from(body.rows).filter(r => r.dataset.kind);
+      rows.sort(function (a, b) {
+        const x = a.cells[index].dataset.v ?? a.cells[index].textContent;
+        const y = b.cells[index].dataset.v ?? b.cells[index].textContent;
+        const nx = Number(x), ny = Number(y);
+        const cmp = (!isNaN(nx) && !isNaN(ny) && x !== '' && y !== '') ? nx - ny : String(x).localeCompare(String(y));
+        return asc ? cmp : -cmp;
+      });
+      asc = !asc;
+      rows.forEach(r => body.appendChild(r));
+    });
+  });
+})();
+</script>
+{% endblock %}

@@ -1,6 +1,6 @@
 """Flask API 서버.
 
-- POST /api/scan            1차 외부 API 검사 (DB 조회는 추후 연결)
+- POST /api/scan            1차 외부 API 검사 (DB 캐시: 악성 결과 14일 재사용, scan_cache.py)
 - POST /api/scan/url-model  URL 문자열 모델만 비동기 검사
 - POST /api/scan/deep       2차 검사 작업 등록 → scan_id 반환
 - GET  /api/scan/<scan_id>  2차 검사 결과 조회
@@ -15,6 +15,8 @@ from uuid import UUID
 from celery.result import AsyncResult
 from flask import Flask, abort, jsonify, request
 
+import db
+import scan_cache
 from common.celery_app import app as celery
 from common.netguard import url_is_public
 from url_reputation import check
@@ -213,6 +215,17 @@ def scan_first():
     if not url_is_public(url):
         return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
 
+    # DB에 재검사가 필요 없는 결과(14일 이내 악성)가 있으면 그대로 응답
+    use_cache = db.enabled()
+    if use_cache:
+        try:
+            cached = scan_cache.lookup(url)
+        except Exception:  # noqa: BLE001 - DB 장애여도 외부 API 검사는 계속한다
+            app.logger.exception("URL 검사 DB 조회 실패")
+            cached = None
+        if cached is not None:
+            return jsonify(cached)
+
     providers = ("linkshield", "apivoid", "webrisk")
 
     # 서로 다른 검사 서비스를 동시에 호출합니다.
@@ -248,12 +261,21 @@ def scan_first():
 
     complete = success_count == len(providers)
 
-    return jsonify({
+    response = {
         "status": "COMPLETED" if complete else "PARTIAL",
         "url": url,
         "message": build_scan_message(results, complete),
         "results": results,
-    })
+    }
+
+    # 처음 검사한 URL은 저장, 재검사한 URL은 결과를 갱신
+    if use_cache:
+        try:
+            response = scan_cache.save(url, response)
+        except Exception:  # noqa: BLE001 - 저장 실패여도 검사 결과는 응답한다
+            app.logger.exception("URL 검사 DB 저장 실패")
+
+    return jsonify(response)
 
 
 @app.post("/api/scan/deep")

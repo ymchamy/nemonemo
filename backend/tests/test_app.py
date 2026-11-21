@@ -19,6 +19,12 @@ celery_app_stub = types.ModuleType("common.celery_app")
 celery_app_stub.app = Mock()
 netguard_stub = types.ModuleType("common.netguard")
 netguard_stub.url_is_public = Mock(return_value=True)
+# 기존 테스트는 DB 없이 실행한다 (DB 캐시 연결은 test_scan_cache.py에서 검사)
+db_stub = types.ModuleType("db")
+db_stub.enabled = Mock(return_value=False)
+scan_cache_stub = types.ModuleType("scan_cache")
+scan_cache_stub.lookup = Mock(side_effect=AssertionError("DB disabled"))
+scan_cache_stub.save = Mock(side_effect=AssertionError("DB disabled"))
 
 spec = importlib.util.spec_from_file_location(
     "backend_app_under_test", Path(__file__).parent.parent / "server" / "app.py"
@@ -31,6 +37,8 @@ with patch.dict(sys.modules, {
     "common": common_stub,
     "common.celery_app": celery_app_stub,
     "common.netguard": netguard_stub,
+    "db": db_stub,
+    "scan_cache": scan_cache_stub,
 }):
     spec.loader.exec_module(backend_app)
 
