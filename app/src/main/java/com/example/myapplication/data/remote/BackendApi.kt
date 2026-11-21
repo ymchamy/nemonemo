@@ -4,79 +4,68 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
-import java.net.URL
 import java.net.SocketTimeoutException
-import java.util.Locale
+import java.net.URL
 import java.util.UUID
+import com.example.myapplication.ui.scan.Assessment
 
 // Android 에뮬레이터에서 개발 PC의 Flask 서버에 접근하는 주소입니다.
 private const val SERVER_BASE_URL = "http://10.0.2.2:5000"
 
-data class UrlReceipt(
+// 서버 browser.deep_scan 제한(180초) + 대기열 만료(30초)보다 조금 길게 기다립니다.
+private const val ADDITIONAL_SCAN_TIMEOUT_MS = 215_000L
+
+// ---------- 화면에 전달하는 결과 ----------
+// 판정 모델은 ui/scan/ScanModels.kt, 해석은 AssesementParser.kt 에 있습니다.
+
+data class FirstScanResult(
     val url: String,
-    val message: String,
+    val assessment: Assessment,
 )
+
+// ---------- 서버 호출 ----------
 
 internal data class BackendResponse(val text: String, val code: Int, val contentType: String?)
 
-internal sealed interface ModelScanState {
-    data object Pending : ModelScanState
-    data class Complete(val result: UrlModelResult) : ModelScanState
+internal sealed interface AdditionalScanState {
+    data object Pending : AdditionalScanState
+    data class Complete(val assessment: Assessment) : AdditionalScanState
 }
 
-sealed interface UrlModelResult {
-    data class Detection(
-        val score: Double,
-        val phishing: Boolean,
-        val threshold: Double,
-    ) : UrlModelResult
-
-    data object Unavailable : UrlModelResult
-}
-
-fun formatUrlModelResult(result: UrlModelResult): String = when (result) {
-    is UrlModelResult.Detection -> {
-        val score = String.format(Locale.KOREA, "%.2f", result.score * 100)
-        val threshold = String.format(Locale.KOREA, "%.0f", result.threshold * 100)
-        val verdict = if (result.phishing) "피싱 의심" else "피싱 미탐지"
-        "추가 검사 결과 · URL 문자열 모델\n피싱 점수: $score%\n판정: $verdict\n판정 기준: $threshold%"
-    }
-    UrlModelResult.Unavailable ->
-        "추가 검사 확인 불가: 모델 검사 결과를 받지 못했습니다. 추가 검사를 다시 눌러주세요."
-}
-
-suspend fun sendUrlToServer(url: String): UrlReceipt {
+suspend fun sendUrlToServer(url: String): FirstScanResult {
     val response = requestBackend("POST", "/api/scan", url, readTimeout = 120_000)
-    val receipt = parseScanResponse(response.text, response.code, response.contentType)
-    if (receipt.url != url) throw IOException("요청한 URL과 검사 결과가 일치하지 않습니다.")
-    return receipt
+    val result = parseScanResponse(response.text, response.code, response.contentType)
+    if (result.url != url) throw IOException("요청한 URL과 검사 결과가 일치하지 않습니다.")
+    return result
 }
 
-suspend fun requestUrlModelScan(url: String): UrlModelResult =
-    withTimeoutOrNull(45_000) {
-        awaitUrlModelScan(
+/** 추가 검사(URL 모델 + 페이지 수집 + JS 정적 분석 + 클로킹 + 동적 분석)를 등록하고 끝날 때까지 기다립니다. */
+suspend fun requestAdditionalScan(url: String): Assessment =
+    withTimeoutOrNull(ADDITIONAL_SCAN_TIMEOUT_MS) {
+        awaitAdditionalScan(
             url,
-            request = { method, path, bodyUrl -> requestBackend(method, path, bodyUrl, readTimeout = 5_000) },
-            pause = { delay(600) },
+            request = { method, path, bodyUrl -> requestBackend(method, path, bodyUrl, readTimeout = 10_000) },
+            pause = { delay(1_500) },
         )
     } ?: throw SocketTimeoutException("추가 검사 대기 시간이 초과되었습니다.")
 
-internal suspend fun awaitUrlModelScan(
+internal suspend fun awaitAdditionalScan(
     url: String,
     request: suspend (String, String, String?) -> BackendResponse,
     pause: suspend () -> Unit,
-): UrlModelResult {
-    val submission = request("POST", "/api/scan/url-model", url)
-    val scanId = parseModelSubmission(submission, url)
+): Assessment {
+    val submission = request("POST", "/api/scan/deep", url)
+    val scanId = parseScanSubmission(submission, url)
     while (true) {
         val response = request("GET", "/api/scan/$scanId", null)
-        when (val state = parseModelScanState(response, scanId, url)) {
-            is ModelScanState.Complete -> return state.result
-            ModelScanState.Pending -> pause()
+        when (val state = parseAdditionalScanState(response, scanId, url)) {
+            is AdditionalScanState.Complete -> return state.assessment
+            AdditionalScanState.Pending -> pause()
         }
     }
 }
@@ -128,6 +117,8 @@ private suspend fun requestBackend(
         }
     }
 
+// ---------- 응답 해석 ----------
+
 private fun parseResponseObject(
     responseText: String,
     statusCode: Int,
@@ -173,9 +164,9 @@ private fun requireSuccess(response: BackendResponse, json: JSONObject) {
     }
 }
 
-internal fun parseScanResponse(responseText: String, statusCode: Int, contentType: String?): UrlReceipt {
+internal fun parseScanResponse(responseText: String, statusCode: Int, contentType: String?): FirstScanResult {
     val responseJson = parseResponseObject(responseText, statusCode, contentType)
-    // 외부 API 전체 실패도 유효한 URL의 1차 결과로 표시하고 추가 검사를 허용합니다.
+    // 외부 API 전체 실패도 유효한 URL의 1차 결과(판정 불가)로 표시하고 추가 검사를 허용합니다.
     val completedFailure = statusCode == 502 && responseJson.optString("status") == "ERROR" &&
         (responseJson.opt("url") as? String)?.isNotBlank() == true
     if (!completedFailure) requireSuccess(BackendResponse(responseText, statusCode, contentType), responseJson)
@@ -184,18 +175,17 @@ internal fun parseScanResponse(responseText: String, statusCode: Int, contentTyp
     }
 
     val checkedUrl = responseJson.opt("url") as? String
-    val resultMessage = responseJson.opt("message") as? String
-    if (checkedUrl.isNullOrBlank() || resultMessage.isNullOrBlank()) {
+    if (checkedUrl.isNullOrBlank()) {
         throw IOException("검사 결과에 필요한 정보가 없습니다.")
     }
 
-    return UrlReceipt(
+    return FirstScanResult(
         url = checkedUrl,
-        message = resultMessage,
+        assessment = requireAssessment(responseJson.optJSONObject("assessment")),
     )
 }
 
-internal fun parseModelSubmission(response: BackendResponse, expectedUrl: String): String {
+internal fun parseScanSubmission(response: BackendResponse, expectedUrl: String): String {
     val json = parseResponseObject(response.text, response.code, response.contentType)
     requireSuccess(response, json)
     val id = json.opt("scan_id") as? String
@@ -207,33 +197,51 @@ internal fun parseModelSubmission(response: BackendResponse, expectedUrl: String
     return id!!
 }
 
-internal fun parseModelScanState(response: BackendResponse, scanId: String, expectedUrl: String): ModelScanState {
+internal fun parseAdditionalScanState(
+    response: BackendResponse,
+    scanId: String,
+    expectedUrl: String,
+): AdditionalScanState {
     val json = parseResponseObject(response.text, response.code, response.contentType)
     requireSuccess(response, json)
     if (json.opt("scan_id") != scanId) throw IOException("추가 검사 ID가 일치하지 않습니다.")
     return when (json.optString("status")) {
-        "queued", "pending", "started", "retry" -> ModelScanState.Pending
+        "queued", "pending", "started", "retry" -> AdditionalScanState.Pending
         "done" -> {
             val result = json.optJSONObject("result")
             if (result?.opt("url") != expectedUrl) throw IOException("추가 검사 URL이 일치하지 않습니다.")
-            ModelScanState.Complete(parseUrlModelResult(result.optJSONObject("url_model")))
+            AdditionalScanState.Complete(requireAssessment(json.optJSONObject("assessment")))
         }
         "failed" -> throw IOException("추가 검사가 실패했습니다. 다시 시도해주세요.")
         else -> throw IOException("알 수 없는 추가 검사 상태를 받았습니다.")
     }
 }
 
-internal fun parseUrlModelResult(model: JSONObject?): UrlModelResult {
-    if (model?.optString("status") != "ok") return UrlModelResult.Unavailable
-    val score = (model.opt("score") as? Number)?.toDouble()
-        ?: return UrlModelResult.Unavailable
-    val threshold = (model.opt("threshold") as? Number)?.toDouble()
-        ?: return UrlModelResult.Unavailable
-    val phishing = model.opt("phishing") as? Boolean
-        ?: return UrlModelResult.Unavailable
-    if (!score.isFinite() || score !in 0.0..1.0 || threshold != 0.5) {
-        return UrlModelResult.Unavailable
+/** assessment가 없으면 판정을 추측하지 않고 오류로 처리합니다. 모르는 상태 값은 파서가 FAILED로 바꿉니다. */
+internal fun requireAssessment(json: JSONObject?): Assessment =
+    AssessmentParser.parse(json) ?: throw IOException("판정 결과 형식이 올바르지 않습니다.")
+
+/** 화면 회전 등으로 상태를 저장할 때 쓰는 직렬화입니다. 서버 응답과 같은 형식이라 같은 파서로 복원합니다. */
+internal fun Assessment.toJson(): String = JSONObject()
+    .put("verdict", verdict.name)
+    .put("checks", JSONArray(items.map { item ->
+        JSONObject()
+            .put("key", item.id)
+            .put("label", item.name)
+            .put("status", item.status.name)
+            .put("summary", item.summary)
+            .put("details", JSONArray(item.details.map { detail ->
+                JSONObject().put("label", detail.label).put("value", detail.value)
+            }))
+    }))
+    .apply {
+        page?.let { info ->
+            put("page", JSONObject()
+                .put("visit", info.visit ?: JSONObject.NULL)
+                .put("final_url", info.finalUrl ?: JSONObject.NULL))
+        }
     }
-    // 판정은 서버의 반올림 전 확률 기준입니다. 표시용 점수로 다시 계산하지 않습니다.
-    return UrlModelResult.Detection(score, phishing, threshold)
-}
+    .toString()
+
+internal fun assessmentFromJson(text: String): Assessment? =
+    runCatching { AssessmentParser.parse(JSONObject(text)) }.getOrNull()

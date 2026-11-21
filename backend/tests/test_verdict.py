@@ -1,0 +1,157 @@
+from server.verdict import (
+    CLEAN,
+    DETECTED,
+    FAILED,
+    assess_additional_scan,
+    assess_first_scan,
+    decide,
+)
+
+
+def ok(data):
+    return {"status": "OK", "data": data}
+
+
+ERROR = {"status": "ERROR", "message": "검사 결과 확인 불가"}
+
+LS_CLEAN = ok({"risk_score": 0, "domain_flagged": False, "url_flagged": False,
+               "ai_flagged": False, "reason": "Well-known brand"})
+WR_CLEAN = ok({"threat_detected": False, "threat_types": []})
+AV_CLEAN = ok({"risk_score": 10, "detections": 0, "is_phishing_heuristic": False,
+               "is_url_accessible": True})
+
+
+def by_key(assessment):
+    return {c["key"]: c for c in assessment["checks"]}
+
+
+# ---------- 공통 규칙 ----------
+
+def test_no_checks_is_failed():
+    assert decide([])["verdict"] == FAILED
+
+
+# ---------- 1차 검사 ----------
+
+def test_first_all_clean():
+    a = assess_first_scan({"linkshield": LS_CLEAN, "webrisk": WR_CLEAN, "apivoid": AV_CLEAN})
+    assert a["verdict"] == CLEAN
+    assert (a["detected_count"], a["clean_count"], a["failed_count"]) == (0, 3, 0)
+    assert [c["key"] for c in a["checks"]] == ["linkshield", "webrisk", "apivoid"]
+
+
+def test_first_one_detection_wins():
+    wr = ok({"threat_detected": True, "threat_types": ["SOCIAL_ENGINEERING"]})
+    a = assess_first_scan({"linkshield": LS_CLEAN, "webrisk": wr, "apivoid": ERROR})
+    assert a["verdict"] == DETECTED
+    assert by_key(a)["webrisk"]["summary"] == "위협 탐지: 피싱·사회공학"
+
+
+def test_first_all_failed():
+    a = assess_first_scan({"linkshield": ERROR, "webrisk": ERROR, "apivoid": ERROR})
+    assert a["verdict"] == FAILED
+    assert a["failed_count"] == 3
+
+
+def test_first_one_clean_rest_failed_is_clean():
+    a = assess_first_scan({"linkshield": LS_CLEAN, "webrisk": ERROR, "apivoid": ERROR})
+    assert a["verdict"] == CLEAN
+
+
+def test_missing_provider_is_failed():
+    a = assess_first_scan({"linkshield": LS_CLEAN})
+    assert by_key(a)["webrisk"]["status"] == FAILED
+    assert by_key(a)["apivoid"]["status"] == FAILED
+
+
+def test_linkshield_details_include_reason():
+    details = {d["label"]: d["value"] for d in by_key(
+        assess_first_scan({"linkshield": LS_CLEAN, "webrisk": WR_CLEAN, "apivoid": AV_CLEAN})
+    )["linkshield"]["details"]}
+    assert details["위험 점수"] == "0"
+    assert details["근거"] == "Well-known brand"
+
+
+def test_apivoid_engine_hit_is_detected():
+    av = ok({"risk_score": 60, "detections": 2, "is_phishing_heuristic": False})
+    a = assess_first_scan({"linkshield": LS_CLEAN, "webrisk": WR_CLEAN, "apivoid": av})
+    assert by_key(a)["apivoid"]["status"] == DETECTED
+
+
+def test_webrisk_unknown_flag_is_failed():
+    a = assess_first_scan({"linkshield": LS_CLEAN, "webrisk": ok({}), "apivoid": AV_CLEAN})
+    assert by_key(a)["webrisk"]["status"] == FAILED
+
+
+# ---------- 추가 검사 ----------
+
+def model(score, phishing, threshold=0.5):
+    return {"status": "ok", "score": score, "phishing": phishing, "threshold": threshold}
+
+
+STATIC_CLEAN = {"status": "ok", "suspicious": False, "files": 35,
+                "score_max": 0.363, "threshold": 0.66}
+
+
+def test_additional_url_model_merges_input_and_final():
+    a = assess_additional_scan({
+        "url_model": model(0.0566, False),
+        "url_model_final": model(0.7983, True),
+        "static_js": STATIC_CLEAN,
+        "collect": {},
+        "dynamic_js": None,
+        "cloaking": None,
+    })
+    checks = by_key(a)
+    assert a["verdict"] == DETECTED
+    assert checks["url_model"]["status"] == DETECTED
+    assert checks["url_model"]["summary"] == "입력 URL 5.66% · 기준 50%"
+    assert "url_model_final" not in checks
+
+
+def test_additional_skips_not_implemented():
+    a = assess_additional_scan({
+        "url_model": model(0.1, False),
+        "static_js": STATIC_CLEAN,
+        "dynamic_js": None,
+        "cloaking": None,
+    })
+    assert [c["key"] for c in a["checks"]] == ["url_model", "static_js"]
+    assert a["verdict"] == CLEAN
+
+
+def test_additional_static_without_scripts_is_failed():
+    a = assess_additional_scan({
+        "url_model": model(0.1, False),
+        "static_js": {"status": "no_scorable_js"},
+    })
+    assert by_key(a)["static_js"]["status"] == FAILED
+    assert a["verdict"] == CLEAN
+
+
+def test_additional_pending_feature_detected():
+    a = assess_additional_scan({
+        "url_model": model(0.1, False),
+        "cloaking": {"detected": True, "summary": "방문 환경별 응답 차이 발견",
+                     "details": [{"label": "의심 신호", "value": "봇 접속 시 403"}]},
+    })
+    cloaking = by_key(a)["cloaking"]
+    assert a["verdict"] == DETECTED
+    assert cloaking["summary"] == "방문 환경별 응답 차이 발견"
+    assert cloaking["details"] == [{"label": "의심 신호", "value": "봇 접속 시 403"}]
+
+
+def test_additional_error_result_is_failed():
+    a = assess_additional_scan({"error": "blocked"})
+    assert a["verdict"] == FAILED
+
+
+def test_additional_page_info():
+    a = assess_additional_scan({
+        "url_model": model(0.1, False),
+        "collect": {"status_code": 200, "redirects": 3, "final_url": "https://m.naver.com/"},
+    })
+    assert a["page"] == {
+        "visit": "페이지 방문 완료 (HTTP 200) · 리다이렉트 3회",
+        "final_url": "https://m.naver.com/",
+    }

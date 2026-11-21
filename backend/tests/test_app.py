@@ -7,6 +7,9 @@ import unittest
 from unittest.mock import Mock, call, patch
 
 
+# app.py imports the pure verdict module from server/.
+sys.path.insert(0, str(Path(__file__).parent.parent / "server"))
+
 # Load the Flask app without importing the real provider module, Celery/Redis, or DNS lookups.
 provider_stub = types.ModuleType("url_reputation")
 provider_stub.check = Mock(side_effect=AssertionError("Use a mocked provider"))
@@ -93,6 +96,8 @@ class ScanResponseTests(unittest.TestCase):
         self.assertIn("Google Web Risk: 위협 목록에서 미탐지", body["message"])
         for provider, data in responses.items():
             self.assertEqual(body["results"][provider], {"status": "OK", "data": data})
+        # APIVoid detections=1 counts as a detection.
+        self.assertEqual(body["assessment"]["verdict"], "DETECTED")
 
     def test_non_finite_provider_results_become_partial(self):
         for provider in ("linkshield", "apivoid"):
@@ -123,6 +128,7 @@ class ScanResponseTests(unittest.TestCase):
             })
         self.assertEqual(response.status_code, 502)
         self.assertEqual(body["status"], "ERROR")
+        self.assertEqual(body["assessment"]["verdict"], "FAILED")
         for result in body["results"].values():
             self.assertEqual(result["status"], "ERROR")
             self.assertNotIn("data", result)
@@ -152,6 +158,7 @@ class ScanResponseTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(body["status"], "PARTIAL")
         self.assertIn("Google Web Risk: 위협 탐지 (악성코드, 피싱·사회공학)", body["message"])
+        self.assertEqual(body["assessment"]["verdict"], "DETECTED")
 
     def test_invalid_input_never_calls_a_provider(self):
         for body in ({}, {"url": ""}, {"url": 123}, {"url": "not-a-url"}, []):
@@ -213,6 +220,7 @@ class UrlModelQueueTests(unittest.TestCase):
         with patch.object(backend_app, "AsyncResult", return_value=Mock(state="SUCCESS", result={"url_model": self.model})):
             response = self.client.get(f"/api/scan/{scan_id}")
             self.assertEqual(response.json["result"]["url_model"], self.model)
+            self.assertEqual(response.json["assessment"]["verdict"], "DETECTED")
         with patch.object(backend_app, "AsyncResult", side_effect=ConnectionError):
             self.assertEqual(self.client.get(f"/api/scan/{scan_id}").status_code, 503)
         self.assertEqual(self.client.get("/api/scan/not-a-uuid").status_code, 400)

@@ -18,6 +18,7 @@ from flask import Flask, abort, jsonify, request
 from common.celery_app import app as celery
 from common.netguard import url_is_public
 from url_reputation import check
+from verdict import assess_additional_scan, assess_first_scan
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024      # 요청 본문 16KB 제한
@@ -244,6 +245,7 @@ def scan_first():
                 "확인하지 못했습니다."
             ),
             "results": results,
+            "assessment": assess_first_scan(results),
         }), 502
 
     complete = success_count == len(providers)
@@ -253,6 +255,7 @@ def scan_first():
         "url": url,
         "message": build_scan_message(results, complete),
         "results": results,
+        "assessment": assess_first_scan(results),
     })
 
 
@@ -296,7 +299,12 @@ def scan_result(scan_id):
     except Exception:
         return error_response("추가 검사 결과를 조회하지 못했습니다.", 503)
     if state == "SUCCESS":
-        return jsonify(scan_id=scan_id, status="done", result=res.result)
+        return jsonify(
+            scan_id=scan_id,
+            status="done",
+            result=res.result,
+            assessment=assess_additional_scan(res.result),
+        )
     if state in ("FAILURE", "REVOKED"):
         return jsonify(scan_id=scan_id, status="failed", message="추가 검사가 실패하거나 만료되었습니다."), 500
     return jsonify(scan_id=scan_id, status=state.lower())
