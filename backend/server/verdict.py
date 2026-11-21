@@ -248,8 +248,48 @@ def _static_js(static, collect):
     return _check(key, label, status, summary, details)
 
 
+def _dynamic_js(dynamic, collect):
+    """sandbox.dynamic_scan 결과. 판정 기준은 scan_cache.deep_flags와 같다.
+
+    형식: {"status": "ok", "js_files", "js_found", "load_timeout", "exec_time_ms", "features", "destinations",
+           "model": {"status": "ok", "score", "threshold", "phishing"}}
+    그 밖의 status: "no_js"(수집된 스크립트 없음), "error"/"error:<예외>"(실행 실패)
+    model.status가 "model_missing"이면 모델 파일이 없는 것
+    """
+    key, label = "dynamic_js", "JS 동적 분석"
+    if isinstance(collect, dict) and collect.get("error"):
+        return _failed(key, label, "페이지에 접속하지 못했어요")
+    if not isinstance(dynamic, dict):
+        return _failed(key, label)
+    status = dynamic.get("status")
+    if status == "no_js":
+        return _failed(key, label, "분석할 수 있는 스크립트가 없어요")
+    if status != "ok":
+        return _failed(key, label, "스크립트 실행 분석에 실패했어요")
+
+    model = dynamic.get("model")
+    if isinstance(model, dict) and model.get("status") == "model_missing":
+        return _failed(key, label, "동적 분석 모델이 준비되지 않았어요")
+    evaluated = _model_eval(model)
+    if evaluated is None:
+        return _failed(key, label, "모델 결과를 확인하지 못했어요")
+
+    score, threshold, phishing = evaluated
+    details = [("피싱 점수", _model_line(evaluated))]
+    js_files, js_found = dynamic.get("js_files"), dynamic.get("js_found")
+    if type(js_files) is int:
+        details.append(("실행한 스크립트", f"{js_found}개 중 {js_files}개" if type(js_found) is int else f"{js_files}개"))
+    if dynamic.get("load_timeout") is True:
+        details.append(("참고", "실행 시간 제한에 걸려 일부만 분석했어요"))
+    destinations = dynamic.get("destinations")
+    if isinstance(destinations, dict) and destinations:
+        details.append(("외부 요청 도메인", f"{len(destinations)}곳"))
+    return _check(key, label, DETECTED if phishing else CLEAN,
+                  f"피싱 점수 {_pct(score)} · 기준 {_pct(threshold)}", details)
+
+
 def _pending_feature(key, label, value):
-    """클로킹·동적 분석.
+    """deep 결과 안의 클로킹(아직 미구현, 지금은 항상 None). Android 클로킹은 _android_cloaking.
 
     구현되면 {"detected": bool, "summary": str, "details": [{"label": str, "value": str}, ...]}를
     반환하도록 맞춘다. (예전 형식인 "detail" 문자열도 받아 준다.)
@@ -268,17 +308,20 @@ def _pending_feature(key, label, value):
 
 
 def _page_info(collect):
-    """페이지 방문 정보. ⚠️ collect의 키 이름(status_code, final_url, redirects)은 tasks.py와 맞는지 확인할 것."""
+    """페이지 방문 정보. collect 형식(worker_browser/collect.py):
+    {"final_url", "status": HTTP 코드, "redirect_chain": [처음 URL, ..., 최종 URL], "js_files", "error"}
+    """
     if not isinstance(collect, dict):
         return None
     if collect.get("error"):
         return {"visit": "페이지 방문 실패"}
     visit = "페이지 방문 완료"
-    status_code = collect.get("status_code")
+    status_code = collect.get("status")
     if type(status_code) is int:
         visit += f" (HTTP {status_code})"
-    redirects = collect.get("redirects")
-    if type(redirects) is int and redirects > 0:
+    chain = collect.get("redirect_chain")
+    redirects = len(chain) - 1 if isinstance(chain, list) else 0
+    if redirects > 0:
         visit += f" · 리다이렉트 {redirects}회"
     page = {"visit": visit}
     if isinstance(collect.get("final_url"), str):
@@ -329,7 +372,7 @@ def assess_additional_scan(result):
     if "static_js" in result:
         checks.append(_static_js(result["static_js"], result.get("collect")))
     if result.get("dynamic_js") is not None:
-        checks.append(_pending_feature("dynamic_js", "JS 동적 분석", result["dynamic_js"]))
+        checks.append(_dynamic_js(result["dynamic_js"], result.get("collect")))
     if result.get("cloaking") is not None:
         checks.append(_pending_feature("cloaking", "클로킹 검사", result["cloaking"]))
     return decide(checks, page=_page_info(result.get("collect")))

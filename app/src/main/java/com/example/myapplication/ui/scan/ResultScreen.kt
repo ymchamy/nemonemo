@@ -57,8 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // 추가 검사에서 실행하는 검사 이름. 버튼 설명과 진행 상황 카드에 쓰입니다.
-// 서버에서 JS 동적 분석이 구현되면 여기에 추가하세요.
-private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "클로킹")
+private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "JS 동적 분석", "클로킹")
 
 /**
  * 결과 화면: 1차 결과 → 추가 검사 중 → 최종 결과

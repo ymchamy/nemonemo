@@ -149,12 +149,73 @@ def test_additional_error_result_is_failed():
 def test_additional_page_info():
     a = assess_additional_scan({
         "url_model": model(0.1, False),
-        "collect": {"status_code": 200, "redirects": 3, "final_url": "https://m.naver.com/"},
+        # worker_browser/collect.py 형식: redirect_chain = [처음 URL, ..., 최종 URL]
+        "collect": {"status": 200, "final_url": "https://m.naver.com/", "js_files": 3, "error": None,
+                    "redirect_chain": ["http://naver.com/", "https://naver.com/", "https://www.naver.com/",
+                                       "https://m.naver.com/"]},
     })
     assert a["page"] == {
         "visit": "페이지 방문 완료 (HTTP 200) · 리다이렉트 3회",
         "final_url": "https://m.naver.com/",
     }
+
+def test_additional_page_info_without_redirect():
+    a = assess_additional_scan({
+        "url_model": model(0.1, False),
+        "collect": {"status": 200, "final_url": "https://a.example/", "redirect_chain": ["https://a.example/"]},
+    })
+    assert a["page"]["visit"] == "페이지 방문 완료 (HTTP 200)"
+
+
+# ---------- sandbox.dynamic_scan (deep 결과의 dynamic_js) ----------
+
+def dynamic_ok(score, phishing, **extra):
+    return {"status": "ok", "js_files": 3, "js_found": 4, "load_timeout": False, "exec_time_ms": 3500,
+            "features": {}, "destinations": {"cdn.example": 2},
+            "model": {"status": "ok", "score": score, "threshold": 0.5, "phishing": phishing}, **extra}
+
+
+def deep(dynamic, collect=None):
+    return {"url_model": model(0.1, False), "static_js": STATIC_CLEAN, "cloaking": None,
+            "collect": collect or {"status": 200, "redirect_chain": ["https://a.example/"], "error": None},
+            "dynamic_js": dynamic}
+
+
+def test_dynamic_phishing_is_detected():
+    a = assess_additional_scan(deep(dynamic_ok(0.81, True)))
+    dynamic = by_key(a)["dynamic_js"]
+    assert a["verdict"] == DETECTED
+    assert dynamic["status"] == DETECTED
+    assert dynamic["summary"] == "피싱 점수 81% · 기준 50%"
+    assert {"label": "실행한 스크립트", "value": "4개 중 3개"} in dynamic["details"]
+    assert {"label": "외부 요청 도메인", "value": "1곳"} in dynamic["details"]
+
+
+def test_dynamic_clean():
+    a = assess_additional_scan(deep(dynamic_ok(0.12, False, load_timeout=True)))
+    dynamic = by_key(a)["dynamic_js"]
+    assert dynamic["status"] == CLEAN
+    assert a["verdict"] == CLEAN
+    assert {"label": "참고", "value": "실행 시간 제한에 걸려 일부만 분석했어요"} in dynamic["details"]
+
+
+def test_dynamic_failures():
+    cases = {
+        "no_js": {"status": "no_js"},
+        "browser error": {"status": "error", "error": "TimeoutError"},
+        "sandbox wait error": {"status": "error:TimeoutError"},
+        "model missing": {"status": "ok", "js_files": 1, "model": {"status": "model_missing"}},
+        "bad model": {"status": "ok", "model": {"status": "ok", "score": "x", "phishing": True}},
+        "not a dict": "oops",
+    }
+    for name, dynamic in cases.items():
+        assert by_key(assess_additional_scan(deep(dynamic)))["dynamic_js"]["status"] == FAILED, name
+
+
+def test_dynamic_page_error_is_failed():
+    a = assess_additional_scan(deep(dynamic_ok(0.9, True), collect={"error": "timeout"}))
+    assert by_key(a)["dynamic_js"]["status"] == FAILED
+
 
 # ---------- android.cloaking_scan ----------
 
