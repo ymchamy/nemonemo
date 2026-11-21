@@ -2,7 +2,7 @@
 
 화면 캡처 기반 악성 URL 탐지 앱의 서버. 안드로이드 앱이 URL을 보내면
 1차 외부 API 검사 결과를 먼저 응답한다. 사용자가 앱에서 "추가 검사"(버튼 하나)를 누르면
-`/api/scan/deep`(URL 모델 입력·최종 URL, JS 정적·동적)과 `/api/scan/cloaking`이 동시에 실행된다.
+`/api/scan/deep`(입력 URL 모델, JS 정적·동적)과 `/api/scan/cloaking`이 동시에 실행된다.
 모든 결과는 MySQL `url_reputation`의 URL당 1행에 저장한다(악성은 14일 재사용, 정상은 매번 재검사).
 
 ## 컨테이너 구성
@@ -55,7 +55,7 @@ URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 �
 `/api/scan/url-model`(URL 모델만)은 서버에 남아 있지만 앱은 쓰지 않는다(deep에 같은 결과 포함).
 
 1. `POST /api/scan/deep {"url": ...}` → URL 검증(http/https, 공인 IP) → `send_task("browser.deep_scan")` → `scan_id` 반환 (202)
-2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장 → 최종 URL이 다르면 URL 모델 한 번 더 → 정적 모델 점수(max/평균)
+2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장(리다이렉트 후 최종 페이지 기준) → 정적 모델 점수(max/평균). 최종 URL 문자열은 검사하지 않고 방문 정보로만 표시
 3. 결과를 redis에 저장. `cloaking`, `dynamic_js`는 아직 `null`
 4. `GET /api/scan/<scan_id>` → queued / started / done / failed
 
@@ -64,7 +64,7 @@ URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 �
 | 칼럼 | 내용 |
 | --- | --- |
 | `result_json`, `api_malicious` | 1차 외부 API |
-| `url_model_json`, `url_model_malicious` | URL 모델 `{"input", "final"}`: 입력 URL + 리다이렉트 후 최종 URL(deep에서 계산). 둘 중 하나라도 피싱이면 1 |
+| `url_model_json`, `url_model_malicious` | URL 모델 `{"input"}`: 입력 URL 문자열. 피싱이면 1 |
 | `deep_json`, `deep_malicious` | JS 정적 `suspicious` 또는 JS 동적 `phishing`이면 1 (deep_json에는 URL 모델 부분 제외) |
 | `cloaking_json`, `cloaking_malicious` | `difference`면 1, `no_signal`·`inconclusive`는 0, completion=failed는 NULL |
 | `is_malicious` | 위 4개 중 하나라도 1이면 1. `recheck_required` = 악성이면 0, 아니면 1 |

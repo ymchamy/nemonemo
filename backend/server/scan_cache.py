@@ -2,7 +2,7 @@
 
 저장하는 결과 (한 행에 모두)
 - 1차 외부 API      : result_json,    api_malicious
-- URL 모델          : url_model_json, url_model_malicious  ← 입력 URL + 리다이렉트 후 최종 URL
+- URL 모델          : url_model_json, url_model_malicious  ← 입력 URL 문자열 ({"input": ...})
 - JS 정적·동적(deep): deep_json,      deep_malicious
 - 클로킹            : cloaking_json,  cloaking_malicious
 악성 여부 칼럼은 NULL = 검사 안 함/판정 불가, 0 = 정상, 1 = 악성.
@@ -156,10 +156,9 @@ def _model_phishing(model):
     return None
 
 
-def url_model_flags(url_model_json):
-    """URL 모델: (입력 URL 피싱, 최종 URL 피싱). 각각 True/False/None."""
-    data = url_model_json or {}
-    return _model_phishing(data.get("input")), _model_phishing(data.get("final"))
+def url_model_flag(url_model_json):
+    """URL 모델: 입력 URL 피싱 여부 True/False/None. (예전 행의 "final"은 판정에 쓰지 않는다)"""
+    return _model_phishing((url_model_json or {}).get("input"))
 
 
 def deep_flags(deep_json):
@@ -198,13 +197,10 @@ def combine(api_results, url_model_json, deep_json, cloaking_json):
         threats += api_threats
         sources += api_sources
 
-    url_input, url_final = url_model_flags(url_model_json)
-    if url_input or url_final:
+    url_input = url_model_flag(url_model_json)
+    if url_input:
         sources.append("url_model")
-        if url_input:
-            threats.append("url_model_phishing")
-        if url_final:
-            threats.append("final_url_model_phishing")
+        threats.append("url_model_phishing")
 
     js_static, js_dynamic = deep_flags(deep_json)
     if js_static or js_dynamic:
@@ -221,7 +217,7 @@ def combine(api_results, url_model_json, deep_json, cloaking_json):
 
     flags = {
         "api_malicious": _any([api_flag]),
-        "url_model_malicious": _any([url_input, url_final]),
+        "url_model_malicious": _any([url_input]),
         "deep_malicious": _any([js_static, js_dynamic]),
         "cloaking_malicious": _any([cloaking]),
     }
@@ -348,20 +344,18 @@ def save_additional(scan_id, result):
         if row["url"] != url:
             raise HashCollision("URL 해시 충돌이 감지되었습니다.")
 
-        url_model_json = _load_json(row["url_model_json"]) or {}
         deep_json = _load_json(row["deep_json"])
         cloaking_json = _load_json(row["cloaking_json"])
 
-        if kind == "url_model":
-            url_model_json["input"] = result.get("url_model")
-        elif kind == "deep":
-            # URL 검사는 URL 모델 칸으로 묶는다 (입력 URL + 리다이렉트 후 최종 URL)
-            url_model_json["input"] = result.get("url_model")
-            url_model_json["final"] = result.get("url_model_final")
+        url_model_json = _load_json(row["url_model_json"])
+        if kind in ("url_model", "deep"):
+            # URL 문자열 검사는 URL 모델 칸에 (deep 결과에도 입력 URL 점수가 들어 있다)
+            url_model_json = {"input": result.get("url_model")}
+        if kind == "deep":
+            # url_model_final은 예전 worker 결과에만 있다. 저장하지 않는다
             deep_json = {k: v for k, v in result.items() if k not in ("url_model", "url_model_final")}
-        else:
+        elif kind == "cloaking":
             cloaking_json = result
-        url_model_json = url_model_json or None
 
         first = _load_json(row["result_json"])
         verdict = combine(first.get("results") if isinstance(first, dict) else None,

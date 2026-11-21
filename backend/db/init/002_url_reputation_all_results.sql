@@ -8,10 +8,10 @@
 ALTER TABLE url_reputation
     MODIFY result_json JSON NULL COMMENT '1차(외부 API) 응답 전체. 추가검사만 먼저 들어온 URL이면 NULL',
     ADD COLUMN api_malicious       TINYINT(1) NULL COMMENT '1차 외부 API 악성 여부' AFTER recheck_required,
-    ADD COLUMN url_model_malicious TINYINT(1) NULL COMMENT 'URL 모델: 입력 URL 또는 리다이렉트 후 최종 URL 피싱' AFTER api_malicious,
+    ADD COLUMN url_model_malicious TINYINT(1) NULL COMMENT 'URL 모델: 입력 URL 문자열 피싱' AFTER api_malicious,
     ADD COLUMN deep_malicious      TINYINT(1) NULL COMMENT 'JS 정적 suspicious 또는 JS 동적 phishing' AFTER url_model_malicious,
     ADD COLUMN cloaking_malicious  TINYINT(1) NULL COMMENT '클로킹 verdict = difference' AFTER deep_malicious,
-    ADD COLUMN url_model_json      JSON       NULL COMMENT '{"input": 입력 URL 결과, "final": 최종 URL 결과}' AFTER result_json,
+    ADD COLUMN url_model_json      JSON       NULL COMMENT '{"input": 입력 URL 결과}' AFTER result_json,
     ADD COLUMN deep_json           JSON       NULL COMMENT 'deep 결과 (URL 모델 부분 제외: 방문, JS 정적, JS 동적)' AFTER url_model_json,
     ADD COLUMN cloaking_json       JSON       NULL COMMENT '클로킹 결과 전체' AFTER deep_json;
 

@@ -198,21 +198,16 @@ def _model_line(evaluated):
 
 
 def _url_model(result):
-    """입력 URL과 최종 이동 URL의 모델 결과를 한 항목으로 합친다. 둘 중 하나라도 피싱이면 DETECTED."""
+    """입력 URL 문자열의 모델 결과. 리다이렉트 후 최종 URL은 문자열 검사하지 않는다
+    (예전 결과에 url_model_final이 있어도 무시)."""
     key, label = "url_model", "URL 모델"
-    has_final = "url_model_final" in result
-    first = _model_eval(result.get("url_model"))
-    final = _model_eval(result.get("url_model_final")) if has_final else None
-    if first is None and final is None:
+    evaluated = _model_eval(result.get("url_model"))
+    if evaluated is None:
         return _failed(key, label, "모델 결과를 확인하지 못했어요")
-
-    status = DETECTED if any(e is not None and e[2] for e in (first, final)) else CLEAN
-    shown, name = (first, "입력 URL") if first is not None else (final, "최종 URL")
-    summary = f"{name} {_pct(shown[0])} · 기준 {_pct(shown[1])}"
-    details = [("입력 URL", _model_line(first))]
-    if has_final:
-        details.append(("최종 URL", _model_line(final)))
-    return _check(key, label, status, summary, details)
+    score, threshold, phishing = evaluated
+    return _check(key, label, DETECTED if phishing else CLEAN,
+                  f"피싱 점수 {_pct(score)} · 기준 {_pct(threshold)}",
+                  [("입력 URL", _model_line(evaluated))])
 
 
 def _static_js(static, collect):

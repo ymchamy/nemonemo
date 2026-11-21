@@ -42,10 +42,6 @@ def deep_scan(self, url):
     col = collect(url, scan_id)
     result["collect"] = {k: v for k, v in col.items() if k != "js_dir"}
 
-    final_url = col.get("final_url")
-    if final_url and final_url != url:
-        result["url_model_final"] = score_url(final_url)
-
     result["static_js"] = score_js_dir(col["js_dir"]) if col.get("js_dir") else None
     result["cloaking"] = None
     result["dynamic_js"] = run_dynamic(scan_id) if col.get("js_files") else {"status": "no_js"}

@@ -93,7 +93,8 @@ STATIC_CLEAN = {"status": "ok", "suspicious": False, "files": 35,
                 "score_max": 0.363, "threshold": 0.66}
 
 
-def test_additional_url_model_merges_input_and_final():
+def test_additional_url_model_uses_input_url_only():
+    # 예전 worker 결과에 url_model_final(최종 URL 문자열 검사)이 있어도 판정·표시하지 않는다
     a = assess_additional_scan({
         "url_model": model(0.0566, False),
         "url_model_final": model(0.7983, True),
@@ -103,10 +104,17 @@ def test_additional_url_model_merges_input_and_final():
         "cloaking": None,
     })
     checks = by_key(a)
-    assert a["verdict"] == DETECTED
-    assert checks["url_model"]["status"] == DETECTED
-    assert checks["url_model"]["summary"] == "입력 URL 5.66% · 기준 50%"
+    assert a["verdict"] == CLEAN
+    assert checks["url_model"]["status"] == CLEAN
+    assert checks["url_model"]["summary"] == "피싱 점수 5.66% · 기준 50%"
+    assert [d["label"] for d in checks["url_model"]["details"]] == ["입력 URL"]
     assert "url_model_final" not in checks
+
+
+def test_additional_url_model_phishing_is_detected():
+    a = assess_additional_scan({"url_model": model(0.91, True), "static_js": STATIC_CLEAN})
+    assert by_key(a)["url_model"]["status"] == DETECTED
+    assert a["verdict"] == DETECTED
 
 
 def test_additional_skips_not_implemented():

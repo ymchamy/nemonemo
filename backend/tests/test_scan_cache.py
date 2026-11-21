@@ -165,8 +165,10 @@ class JudgeTests(unittest.TestCase):
 
     def test_additional_flags(self):
         c = self.cache
-        self.assertEqual(c.url_model_flags({"input": model(False), "final": model(True)}), (False, True))
-        self.assertEqual(c.url_model_flags({"input": model(None, status="model_missing")}), (None, None))
+        self.assertFalse(c.url_model_flag({"input": model(False)}))
+        # 예전 행의 "final"(최종 URL 문자열 검사)은 판정에 쓰지 않는다
+        self.assertFalse(c.url_model_flag({"input": model(False), "final": model(True)}))
+        self.assertIsNone(c.url_model_flag({"input": model(None, status="model_missing")}))
         self.assertEqual(c.deep_flags(deep_result("u", static=True, dynamic=False)), (True, False))
         self.assertEqual(c.deep_flags({"static_js": {"status": "no_scorable_js"}, "dynamic_js": {"status": "no_js"}}),
                          (None, None))
@@ -271,21 +273,26 @@ class AdditionalSaveTests(unittest.TestCase):
         self.assertEqual((r["is_malicious"], r["recheck_required"]), (0, 1))
         self.assertIsNotNone(r["result_json"])
 
-    def test_url_checks_are_grouped_and_removed_from_deep_json(self):
+    def test_url_check_moves_to_url_model_column(self):
         self.first()
-        self.additional(deep_result(self.URL, input_phish=False, final_phish=True))
+        self.additional(deep_result(self.URL, input_phish=True))
         url_json = json.loads(self.row["url_model_json"])
         deep_json = json.loads(self.row["deep_json"])
-        self.assertEqual(url_json["input"]["phishing"], False)
-        self.assertEqual(url_json["final"]["phishing"], True)
+        self.assertEqual(url_json, {"input": model(True)})
         self.assertNotIn("url_model", deep_json)
-        self.assertNotIn("url_model_final", deep_json)
         self.assertIn("static_js", deep_json)
-        # 최종 URL만 피싱이어도 URL 모델 악성 → 종합 악성
         self.assertEqual((self.row["url_model_malicious"], self.row["deep_malicious"]), (1, 0))
         self.assertEqual((self.row["is_malicious"], self.row["recheck_required"]), (1, 0))
         self.assertEqual(self.row["source"], "url_model")
-        self.assertEqual(self.row["threat_type"], "final_url_model_phishing")
+        self.assertEqual(self.row["threat_type"], "url_model_phishing")
+
+    def test_old_worker_final_url_result_is_ignored(self):
+        # 예전 worker 결과에 url_model_final(최종 URL 문자열 검사)이 있어도 저장·판정하지 않는다
+        self.first()
+        self.additional(deep_result(self.URL, input_phish=False, final_phish=True))
+        self.assertEqual(json.loads(self.row["url_model_json"]), {"input": model(False)})
+        self.assertNotIn("url_model_final", json.loads(self.row["deep_json"]))
+        self.assertEqual((self.row["url_model_malicious"], self.row["is_malicious"]), (0, 0))
 
     def test_any_single_additional_detection_makes_url_malicious(self):
         cases = {
@@ -328,13 +335,13 @@ class AdditionalSaveTests(unittest.TestCase):
             self.assertIsNone(self.row[column], column)
         self.assertEqual((self.row["is_malicious"], self.row["recheck_required"]), (0, 1))
 
-    def test_url_model_only_result_keeps_final_from_deep(self):
+    def test_url_model_only_result_keeps_deep_js(self):
         self.first()
-        self.additional(deep_result(self.URL, final_phish=True))
+        self.additional(deep_result(self.URL, static=True))
         self.additional({"scan_id": "u" * 8, "url": self.URL, "url_model": model(False)})
-        url_json = json.loads(self.row["url_model_json"])
-        self.assertEqual(url_json["final"]["phishing"], True)
-        self.assertEqual(self.row["url_model_malicious"], 1)
+        self.assertEqual(json.loads(self.row["url_model_json"]), {"input": model(False)})
+        self.assertIsNotNone(self.row["deep_json"])
+        self.assertEqual((self.row["url_model_malicious"], self.row["deep_malicious"]), (0, 1))
 
     def test_failed_cloaking_is_saved_but_not_judged(self):
         self.first()
