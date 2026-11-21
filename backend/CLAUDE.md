@@ -1,16 +1,16 @@
 # 네모네모 2차 검사 서버 (Docker)
 
 화면 캡처 기반 악성 URL 탐지 앱의 서버. 안드로이드 앱이 URL을 보내면
-1차 외부 API 검사 결과를 먼저 응답한다. 결과는 MySQL에 캐시한다(악성은 14일 재사용, 정상은 매번 재검사).
-사용자가 앱에서 "추가 검사"를 누르면 Celery의 `browser.url_scan`으로 URL 문자열 모델을 실행한다.
-페이지 수집과 JS 정적 검사는 별도 `/api/scan/deep` 작업으로 유지한다.
+1차 외부 API 검사 결과를 먼저 응답한다. 사용자가 앱에서 "추가 검사"(버튼 하나)를 누르면
+`/api/scan/deep`(URL 모델 입력·최종 URL, JS 정적·동적)과 `/api/scan/cloaking`이 동시에 실행된다.
+모든 결과는 MySQL `url_reputation`의 URL당 1행에 저장한다(악성은 14일 재사용, 정상은 매번 재검사).
 
 ## 컨테이너 구성
 
 | 서비스 | 베이스 | 네트워크 | 볼륨 | 역할 |
 | --- | --- | --- | --- | --- |
 | redis | redis:7-alpine | public, internal | 없음 | Celery 브로커 + 결과 저장. requirepass, 호스트 포트 미노출 |
-| mysql | mysql:8.4 | db (인터넷 차단) | mysql-data | 1차 검사 결과 캐시(url_reputation). 호스트 포트 미노출 |
+| mysql | mysql:8.4 | db (인터넷 차단) | mysql-data | 검사 결과(url_reputation: 1차·URL 모델·JS·클로킹). 호스트 포트 미노출 |
 | flask | python:3.11-slim | public, db | 없음 | API 서버 (gunicorn, :5000) |
 | worker-browser | python:3.11-slim + Playwright Chromium | public | shared(rw), ./models(ro) | JS 수집, URL 모델, JS 정적 모델 |
 | worker-sandbox | python:3.11-slim | internal (인터넷 차단) | shared(ro) | 동적 분석 자리. 현재 더미 |
@@ -33,8 +33,8 @@ common/
 server/                   # flask
   app.py                  # /api/health, /api/scan, /api/scan/deep, /api/scan/<id>, /api/debug/sandbox-selftest
   db.py                   # MySQL 연결 (DB_HOST 없으면 캐시 비활성)
-  scan_cache.py           # /api/scan 결과 캐시, 악성 판정(judge), 14일 재검사 정책
-db_viewer/                # 혼자 확인용 DB 화면(표 보기·수정·삭제, 로그인 기록). profile dbgui, 127.0.0.1:8081만
+  scan_cache.py           # 검사 결과 저장(1차 save, 추가검사 save_additional), 종합 판정(combine), 14일 재검사 정책
+db_viewer/                # 혼자 확인용 DB 화면(검사별 악성 여부·결과 보기, 수정·삭제, 로그인 기록). profile dbgui, 127.0.0.1:8081만
 worker_browser/
   tasks.py                # browser.deep_scan
   collect.py              # Playwright 방문, JS 수집, 요청별 내부망 차단
@@ -48,15 +48,34 @@ models/                   # bind mount; 검증된 배포용 url_model.pkl만 Git
 ## 요청 흐름
 
 앱의 `POST /api/scan` → 외부 API 검사 결과 표시. 이 경로는 모델 작업을 등록하지 않는다.
-사용자가 "추가 검사" 클릭 → `POST /api/scan/url-model` → `browser.url_scan` 등록 →
-`GET /api/scan/<scan_id>`로 결과 조회 → 점수·피싱 판정·50% 기준 표시.
-추가 검사 대기는 앱에서 45초로 제한한다. 모델 오류는 확인 불가로 표시하며 1차 결과를 유지한다.
-입력 URL 또는 QR 이미지를 변경하면 두 검사 결과를 초기화한다.
+사용자가 "추가 검사"(버튼 하나) 클릭 → `POST /api/scan/deep`과 `POST /api/scan/cloaking`을 동시에 등록 →
+각각 `GET /api/scan/<scan_id>`로 조회. deep은 앱에서 최대 200초, 클로킹은 최대 46분 대기.
+URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 때는 입력·1차 검사를 다시 할 수 있다.
+입력 URL 또는 QR 이미지를 바꾸면 결과를 지우고 진행 중인 추가 검사 대기를 취소한다.
+`/api/scan/url-model`(URL 모델만)은 서버에 남아 있지만 앱은 쓰지 않는다(deep에 같은 결과 포함).
 
 1. `POST /api/scan/deep {"url": ...}` → URL 검증(http/https, 공인 IP) → `send_task("browser.deep_scan")` → `scan_id` 반환 (202)
 2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장 → 최종 URL이 다르면 URL 모델 한 번 더 → 정적 모델 점수(max/평균)
 3. 결과를 redis에 저장. `cloaking`, `dynamic_js`는 아직 `null`
 4. `GET /api/scan/<scan_id>` → queued / started / done / failed
+
+### DB 저장 (`url_reputation`, URL당 1행, `server/scan_cache.py`)
+
+| 칼럼 | 내용 |
+| --- | --- |
+| `result_json`, `api_malicious` | 1차 외부 API |
+| `url_model_json`, `url_model_malicious` | URL 모델 `{"input", "final"}`: 입력 URL + 리다이렉트 후 최종 URL(deep에서 계산). 둘 중 하나라도 피싱이면 1 |
+| `deep_json`, `deep_malicious` | JS 정적 `suspicious` 또는 JS 동적 `phishing`이면 1 (deep_json에는 URL 모델 부분 제외) |
+| `cloaking_json`, `cloaking_malicious` | `difference`면 1, `no_signal`·`inconclusive`는 0, completion=failed는 NULL |
+| `is_malicious` | 위 4개 중 하나라도 1이면 1. `recheck_required` = 악성이면 0, 아니면 1 |
+| `checked_at` | 결과가 저장된 시각(1차·추가검사 저장 때마다 갱신). 14일 판단 기준 |
+
+- 악성 여부 칼럼: NULL = 검사 안 함/판정 불가, 0 = 정상, 1 = 악성.
+- 1차 검사: 새 URL은 INSERT, 재검사는 UPDATE. **1차가 새로 실행되면 새 회차** → 같은 행의 추가검사 칸을 비운다(이전 결과가 판정에 섞이지 않게).
+- 추가검사: `GET /api/scan/<id>`가 SUCCESS를 받을 때 flask가 해당 칸을 UPDATE하고 종합 판정을 다시 계산한다.
+  같은 scan_id는 Redis 표시(`nemonemo:saved:<id>`, 2일)로 한 번만 저장. worker는 db 네트워크에 붙지 않는다.
+  1차 결과 없이 추가검사가 먼저 오면(1차 외부 API 전부 실패 등) 빈 행을 만들어 저장하고, 다음 `/api/scan`은 1차 검사를 실행한다.
+- 스키마: `db/init/001_*.sql`(테이블), `002_*.sql`(칼럼 추가). 기존 DB에는 002를 한 번 직접 실행.
 
 ## 반드시 지킬 규칙
 
@@ -74,9 +93,9 @@ models/                   # bind mount; 검증된 배포용 url_model.pkl만 Git
 
 ## 미정 / 이후 작업
 
-- 악성 판정 기준: 지금은 외부 API 중 하나라도 탐지면 악성(`scan_cache.judge`). JS 정적/동적, 클로킹, URL 모델 포함 최종 점수 기준이 정해지면 교체
-- 추가검사 결과 DB 저장 (결정됨, 미구현): 지금 url-model·deep 결과는 Redis에 1시간만 남는다. URL 기준으로 MySQL에 저장하고, DB에 있는 URL 재요청 시 1차 결과와 마지막 추가검사 결과를 함께 제공. 저장은 flask(`GET /api/scan/<id>` 완료 시)에서 하고 worker-browser는 db 네트워크에 붙이지 않는다
-- 클로킹 탐지 (모바일 크롬 / WebView / Googlebot UA × 2회, 최종 URL·상태코드·리다이렉트·pHash 비교)
+- UI 재설계 후: 저장된 추가검사·클로킹 결과를 앱에 돌려주는 기능 (지금은 저장만. 캐시 응답은 1차 결과만)
+- 모델 오탐: URL 모델이 example.com을, JS 정적 모델이 github.com을 악성으로 판정. "하나라도 악성" 정책이라 14일간 악성으로 캐시됨
+- 클로킹 실행 환경: worker-android(`--profile android`) + android_runner + AVD 설정 필요 (android_runner/README.md)
 - 동적 분석 방식 미정. 어떤 방식이든 sandbox(격리)에서 실행
 - 동적 분석 붙이기 전: Redis ACL로 sandbox 계정 권한 축소
 - 알려진 한계: DNS 리바인딩, Chromium 자체 샌드박스 비활성(컨테이너 제한으로 대체)

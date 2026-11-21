@@ -1,7 +1,7 @@
 """URL 검사 DB 보기 (혼자 확인용).
 
 - 로그인: db.env의 MYSQL_USER / MYSQL_PASSWORD
-- url_reputation 표 보기, 행 수정·삭제
+- url_reputation 표 보기(1차·URL 모델·JS·클로킹 결과), 행 수정·삭제
 - 로그인 기록(viewer_login_log)
 docker compose --profile dbgui up -d db-viewer → http://127.0.0.1:8081
 """
@@ -127,7 +127,11 @@ def index():
             """
             SELECT id, url, is_malicious, threat_type, source, checked_at, recheck_required,
                    (is_malicious = 1 AND checked_at < CURRENT_TIMESTAMP - INTERVAL 14 DAY) AS expired,
-                   JSON_PRETTY(result_json) AS result_json
+                   api_malicious, url_model_malicious, deep_malicious, cloaking_malicious,
+                   JSON_PRETTY(result_json) AS result_json,
+                   JSON_PRETTY(url_model_json) AS url_model_json,
+                   JSON_PRETTY(deep_json) AS deep_json,
+                   JSON_PRETTY(cloaking_json) AS cloaking_json
             FROM url_reputation
             ORDER BY checked_at DESC
             LIMIT %s

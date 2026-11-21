@@ -31,9 +31,13 @@
         <th>판정</th>
         <th>위협 유형</th>
         <th>출처</th>
+        <th title="NULL=검사 안 함/판정 불가">1차</th>
+        <th>URL</th>
+        <th>JS</th>
+        <th>클로킹</th>
         <th>검사 시각</th>
         <th>재검사</th>
-        <th data-nosort>저장된 응답</th>
+        <th data-nosort>저장된 결과</th>
         <th data-nosort></th>
       </tr>
     </thead>
@@ -52,6 +56,13 @@
         </td>
         <td data-v="{{ r.threat_type or '' }}"><input name="threat_type" form="{{ fid }}" value="{{ r.threat_type or '' }}" maxlength="100" style="width:170px"></td>
         <td>{{ r.source }}</td>
+        {% for flag in (r.api_malicious, r.url_model_malicious, r.deep_malicious, r.cloaking_malicious) %}
+        <td data-v="{{ '' if flag is none else flag }}">
+          {% if flag is none %}<span class="muted">-</span>
+          {% elif flag %}<span class="tag bad">악성</span>
+          {% else %}<span class="tag ok">정상</span>{% endif %}
+        </td>
+        {% endfor %}
         <td data-v="{{ r.checked_at_input }}">
           <input type="datetime-local" step="1" name="checked_at" form="{{ fid }}" value="{{ r.checked_at_input }}" required>
           {% if r.expired %}<br><span class="tag warn">14일 지남 · 다음 요청 때 재검사</span>{% endif %}
@@ -62,7 +73,11 @@
             <option value="0" {{ 'selected' if not r.recheck_required }}>0 캐시 사용</option>
           </select>
         </td>
-        <td><details><summary>보기</summary><pre>{{ r.result_json }}</pre></details></td>
+        <td>
+          {% for label, value in (('1차', r.result_json), ('URL 모델', r.url_model_json), ('JS(deep)', r.deep_json), ('클로킹', r.cloaking_json)) %}
+            {% if value %}<details><summary>{{ label }}</summary><pre>{{ value }}</pre></details>{% endif %}
+          {% endfor %}
+        </td>
         <td>
           <form id="{{ fid }}" method="post" action="{{ url_for('update_row', row_id=r.id) }}" style="margin:0">
             <input type="hidden" name="csrf" value="{{ csrf_token() }}">
@@ -71,7 +86,7 @@
         </td>
       </tr>
     {% else %}
-      <tr><td colspan="10" class="muted">저장된 검사 결과가 없습니다.</td></tr>
+      <tr><td colspan="14" class="muted">저장된 검사 결과가 없습니다.</td></tr>
     {% endfor %}
     </tbody>
   </table>

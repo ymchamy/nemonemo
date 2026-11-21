@@ -3,7 +3,8 @@
 - POST /api/scan            1차 외부 API 검사 (DB 캐시: 악성 결과 14일 재사용, scan_cache.py)
 - POST /api/scan/url-model  URL 문자열 모델만 비동기 검사
 - POST /api/scan/deep       2차 검사 작업 등록 → scan_id 반환
-- GET  /api/scan/<scan_id>  2차 검사 결과 조회
+- POST /api/scan/cloaking   Android 클로킹 검사 작업 등록
+- GET  /api/scan/<scan_id>  2차 검사 결과 조회 (완료 결과는 url_reputation 행에 저장, scan_cache.save_additional)
 """
 import hmac
 import json
@@ -344,10 +345,34 @@ def scan_result(scan_id):
     except Exception:
         return error_response("추가 검사 결과를 조회하지 못했습니다.", 503)
     if state == "SUCCESS":
-        return jsonify(scan_id=scan_id, status="done", result=res.result)
+        result = res.result
+        save_additional_once(scan_id, result)
+        return jsonify(scan_id=scan_id, status="done", result=result)
     if state in ("FAILURE", "REVOKED"):
         return jsonify(scan_id=scan_id, status="failed", message="추가 검사가 실패하거나 만료되었습니다."), 500
     return jsonify(scan_id=scan_id, status=state.lower())
+
+
+def save_additional_once(scan_id, result):
+    """추가검사 완료 결과를 DB에 반영한다. 앱이 같은 scan_id를 여러 번 조회해도 한 번만 저장한다."""
+    if not db.enabled():
+        return
+    claim = f"nemonemo:saved:{scan_id}"
+    try:
+        # Redis 결과 보관 시간(최대 하루)보다 길게 표시를 남긴다
+        if not celery.backend.client.set(claim, "1", nx=True, ex=2 * 24 * 60 * 60):
+            return
+    except Exception:  # noqa: BLE001 - 표시를 못 남기면 그냥 저장한다(같은 결과라 다시 써도 무방)
+        claim = None
+    try:
+        scan_cache.save_additional(scan_id, result)
+    except Exception:  # noqa: BLE001 - 저장 실패여도 결과는 응답한다. 다음 조회 때 다시 시도
+        app.logger.exception("추가검사 결과 DB 저장 실패")
+        if claim:
+            try:
+                celery.backend.client.delete(claim)
+            except Exception:  # noqa: BLE001
+                pass
 
 
 @app.errorhandler(413)
