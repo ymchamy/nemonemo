@@ -1,0 +1,15 @@
+.env
+.env.*
+*.env
+**/node_modules
+**/__pycache__
+**/*.pyc
+# 호스트 전용 실행기와 로컬 시뮬레이션/검증 자료는 컨테이너 빌드 컨텍스트에 포함하지 않음
+android_runner
+test-output
+**/test-output
+fixture_extension
+vm_precheck
+tests
+**/.pytest_cache
+**/.venv*
