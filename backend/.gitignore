@@ -1,5 +1,6 @@
 .env
 server.env
+db.env
 __pycache__/
 *.pyc
 models/*

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}로그인 - URL DB{% endblock %}
+{% block body %}
+<main style="max-width:320px;margin:80px auto;">
+  <h1 style="font-size:18px;">URL 검사 DB</h1>
+  {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+  <form method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p><label>아이디<br><input name="username" autocomplete="username" required autofocus style="width:100%"></label></p>
+    <p><label>비밀번호<br><input name="password" type="password" autocomplete="current-password" required style="width:100%"></label></p>
+    <button class="primary" type="submit" style="width:100%">로그인</button>
+  </form>
+  <p class="muted">db.env의 MYSQL_USER / MYSQL_PASSWORD</p>
+</main>
+{% endblock %}

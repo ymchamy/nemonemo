@@ -1,0 +1,26 @@
+{% macro artwork(scene) -%}
+<section class="art {{ scene }}" aria-label="Fictional demonstration content">
+{% if scene in ['tiles','csslayout','responsive','interactive','client'] %}
+  <header class="hero"><span class="disc"></span><h1>모래별 공방</h1><p>오늘의 만들기 안내</p></header>
+  <div class="cards">{% for name in ['종이 정원','작은 구조물','빛의 모양','재료 안내'] %}<article class="card"><span class="shape"></span><h2>{{ name }}</h2><p>가상 전시를 살펴보세요.</p></article>{% endfor %}</div>
+  {% if scene == 'interactive' %}<button type="button" id="explore">전시 안내 펼치기</button><p id="interaction-panel" hidden>종이와 빛으로 만든 가상 전시입니다.</p>{% endif %}
+{% elif scene in ['article','accessible'] %}
+  <header class="text-head"><h1>모래별 공방 안내</h1><p>가상 전시의 이용 안내입니다.</p></header>
+  <div class="text-columns"><aside class="rail"></aside><article><h2>전시와 재료</h2><p>종이 정원, 작은 구조물, 빛의 모양과 재료 안내를 제공합니다.</p><div class="bands"></div><h2>방문 안내</h2><p>모든 자료는 이 기기에서 제공되는 예시입니다.</p></article></div>
+  {% for i in range(8) %}<section class="text-section"><h2>공방 이야기</h2><p>종이의 접힘과 빛의 모양을 천천히 살펴보세요.</p></section>{% endfor %}
+{% elif scene == 'login' %}
+  <header class="login-head"><span class="block-mark"></span><h1>모래별 연습 공간</h1><p>작동하지 않는 가상 입력 화면</p></header>
+  <div class="login-grid"><aside class="bands"></aside><form autocomplete="off"><h2>가상 입장</h2><label>연습 이름<input disabled placeholder="demo_user" autocomplete="off"></label><label>연습 암호<input disabled type="password" placeholder="demo_password" autocomplete="off"></label><button type="submit" disabled>입장 비활성화</button><p>입력과 전송 기능이 없는 시각 예시입니다.</p></form></div>
+{% elif scene in ['blocked','queue'] %}
+  <header class="notice-head"><span class="stop-shape"></span></header><article class="notice"><h1>{{ '잠시 기다려 주세요' if scene == 'queue' else '이 보기에서는 제공되지 않습니다' }}</h1><p>가상 공방의 서비스 안내입니다.</p><div class="notice-slots"><i></i><i></i><i></i></div></article>
+{% elif scene == 'consent' %}
+  <header class="hero"><h1>모래별 공방</h1></header><section class="consent-panel"><div class="disc"></div><h2>지역 안내 예시</h2><p>가상 지역의 자료 이용 안내입니다. 실제 위치를 확인하지 않습니다.</p><button disabled>안내 확인 비활성화</button></section>
+{% elif scene == 'loading' %}
+  <header class="minimal"><h1>전시를 준비합니다</h1></header><div class="skeleton"><i></i><i></i><i></i></div>
+{% elif scene == 'frame' %}
+  <header class="minimal"><h1>공방 전시</h1></header><div class="frame-slot"></div>
+{% elif scene == 'delayed_resource' %}
+  <header class="minimal"><h1>재료 전시</h1></header><div class="resource-panel"><div class="skeleton"><i></i><i></i><i></i></div></div>
+{% endif %}
+</section>
+{%- endmacro %}

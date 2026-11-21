@@ -1,0 +1,16 @@
+{
+  "name": "nemonemo-android-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file=runner.env src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "fixture": "node src/fixture.mjs",
+    "preflight": "node --env-file=runner.env src/preflight.mjs",
+    "recover": "node --env-file=runner.env src/recover.mjs",
+    "integration": "node --env-file=runner.env test/android.integration.mjs"
+  },
+  "dependencies": { "playwright": "1.65.0" }
+}

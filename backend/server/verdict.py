@@ -286,14 +286,42 @@ def _page_info(collect):
     return page
 
 
+_CLOAKING_COMPLETION = {"complete": "완료", "partial": "일부 방문만 성공", "failed": "방문 실패"}
+
+
+def _android_cloaking(result):
+    """android.cloaking_scan 결과. 판정 기준은 scan_cache.cloaking_flag와 같다.
+
+    difference → DETECTED, no_signal·inconclusive → CLEAN, completion=failed → FAILED
+    """
+    completion = result.get("completion")
+    verdict = (result.get("comparison") or {}).get("verdict")
+    if completion == "failed" or verdict not in ("difference", "no_signal", "inconclusive"):
+        return _failed("cloaking", "클로킹 검사")
+    visits = [v for v in result.get("visits") or [] if isinstance(v, dict)]
+    ok = sum(v.get("status") == "ok" for v in visits)
+    details = [
+        ("수집", _CLOAKING_COMPLETION.get(completion, "알 수 없음")),
+        ("방문 성공", f"{len(visits)}회 중 {ok}회"),
+    ]
+    if verdict == "difference":
+        return _check("cloaking", "클로킹 검사", DETECTED, "방문 환경에 따라 다른 페이지를 보여줘요", details)
+    if verdict == "no_signal":
+        return _check("cloaking", "클로킹 검사", CLEAN, "환경별 차이가 보이지 않아요", details)
+    return _check("cloaking", "클로킹 검사", CLEAN, "뚜렷한 차이를 찾지 못했어요 (판단 근거 부족)", details)
+
+
 def assess_additional_scan(result):
-    """Celery 작업 결과(browser.deep_scan 또는 browser.url_scan)로 추가 검사 판정을 만든다.
+    """Celery 작업 결과(browser.deep_scan, browser.url_scan, android.cloaking_scan)로 추가 검사 판정을 만든다.
 
     결과에 있는 항목만 검사로 센다. url_scan 결과에는 url_model만 있다.
-    클로킹·동적 분석은 값이 None(미구현)이면 목록에 넣지 않는다.
+    android.cloaking_scan 결과(kind="android_cloaking")는 클로킹 항목 하나만 만든다.
+    deep 결과의 클로킹·동적 분석은 값이 None(미구현)이면 목록에 넣지 않는다.
     """
     if not isinstance(result, dict):
         return decide([])
+    if result.get("kind") == "android_cloaking":
+        return decide([_android_cloaking(result)])
     if result.get("error"):
         return decide([_failed("url_model", "URL 모델", "검사할 수 없는 주소예요")])
 

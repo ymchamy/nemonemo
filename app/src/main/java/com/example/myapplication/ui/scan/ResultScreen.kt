@@ -57,8 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // 추가 검사에서 실행하는 검사 이름. 버튼 설명과 진행 상황 카드에 쓰입니다.
-// 서버에서 JS 동적 분석이나 클로킹이 구현되면 여기에 추가하세요.
-private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석")
+// 서버에서 JS 동적 분석이 구현되면 여기에 추가하세요.
+private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "클로킹")
 
 /**
  * 결과 화면: 1차 결과 → 추가 검사 중 → 최종 결과
@@ -71,6 +71,7 @@ private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석")
  * @param pageInfo    추가 검사의 페이지 방문 정보. 없으면 null
  * @param extraState  추가 검사 진행 상태
  * @param extraError  추가 검사 실패 문구 (extraState가 FAILED일 때)
+ * @param cloakingNote 클로킹 검사 진행·실패 문구. 오래 걸려서 URL·JS 결과와 따로 표시합니다. 없으면 null
  */
 @Composable
 fun ResultScreen(
@@ -83,6 +84,7 @@ fun ResultScreen(
     extraError: String?,
     onNewScan: () -> Unit,
     onStartExtra: () -> Unit,
+    cloakingNote: String? = null,
 ) {
     // 더보기 상태는 화면 안에서 관리합니다. 검사 주소가 바뀌면 초기화돼요.
     var showDetails by rememberSaveable(url) { mutableStateOf(false) }
@@ -142,6 +144,18 @@ fun ResultScreen(
                 }
 
                 ExtraState.DONE -> Unit
+            }
+
+            cloakingNote?.let { note ->
+                Text(
+                    text = note,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    color = Palette.TextSub,
+                    modifier = Modifier
+                        .padding(horizontal = 4.dp)
+                        .testTag("cloaking-scan-status"),
+                )
             }
 
             if (!running) {

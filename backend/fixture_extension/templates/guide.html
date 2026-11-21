@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>통제 fixture 안내</title><link rel="stylesheet" href="/static/guide.css"><script src="/static/guide.js" defer></script></head><body><main>
+<h1>통제된 클로킹 수집 사례</h1>
+<p class="important">모든 기대값은 명세이며 실행 결과가 아닙니다. 이번 구현의 검증 상태는 미실행입니다. difference는 피싱 확정이 아닙니다.</p>
+<p>실제 사이트를 방문하지 않는 가상 페이지입니다. UA 분류는 기기나 실제 크롤러의 증거가 아닙니다. 진단 정보는 이 안내 페이지와 관찰 API에서만 표시됩니다.</p>
+<label>그룹<select id="group"><option value="all">전체</option><option value="single_signal">단일 신호</option><option value="compound">복합</option><option value="instability">불확실·불안정</option><option value="benign_control">정상 서비스 통제</option></select></label>
+<label>사례<select id="case"></select></label><button id="new-token" type="button">새 검사 token 생성</button>
+<label>Token <input id="token" readonly></label><p>새 검사는 새 token을 생성합니다. 여섯 방문은 동일한 URL과 token을 사용합니다. 카운터는 진입 GET만 증가합니다.</p>
+<dl><dt>목적</dt><dd id="purpose"></dd><dt>기대 판정 / 완료도</dt><dd id="expected"></dd><dt>Android 필요</dt><dd id="android"></dd><dt>전제와 한계</dt><dd id="limitations"></dd></dl>
+<label>Android Emulator URL<input id="android-url" readonly></label><button id="copy-android" type="button">Emulator URL 복사</button>
+<label>호스트 확인용 URL<input id="host-url" readonly></label><button id="copy-host" type="button">호스트 URL 복사</button>
+<p>호스트 브라우저는 실제 Android 검증을 대체하지 않습니다. 안내 페이지는 캡처 대상이 아닙니다.</p><p><a id="observations">Token 관찰 기록</a> · <a href="/cases.json">전체 기대 명세</a></p><p id="feedback" role="status"></p>
+<p>pHash 64비트, N≤6, E≥18, margin≥10, calibrated=false는 개발 기준입니다. 실제 N/E/margin은 미측정입니다. 동일한 환경 쌍이 하나라도 있으면 모든 환경 쌍의 전역 E는 작을 수 있으므로 쌍별 결과도 확인합니다.</p>
+</main></body></html>

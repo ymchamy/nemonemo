@@ -6,3 +6,4 @@ kombu==5.3.7
 redis==5.3.1
 requests==2.34.2
 python-dotenv==1.2.4
+mysql-connector-python==9.1.0

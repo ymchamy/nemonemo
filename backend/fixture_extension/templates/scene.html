@@ -1,0 +1,11 @@
+{% from 'artwork.html' import artwork %}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가상 공방</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/static/scene.css">
+{% if css %}<link rel="stylesheet" href="{{ resource_root }}/style">{% endif %}
+<script src="/static/scene.js" defer></script></head>
+<body data-action="{{ action }}" data-root="{{ root }}" data-resource="{{ resource }}" data-resource-root="{{ resource_root if resource != 'none' else '' }}" data-events="/api/events/{{ cid }}/{{ token }}">
+<main id="display">{{ artwork(scene) }}</main>
+{% if resource in ['frame_split','frame_repeat','frame_info'] %}<iframe title="가상 전시 안내" src="{{ resource_root }}/frame" class="content-frame"></iframe>{% endif %}
+{% if resource in ['ok','errors','slow'] %}<img class="local-image" id="material" alt="가상 재료 무늬" src="{{ resource_root }}/image" width="240" height="120">{% endif %}
+<template id="article-art">{{ artwork('article') }}</template><template id="tiles-art">{{ artwork('tiles') }}</template><template id="login-art">{{ artwork('login') }}</template>
+</body></html>

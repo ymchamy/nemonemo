@@ -24,6 +24,10 @@ object ScanClient {
     private const val POLL_INTERVAL_MS = 1_500L
     private const val POLL_TIMEOUT_MS = 200_000L   // deep_scan은 최대 180초
 
+    // 클로킹은 Android 에뮬레이터 대기열(최대 30분) + 실행 시간까지 기다립니다. (서버 문서: 최대 46분)
+    private const val CLOAKING_POLL_INTERVAL_MS = 5_000L
+    private const val CLOAKING_POLL_TIMEOUT_MS = 46 * 60_000L
+
     data class FirstResult(val url: String, val assessment: Assessment)
 
     // POST /api/scan
@@ -37,17 +41,29 @@ object ScanClient {
     }
 
     // POST /api/scan/deep → scan_id → GET /api/scan/<scan_id>를 결과가 나올 때까지 조회
-    suspend fun deepScan(url: String): Assessment {
-        val (code, json) = request("POST", "/api/scan/deep", JSONObject().put("url", url))
+    suspend fun deepScan(url: String): Assessment =
+        submitAndPoll("/api/scan/deep", url, POLL_INTERVAL_MS, POLL_TIMEOUT_MS)
+
+    // POST /api/scan/cloaking → 같은 방식으로 조회. 결과 assessment에는 "클로킹 검사" 항목 하나만 있습니다.
+    suspend fun cloakingScan(url: String): Assessment =
+        submitAndPoll("/api/scan/cloaking", url, CLOAKING_POLL_INTERVAL_MS, CLOAKING_POLL_TIMEOUT_MS)
+
+    private suspend fun submitAndPoll(
+        path: String,
+        url: String,
+        intervalMs: Long,
+        timeoutMs: Long,
+    ): Assessment {
+        val (code, json) = request("POST", path, JSONObject().put("url", url))
         if (code == 401) throw IOException("서버 인증에 실패했습니다. API 키를 확인하세요.")
         val scanId = json.optString("scan_id")
         if (code != 202 || scanId.isBlank()) {
             throw IOException(json.optString("message").ifBlank { "추가 검사를 등록하지 못했습니다." })
         }
 
-        val deadline = System.currentTimeMillis() + POLL_TIMEOUT_MS
+        val deadline = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < deadline) {
-            delay(POLL_INTERVAL_MS)
+            delay(intervalMs)
             val (_, res) = request("GET", "/api/scan/$scanId", null)
             when (res.optString("status")) {
                 "done" -> return AssessmentParser.parse(res.optJSONObject("assessment"))

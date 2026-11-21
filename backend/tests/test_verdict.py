@@ -155,3 +155,27 @@ def test_additional_page_info():
         "visit": "페이지 방문 완료 (HTTP 200) · 리다이렉트 3회",
         "final_url": "https://m.naver.com/",
     }
+
+# ---------- android.cloaking_scan ----------
+
+def cloaking_result(verdict, completion="complete"):
+    return {"kind": "android_cloaking", "scan_id": "x", "url": "https://a.example/",
+            "visits": [{"status": "ok"}, {"status": "ok"}, {"status": "unavailable"}],
+            "comparison": {"verdict": verdict, "completion": completion},
+            "completion": completion}
+
+
+def test_android_cloaking_difference_is_detected():
+    a = assess_additional_scan(cloaking_result("difference"))
+    assert a["verdict"] == DETECTED
+    assert list(by_key(a)) == ["cloaking"]
+    assert {"label": "방문 성공", "value": "3회 중 2회"} in by_key(a)["cloaking"]["details"]
+
+
+def test_android_cloaking_no_signal_and_inconclusive_are_clean():
+    assert assess_additional_scan(cloaking_result("no_signal"))["verdict"] == CLEAN
+    assert assess_additional_scan(cloaking_result("inconclusive", "partial"))["verdict"] == CLEAN
+
+
+def test_android_cloaking_failed_collection_is_failed():
+    assert assess_additional_scan(cloaking_result("inconclusive", "failed"))["verdict"] == FAILED

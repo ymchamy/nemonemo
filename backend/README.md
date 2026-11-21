@@ -1,5 +1,19 @@
 # 네모네모 2차 검사 서버 (Docker)
 
+## 실제 Android 클로킹 검사
+
+`POST /api/scan/cloaking` → Android 전용 Celery 큐 → 별도 실행기의 실제 Chrome/WebView
+6회 방문 → Python pHash·탐색 비교 → 기존 `GET /api/scan/<scan_id>` 경로를 추가했습니다.
+이용자용 `app` 모듈에는 클로킹 검사 버튼, 비동기 등록·조회, 보수적인 결과 표시가 연결되어 있습니다.
+검사용 WebView는 저장소 루트의 별도 `cloakingProbe` 모듈입니다.
+
+설치 순서, 환경변수, PowerShell API 예제, 결과 계약, 복구·보관 정책과 개발/운영 격리 차이는
+**[Android 실행기 README](android_runner/README.md)**를 따르세요.
+Android 서비스는 선택적 `android` Compose profile로 실행하며 기존 browser/sandbox 큐를 사용하지 않습니다.
+각 개발자는 전용 AVD에서 preflight와 실제 통합 테스트를 다시 수행해야 합니다. 단위 테스트나 APK 빌드 성공을
+실제 장치 또는 운영 네트워크 격리 검증 성공으로 해석하지 마세요. 로컬 JSON·PNG·로그·환경 파일은 GitHub에
+커밋하지 않고 `.gitignore`가 적용되는 출력 경로에 보관합니다.
+
 ## 구성
 | 컨테이너 | 네트워크 | 역할 |
 | --- | --- | --- |

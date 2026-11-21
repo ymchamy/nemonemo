@@ -1,7 +1,53 @@
 # 네모네모 2차 검사 서버 구성
 #  - public  : 인터넷 연결 O (flask, redis, worker-browser)
 #  - internal: 외부 차단 (redis, worker-sandbox)  ← internal: true
+#  - db      : 외부 차단 (mysql, flask)           ← internal: true
 services:
+  mysql:
+    image: mysql:8.4
+    # db.env: MYSQL_DATABASE / MYSQL_USER / MYSQL_PASSWORD (db.env.example 참고)
+    env_file: db.env
+    user: "999:999"               # 이미지의 mysql 계정으로 바로 실행 (root 진입 단계 생략)
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # 최초 생성 시 테이블 생성
+    read_only: true
+    tmpfs: [/tmp, /var/run/mysqld]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [db]
+    restart: unless-stopped
+    # ports 없음: PC에서 직접 접근 불가, flask만 사용
+    # (db 네트워크가 internal이라 여기에 ports를 넣어도 열리지 않는다 → 아래 db-viewer 사용)
+
+  # 브라우저로 DB 보기 (혼자 확인용, db_viewer/). 평소에는 실행되지 않는다.
+  #   켜기: docker compose --profile dbgui up -d --build db-viewer
+  #   열기: http://127.0.0.1:8081  (로그인은 db.env의 MYSQL_USER / MYSQL_PASSWORD)
+  #   끄기: docker compose stop db-viewer
+  db-viewer:
+    build:
+      context: .
+      dockerfile: db_viewer/Dockerfile
+    profiles: [dbgui]
+    env_file: db.env
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+    ports: ["127.0.0.1:8081:8080"]   # 내 PC에서만 접속
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [mysql]
+    networks: [db, dbgui]
+
+
   redis:
     image: redis:7-alpine
     # .env에 REDIS_PASSWORD가 없으면 실행 자체를 거부 (비밀번호 없는 redis 방지)
@@ -15,15 +61,22 @@ services:
     build:
       context: .
       dockerfile: server/Dockerfile
-    # 외부 API 키(server.env)는 flask에만 전달. worker-sandbox에 들어가지 않게 .env와 분리
-    env_file: [.env, server.env]
+    # 외부 API 키(server.env), DB 계정(db.env)은 flask에만 전달. worker-sandbox에 들어가지 않게 .env와 분리
+    env_file: [.env, server.env, db.env]
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
     ports: ["${FLASK_BIND:-127.0.0.1}:5000:5000"]   # 기본은 내 PC에서만 접속
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    depends_on: [redis]
-    networks: [public]
+    depends_on:
+      redis:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+    networks: [public, db]
     restart: unless-stopped
 
   worker-browser:
@@ -48,6 +101,25 @@ services:
     networks: [public]
     restart: unless-stopped
 
+  worker-android:
+    profiles: [android]
+    build:
+      context: .
+      dockerfile: worker_android/Dockerfile
+    env_file: [.env, android-worker.env]
+    environment:
+      CELERY_RESULT_EXPIRES_SECONDS: "${ANDROID_RESULT_EXPIRES_SECONDS:-86400}"
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 64
+    init: true
+    depends_on: [redis]
+    networks: [public]
+    restart: unless-stopped
+
   worker-sandbox:
     build:
       context: .
@@ -55,21 +127,27 @@ services:
     env_file: .env
     volumes:
       - shared:/shared:ro         # browser가 넘긴 파일 (읽기 전용)
+      - ./models:/models:ro       # 동적 모델 dynamic_rf.pkl (읽기 전용)
     read_only: true
-    tmpfs: ["/tmp:size=256m"]
+    tmpfs: ["/tmp:size=512m"]     # Chromium 임시 프로필
+    shm_size: "1gb"               # Chromium 공유 메모리
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 1g
-    pids_limit: 256
-    init: true
+    mem_limit: 2g                 # Chromium 실행으로 1g → 2g
+    pids_limit: 512
+    init: true                    # Chromium 좀비 프로세스 정리
     depends_on: [redis]
     networks: [internal]          # 인터넷 차단, redis만 연결
     restart: unless-stopped
 
 volumes:
   shared:
+  mysql-data:                     # URL 검사 결과 DB (down -v 하면 삭제됨)
 
 networks:
   public:
   internal:
     internal: true
+  db:
+    internal: true                # mysql은 인터넷·다른 워커와 분리
+  dbgui:                          # db-viewer 포트 공개용 (profile dbgui일 때만 사용)                #

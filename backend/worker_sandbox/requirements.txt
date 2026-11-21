@@ -1,6 +1,11 @@
 celery[redis]==5.4.0
-# Match the Redis transport supported by Celery 5.4.
+# Keep the Redis transport compatible with Celery 5.4's redis<6 requirement.
 kombu==5.3.7
-redis==5.3.1
-# 동적 분석 방식이 정해지면 여기 추가 (예: playwright)
+# 동적 분석: Chromium 실행 (worker-browser와 같은 버전)
+playwright==1.48.0
+# 동적 모델 추론·학습 (RandomForest)
+scikit-learn==1.5.2
+joblib==1.4.2
+pandas==2.2.3
+numpy<2
 # ※ sandbox는 실행 중 인터넷이 없으므로 필요한 건 전부 빌드 단계에서 설치해야 함

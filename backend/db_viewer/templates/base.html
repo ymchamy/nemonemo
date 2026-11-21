@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}URL DB{% endblock %}</title>
+<style>
+  :root { --line:#d0d7de; --head:#f3f4f6; --bad:#fde8e8; --badtext:#b42318; --ok:#e8f5e9; --accent:#1f6feb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 13px/1.4 "Malgun Gothic", system-ui, sans-serif; color:#1f2328; background:#fff; }
+  header { display:flex; align-items:center; gap:16px; padding:10px 16px; border-bottom:1px solid var(--line); background:#fafafa; }
+  header h1 { font-size:15px; margin:0; }
+  header nav a { margin-right:12px; color:var(--accent); text-decoration:none; }
+  header .right { margin-left:auto; display:flex; gap:8px; align-items:center; color:#57606a; }
+  main { padding:12px 16px; }
+  .flash { padding:8px 12px; margin-bottom:10px; background:#fff8c5; border:1px solid #d4a72c; border-radius:4px; }
+  button, .btn { font:inherit; padding:4px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.danger { color:var(--badtext); border-color:#f1aeb5; }
+  input, select { font:inherit; padding:3px 5px; border:1px solid var(--line); border-radius:3px; }
+  table.grid { border-collapse:collapse; width:100%; }
+  .grid th, .grid td { border:1px solid var(--line); padding:4px 6px; vertical-align:top; }
+  .grid th { background:var(--head); position:sticky; top:0; text-align:left; white-space:nowrap; cursor:pointer; user-select:none; }
+  .grid tr.bad td { background:var(--bad); }
+  .grid td.url { max-width:420px; word-break:break-all; }
+  .grid td.num { text-align:right; color:#57606a; }
+  .tag { display:inline-block; padding:0 6px; border-radius:8px; font-size:12px; }
+  .tag.bad { background:#f8d7da; color:var(--badtext); }
+  .tag.ok { background:var(--ok); color:#1a7f37; }
+  .tag.warn { background:#fff3cd; color:#7a5b00; }
+  details pre { max-height:300px; overflow:auto; background:#f6f8fa; padding:6px; margin:4px 0 0; font-size:12px; }
+  .toolbar { display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+  .muted { color:#57606a; }
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

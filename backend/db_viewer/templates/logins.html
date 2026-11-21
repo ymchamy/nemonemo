@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}로그인 기록 - URL DB{% endblock %}
+{% block body %}
+{% include "_header.html" %}
+<main>
+  <p class="muted">최근 200건 · 한국 시간(KST)</p>
+  <table class="grid" style="width:auto">
+    <thead><tr><th>시각</th><th>아이디</th><th>결과</th><th>IP</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.created_at_kst }}</td>
+        <td>{{ r.username }}</td>
+        <td>{% if r.success %}<span class="tag ok">성공</span>{% else %}<span class="tag bad">실패</span>{% endif %}</td>
+        <td>{{ r.ip }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">기록이 없습니다.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% endblock %}

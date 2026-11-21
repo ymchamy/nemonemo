@@ -80,6 +80,11 @@ fun MainScreen() {
     var firstJob by remember { mutableStateOf<Job?>(null) }
     var extraJob by remember { mutableStateOf<Job?>(null) }
 
+    // 클로킹 검사: 추가 검사 버튼으로 deep과 동시에 시작하지만 최대 46분 걸려 따로 관리합니다.
+    var cloakingAssessment by remember { mutableStateOf<Assessment?>(null) }
+    var cloakingNote by remember { mutableStateOf<String?>(null) }
+    var cloakingJob by remember { mutableStateOf<Job?>(null) }
+
     // 직접 입력한 URL과 QR에서 읽은 URL 중 검사할 대상
     val urlToCheck = when (inputSource) {
         InputSource.MANUAL -> urlInput
@@ -89,6 +94,10 @@ fun MainScreen() {
     fun resetAll() {
         firstJob?.cancel()
         extraJob?.cancel()
+        cloakingJob?.cancel()
+        cloakingJob = null
+        cloakingAssessment = null
+        cloakingNote = null
         urlInput = ""
         inputSource = InputSource.MANUAL
         selectedImageUri = null
@@ -151,6 +160,24 @@ fun MainScreen() {
             } catch (e: Exception) {
                 extraState = ExtraState.FAILED
                 extraError = "추가 검사 결과를 처리하지 못했습니다. 다시 시도해 주세요."
+            }
+        }
+
+        // URL·JS 검사만 다시 실행할 때 진행 중이거나 끝난 클로킹은 다시 등록하지 않습니다.
+        if (cloakingJob?.isActive == true || cloakingAssessment != null) return
+        cloakingNote = "클로킹 검사 중… 최대 46분 걸릴 수 있어요. 새 검사를 시작하면 취소돼요."
+        cloakingJob = scope.launch {
+            try {
+                cloakingAssessment = ScanClient.cloakingScan(url)
+                cloakingNote = null
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: SocketTimeoutException) {
+                cloakingNote = "클로킹 검사 시간이 초과되었습니다."
+            } catch (e: IOException) {
+                cloakingNote = "클로킹 검사 확인 불가: ${e.message ?: "서버와 통신하지 못했습니다."}"
+            } catch (e: Exception) {
+                cloakingNote = "클로킹 검사 결과를 처리하지 못했습니다."
             }
         }
     }
@@ -285,21 +312,24 @@ fun MainScreen() {
             },
         )
     } else {
-        val extra = extraAssessment
+        val extra = extraAssessment?.takeIf { extraState == ExtraState.DONE }
+        val cloaking = cloakingAssessment
         ResultScreen(
             url = url,
-            verdict = if (extraState == ExtraState.DONE && extra != null) {
-                combineVerdict(first.verdict, extra.verdict)
-            } else {
-                first.verdict
-            },
+            verdict = combineVerdict(first.verdict, extra?.verdict, cloaking?.verdict),
             firstItems = first.items,
-            extraItems = extra?.items,
+            // URL·JS 결과와 클로킹 결과는 따로 도착하므로 도착한 것만 합쳐서 보여줍니다.
+            extraItems = if (extra == null && cloaking == null) {
+                null
+            } else {
+                extra?.items.orEmpty() + cloaking?.items.orEmpty()
+            },
             pageInfo = extra?.page,
             extraState = extraState,
             extraError = extraError,
             onNewScan = { resetAll() },
             onStartExtra = { startExtraScan() },
+            cloakingNote = cloakingNote,
         )
     }
 }

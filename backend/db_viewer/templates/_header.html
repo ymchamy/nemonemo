@@ -1,0 +1,14 @@
+<header>
+  <h1>URL 검사 DB</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">검사 결과</a>
+    <a href="{{ url_for('logins') }}">로그인 기록</a>
+  </nav>
+  <div class="right">
+    {{ session.user }}
+    <form method="post" action="{{ url_for('logout') }}" style="margin:0">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button type="submit">로그아웃</button>
+    </form>
+  </div>
+</header>

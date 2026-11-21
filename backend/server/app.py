@@ -1,20 +1,24 @@
 """Flask API 서버.
 
-- POST /api/scan            1차 외부 API 검사 (DB 조회는 추후 연결)
+- POST /api/scan            1차 외부 API 검사 (DB 캐시: 악성 결과 14일 재사용, scan_cache.py)
 - POST /api/scan/url-model  URL 문자열 모델만 비동기 검사
 - POST /api/scan/deep       2차 검사 작업 등록 → scan_id 반환
-- GET  /api/scan/<scan_id>  2차 검사 결과 조회
+- POST /api/scan/cloaking   Android 클로킹 검사 작업 등록
+- GET  /api/scan/<scan_id>  2차 검사 결과 조회 (완료 결과는 url_reputation 행에 저장, scan_cache.save_additional)
 """
 import hmac
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from celery.result import AsyncResult
 from flask import Flask, abort, jsonify, request
 
+import db
+import scan_cache
 from common.celery_app import app as celery
 from common.netguard import url_is_public
 from url_reputation import check
@@ -214,6 +218,17 @@ def scan_first():
     if not url_is_public(url):
         return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
 
+    # DB에 재검사가 필요 없는 결과(14일 이내 악성)가 있으면 그대로 응답
+    use_cache = db.enabled()
+    if use_cache:
+        try:
+            cached = scan_cache.lookup(url)
+        except Exception:  # noqa: BLE001 - DB 장애여도 외부 API 검사는 계속한다
+            app.logger.exception("URL 검사 DB 조회 실패")
+            cached = None
+        if cached is not None:
+            return jsonify(cached)
+
     providers = ("linkshield", "apivoid", "webrisk")
 
     # 서로 다른 검사 서비스를 동시에 호출합니다.
@@ -250,13 +265,22 @@ def scan_first():
 
     complete = success_count == len(providers)
 
-    return jsonify({
+    response = {
         "status": "COMPLETED" if complete else "PARTIAL",
         "url": url,
         "message": build_scan_message(results, complete),
         "results": results,
         "assessment": assess_first_scan(results),
-    })
+    }
+
+    # 처음 검사한 URL은 저장, 재검사한 URL은 결과를 갱신
+    if use_cache:
+        try:
+            response = scan_cache.save(url, response)
+        except Exception:  # noqa: BLE001 - 저장 실패여도 검사 결과는 응답한다
+            app.logger.exception("URL 검사 DB 저장 실패")
+
+    return jsonify(response)
 
 
 @app.post("/api/scan/deep")
@@ -269,7 +293,12 @@ def scan_url_model():
     return submit_scan("browser.url_scan")
 
 
-def submit_scan(task_name):
+@app.post("/api/scan/cloaking")
+def scan_cloaking():
+    return submit_scan("android.cloaking_scan", expires=int(os.environ.get("ANDROID_QUEUE_EXPIRES_SECONDS", "1800")))
+
+
+def submit_scan(task_name, expires=30):
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return error_response("JSON 객체로 요청하세요.")
@@ -279,9 +308,25 @@ def submit_scan(task_name):
         return error_response(str(error))
     if not url_is_public(url):
         return error_response("내부망·로컬 주소이거나 존재하지 않는 도메인입니다.")
+    registry_key = None
     try:
-        task = celery.send_task(task_name, args=[url], expires=30, retry=False)
+        options = {"args": [url], "expires": expires, "retry": False}
+        if task_name == "android.cloaking_scan":
+            # Keep a small registration marker so an expired, never-consumed Android
+            # message does not look PENDING forever. Existing task contracts are unchanged.
+            task_id = str(uuid4())
+            registry_key = f"nemonemo:cloaking:{task_id}"
+            result_ttl = int(os.environ.get("ANDROID_RESULT_EXPIRES_SECONDS", "86400"))
+            celery.backend.client.setex(registry_key, expires + result_ttl + 900,
+                                       json.dumps({"queue_deadline": time.time() + expires}))
+            options["task_id"] = task_id
+        task = celery.send_task(task_name, **options)
     except Exception:
+        if registry_key:
+            try:
+                celery.backend.client.delete(registry_key)
+            except Exception:
+                pass
         return error_response("추가 검사를 등록하지 못했습니다.", 503)
     return jsonify(scan_id=task.id, status="queued", url=url), 202
 
@@ -296,18 +341,46 @@ def scan_result(scan_id):
     try:
         res = AsyncResult(scan_id, app=celery)
         state = res.state  # PENDING / STARTED / SUCCESS / FAILURE
+        marker = celery.backend.client.get(f"nemonemo:cloaking:{scan_id}")
+        if state == "PENDING" and isinstance(marker, (bytes, str)):
+            if time.time() > json.loads(marker)["queue_deadline"]:
+                return jsonify(scan_id=scan_id, status="failed", message="클로킹 검사 작업 또는 결과 보관 기간이 만료되었습니다."), 500
     except Exception:
         return error_response("추가 검사 결과를 조회하지 못했습니다.", 503)
     if state == "SUCCESS":
+        result = res.result
+        save_additional_once(scan_id, result)
         return jsonify(
             scan_id=scan_id,
             status="done",
-            result=res.result,
-            assessment=assess_additional_scan(res.result),
+            result=result,
+            assessment=assess_additional_scan(result),
         )
     if state in ("FAILURE", "REVOKED"):
         return jsonify(scan_id=scan_id, status="failed", message="추가 검사가 실패하거나 만료되었습니다."), 500
     return jsonify(scan_id=scan_id, status=state.lower())
+
+
+def save_additional_once(scan_id, result):
+    """추가검사 완료 결과를 DB에 반영한다. 앱이 같은 scan_id를 여러 번 조회해도 한 번만 저장한다."""
+    if not db.enabled():
+        return
+    claim = f"nemonemo:saved:{scan_id}"
+    try:
+        # Redis 결과 보관 시간(최대 하루)보다 길게 표시를 남긴다
+        if not celery.backend.client.set(claim, "1", nx=True, ex=2 * 24 * 60 * 60):
+            return
+    except Exception:  # noqa: BLE001 - 표시를 못 남기면 그냥 저장한다(같은 결과라 다시 써도 무방)
+        claim = None
+    try:
+        scan_cache.save_additional(scan_id, result)
+    except Exception:  # noqa: BLE001 - 저장 실패여도 결과는 응답한다. 다음 조회 때 다시 시도
+        app.logger.exception("추가검사 결과 DB 저장 실패")
+        if claim:
+            try:
+                celery.backend.client.delete(claim)
+            except Exception:  # noqa: BLE001
+                pass
 
 
 @app.errorhandler(413)
