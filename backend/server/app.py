@@ -227,6 +227,9 @@ def scan_first():
             app.logger.exception("URL 검사 DB 조회 실패")
             cached = None
         if cached is not None:
+            # 저장된 1차 결과로 판정을 다시 계산한다 (assessment가 없던 예전 행, 판정 규칙 변경 대응)
+            if isinstance(cached.get("results"), dict):
+                cached["assessment"] = assess_first_scan(cached["results"])
             return jsonify(cached)
 
     providers = ("linkshield", "apivoid", "webrisk")

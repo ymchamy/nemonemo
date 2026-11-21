@@ -14,6 +14,9 @@ import unittest
 from unittest.mock import Mock, patch
 
 SERVER = Path(__file__).parent.parent / "server"
+# app.py가 server/의 순수 모듈 verdict를 import한다
+if str(SERVER) not in sys.path:
+    sys.path.insert(0, str(SERVER))
 ADDITIONAL = ("url_model_malicious", "deep_malicious", "cloaking_malicious",
               "url_model_json", "deep_json", "cloaking_json")
 
@@ -408,10 +411,13 @@ class EndpointTests(unittest.TestCase):
 
     # ---- /api/scan ----
     def test_cached_result_skips_external_apis(self):
-        self.lookup.return_value = {"status": "COMPLETED", "url": self.URL, "cached": True}
+        self.lookup.return_value = {"status": "COMPLETED", "url": self.URL, "cached": True,
+                                    "results": WEBRISK_HIT}
         response = self.post()
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json["cached"])
+        # assessment 없이 저장된 예전 행도 판정을 붙여 응답
+        self.assertEqual(response.json["assessment"]["verdict"], "DETECTED")
         self.check.assert_not_called()
         self.save.assert_not_called()
 
