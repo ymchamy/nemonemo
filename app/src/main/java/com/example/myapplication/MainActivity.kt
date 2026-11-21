@@ -24,11 +24,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.myapplication.data.remote.FirstScanResult
 import com.example.myapplication.data.remote.ScanClient
 import com.example.myapplication.ui.scan.Assessment
+import com.example.myapplication.ui.scan.CheckDetail
+import com.example.myapplication.ui.scan.CheckItem
+import com.example.myapplication.ui.scan.CheckStatus
+import com.example.myapplication.ui.scan.ExtraProgressItem
 import com.example.myapplication.ui.scan.ExtraState
 import com.example.myapplication.ui.scan.InputScreen
 import com.example.myapplication.ui.scan.ResultScreen
+import com.example.myapplication.ui.scan.combineExtraState
 import com.example.myapplication.ui.scan.combineVerdict
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import kotlinx.coroutines.CancellationException
@@ -56,7 +62,13 @@ class MainActivity : ComponentActivity() {
 enum class InputSource { MANUAL, QR }
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    sendUrl: suspend (String) -> FirstScanResult = { url ->
+        ScanClient.firstScan(url).let { FirstScanResult(it.url, it.assessment) }
+    },
+    scanAdditional: suspend (String) -> Assessment = ScanClient::deepScan,
+    scanCloaking: suspend (String) -> Assessment = ScanClient::cloakingScan,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -75,14 +87,15 @@ fun MainScreen() {
     var checkedUrl by remember { mutableStateOf<String?>(null) }
     var firstAssessment by remember { mutableStateOf<Assessment?>(null) }
     var extraAssessment by remember { mutableStateOf<Assessment?>(null) }
-    var extraState by remember { mutableStateOf(ExtraState.IDLE) }
-    var extraError by remember { mutableStateOf<String?>(null) }
+    var deepState by remember { mutableStateOf(ExtraState.IDLE) }
+    var deepError by remember { mutableStateOf<String?>(null) }
     var firstJob by remember { mutableStateOf<Job?>(null) }
     var extraJob by remember { mutableStateOf<Job?>(null) }
 
-    // 클로킹 검사: 추가 검사 버튼으로 deep과 동시에 시작하지만 최대 46분 걸려 따로 관리합니다.
+    // 클로킹 검사는 deep과 별도 작업이며 최대 46분 걸릴 수 있어 진행 상태를 독립적으로 관리합니다.
     var cloakingAssessment by remember { mutableStateOf<Assessment?>(null) }
-    var cloakingNote by remember { mutableStateOf<String?>(null) }
+    var cloakingState by remember { mutableStateOf(ExtraState.IDLE) }
+    var cloakingError by remember { mutableStateOf<String?>(null) }
     var cloakingJob by remember { mutableStateOf<Job?>(null) }
 
     // 직접 입력한 URL과 QR에서 읽은 URL 중 검사할 대상
@@ -97,7 +110,8 @@ fun MainScreen() {
         cloakingJob?.cancel()
         cloakingJob = null
         cloakingAssessment = null
-        cloakingNote = null
+        cloakingState = ExtraState.IDLE
+        cloakingError = null
         urlInput = ""
         inputSource = InputSource.MANUAL
         selectedImageUri = null
@@ -109,8 +123,8 @@ fun MainScreen() {
         checkedUrl = null
         firstAssessment = null
         extraAssessment = null
-        extraState = ExtraState.IDLE
-        extraError = null
+        deepState = ExtraState.IDLE
+        deepError = null
     }
 
     fun startFirstScan() {
@@ -120,12 +134,15 @@ fun MainScreen() {
         notice = null
         firstJob = scope.launch {
             try {
-                val result = ScanClient.firstScan(candidate)
+                val result = sendUrl(candidate)
                 checkedUrl = result.url
                 firstAssessment = result.assessment
                 extraAssessment = null
-                extraState = ExtraState.IDLE
-                extraError = null
+                deepState = ExtraState.IDLE
+                deepError = null
+                cloakingAssessment = null
+                cloakingState = ExtraState.IDLE
+                cloakingError = null
             } catch (e: CancellationException) {
                 throw e
             } catch (e: SocketTimeoutException) {
@@ -142,42 +159,54 @@ fun MainScreen() {
 
     fun startExtraScan() {
         val url = checkedUrl ?: return
-        if (extraState == ExtraState.RUNNING) return
-        extraState = ExtraState.RUNNING
-        extraError = null
+        if (deepState == ExtraState.RUNNING || cloakingState == ExtraState.RUNNING) return
+
+        extraAssessment = null
+        cloakingAssessment = null
+        deepState = ExtraState.RUNNING
+        cloakingState = ExtraState.RUNNING
+        deepError = null
+        cloakingError = null
+
         extraJob = scope.launch {
             try {
-                extraAssessment = ScanClient.deepScan(url)
-                extraState = ExtraState.DONE
+                extraAssessment = scanAdditional(url)
+                deepState = ExtraState.DONE
             } catch (e: CancellationException) {
                 throw e
             } catch (e: SocketTimeoutException) {
-                extraState = ExtraState.FAILED
-                extraError = "추가 검사 시간이 초과되었습니다. 다시 실행해 주세요."
+                deepState = ExtraState.FAILED
+                deepError = "URL·JS 검사 시간이 초과되었습니다."
+                extraAssessment = failedDeepAssessment(deepError!!)
             } catch (e: IOException) {
-                extraState = ExtraState.FAILED
-                extraError = "추가 검사 확인 불가: ${e.message ?: "서버와 통신하지 못했습니다."}"
+                deepState = ExtraState.FAILED
+                deepError = "URL·JS 검사 확인 불가: ${e.message ?: "서버와 통신하지 못했습니다."}"
+                extraAssessment = failedDeepAssessment(deepError!!)
             } catch (e: Exception) {
-                extraState = ExtraState.FAILED
-                extraError = "추가 검사 결과를 처리하지 못했습니다. 다시 시도해 주세요."
+                deepState = ExtraState.FAILED
+                deepError = "URL·JS 검사 결과를 처리하지 못했습니다."
+                extraAssessment = failedDeepAssessment(deepError!!)
             }
         }
 
-        // URL·JS 검사만 다시 실행할 때 진행 중이거나 끝난 클로킹은 다시 등록하지 않습니다.
-        if (cloakingJob?.isActive == true || cloakingAssessment != null) return
-        cloakingNote = "클로킹 검사 중… 최대 46분 걸릴 수 있어요. 새 검사를 시작하면 취소돼요."
         cloakingJob = scope.launch {
             try {
-                cloakingAssessment = ScanClient.cloakingScan(url)
-                cloakingNote = null
+                cloakingAssessment = scanCloaking(url)
+                cloakingState = ExtraState.DONE
             } catch (e: CancellationException) {
                 throw e
             } catch (e: SocketTimeoutException) {
-                cloakingNote = "클로킹 검사 시간이 초과되었습니다."
+                cloakingState = ExtraState.FAILED
+                cloakingError = "클로킹 검사 시간이 초과되었습니다."
+                cloakingAssessment = failedCloakingAssessment(cloakingError!!)
             } catch (e: IOException) {
-                cloakingNote = "클로킹 검사 확인 불가: ${e.message ?: "서버와 통신하지 못했습니다."}"
+                cloakingState = ExtraState.FAILED
+                cloakingError = "클로킹 검사 확인 불가: ${e.message ?: "서버와 통신하지 못했습니다."}"
+                cloakingAssessment = failedCloakingAssessment(cloakingError!!)
             } catch (e: Exception) {
-                cloakingNote = "클로킹 검사 결과를 처리하지 못했습니다."
+                cloakingState = ExtraState.FAILED
+                cloakingError = "클로킹 검사 결과를 처리하지 못했습니다."
+                cloakingAssessment = failedCloakingAssessment(cloakingError!!)
             }
         }
     }
@@ -312,8 +341,12 @@ fun MainScreen() {
             },
         )
     } else {
-        val extra = extraAssessment?.takeIf { extraState == ExtraState.DONE }
+        val extra = extraAssessment
         val cloaking = cloakingAssessment
+        val overallExtraState = combineExtraState(deepState, cloakingState)
+        val overallExtraError = listOfNotNull(deepError, cloakingError)
+            .joinToString("\n")
+            .ifBlank { null }
         ResultScreen(
             url = url,
             verdict = combineVerdict(first.verdict, extra?.verdict, cloaking?.verdict),
@@ -325,14 +358,41 @@ fun MainScreen() {
                 extra?.items.orEmpty() + cloaking?.items.orEmpty()
             },
             pageInfo = extra?.page,
-            extraState = extraState,
-            extraError = extraError,
+            extraState = overallExtraState,
+            extraProgress = listOf(
+                ExtraProgressItem("url_model", "URL 모델", deepState),
+                ExtraProgressItem("static_js", "JS 정적 분석", deepState),
+                ExtraProgressItem("dynamic_js", "JS 동적 분석", deepState),
+                ExtraProgressItem("cloaking", "클로킹 검사", cloakingState),
+            ),
+            extraError = overallExtraError,
             onNewScan = { resetAll() },
             onStartExtra = { startExtraScan() },
-            cloakingNote = cloakingNote,
         )
     }
 }
+
+private fun failedDeepAssessment(message: String) = Assessment(
+    verdict = CheckStatus.FAILED,
+    items = listOf(
+        failedCheck("url_model", "URL 모델", message),
+        failedCheck("static_js", "JS 정적 분석", message),
+        failedCheck("dynamic_js", "JS 동적 분석", message),
+    ),
+)
+
+private fun failedCloakingAssessment(message: String) = Assessment(
+    verdict = CheckStatus.FAILED,
+    items = listOf(failedCheck("cloaking", "클로킹 검사", message)),
+)
+
+private fun failedCheck(id: String, name: String, message: String) = CheckItem(
+    id = id,
+    name = name,
+    summary = "검사 결과를 확인하지 못했어요",
+    status = CheckStatus.FAILED,
+    details = listOf(CheckDetail("상태", message)),
+)
 
 private fun isBasicHttpUrl(value: String): Boolean {
     if (value.isBlank()) return false

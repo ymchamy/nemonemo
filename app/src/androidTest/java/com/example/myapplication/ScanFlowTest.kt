@@ -43,8 +43,10 @@ class ScanFlowTest {
     fun firstVerdictShowsBeforeUserStartsAdditionalScan() {
         val firstResponse = CompletableDeferred<FirstScanResult>()
         val additionalResponse = CompletableDeferred<Assessment>()
+        val cloakingResponse = CompletableDeferred<Assessment>()
         var submittedUrl: String? = null
         var additionalCalls = 0
+        var cloakingCalls = 0
         compose.setContent {
             MyApplicationTheme {
                 MainScreen(sendUrl = { submitted ->
@@ -54,11 +56,15 @@ class ScanFlowTest {
                     assertEquals(url, submitted)
                     additionalCalls++
                     additionalResponse.await()
+                }, scanCloaking = { submitted ->
+                    assertEquals(url, submitted)
+                    cloakingCalls++
+                    cloakingResponse.await()
                 })
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithText("1차 검사 중…").assertExists()
         compose.runOnIdle {
             assertEquals(url, submittedUrl)
@@ -71,15 +77,24 @@ class ScanFlowTest {
         compose.onNodeWithText("추가 검사 중…").assertExists()
         compose.runOnIdle {
             assertEquals(1, additionalCalls)
-            additionalResponse.complete(detectedExtra)
+            assertEquals(1, cloakingCalls)
+            additionalResponse.complete(cleanExtra)
         }
+        // URL·JS가 먼저 끝나도 클로킹 결과 전에는 최종 완료로 표시하지 않습니다.
+        compose.onNodeWithTag("extra-progress-url_model").assertTextContains("완료")
+        compose.onNodeWithTag("extra-progress-cloaking").assertTextContains("분석 중")
+        compose.onNodeWithText("모든 검사 완료").assertDoesNotExist()
+        compose.runOnIdle { cloakingResponse.complete(detectedCloaking) }
+        compose.onNodeWithText("모든 검사 완료").assertExists()
         // 추가 검사에서 하나라도 탐지되면 최종 판정은 피싱 의심입니다.
         compose.onNodeWithTag("verdict-title").performScrollTo().assertTextContains("피싱 의심")
         compose.onNodeWithTag("details-toggle").performScrollTo().performClick()
         compose.onNodeWithTag("check-static_js").performScrollTo()
-            .assertTextContains("피싱 의심", substring = true)
+            .assertTextContains("위험 신호 없음", substring = true)
         compose.onNodeWithTag("check-webrisk").performScrollTo()
             .assertTextContains("위험 신호 없음", substring = true)
+        compose.onNodeWithTag("check-cloaking").performScrollTo()
+            .assertTextContains("피싱 의심", substring = true)
     }
 
     @Test
@@ -89,11 +104,12 @@ class ScanFlowTest {
                 MainScreen(
                     sendUrl = { FirstScanResult(it, detectedFirst) },
                     scanAdditional = { cleanExtra },
+                    scanCloaking = { cleanCloaking },
                 )
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithTag("verdict-title").assertTextContains("피싱 의심")
         compose.onNodeWithTag("additional-scan-button").performScrollTo().performClick()
         compose.onNodeWithText("모든 검사 완료").assertExists()
@@ -107,11 +123,12 @@ class ScanFlowTest {
                 MainScreen(
                     sendUrl = { FirstScanResult(it, cleanFirst) },
                     scanAdditional = { failedExtra },
+                    scanCloaking = { cleanCloaking },
                 )
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithTag("additional-scan-button").performScrollTo().performClick()
         compose.onNodeWithText("모든 검사 완료").assertExists()
         compose.onNodeWithTag("verdict-title").performScrollTo().assertTextContains("위험 신호 없음")
@@ -128,11 +145,12 @@ class ScanFlowTest {
                         calls++
                         if (calls == 1) throw IOException("서버 오류") else cleanExtra
                     },
+                    scanCloaking = { cleanCloaking },
                 )
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithTag("additional-scan-button").performScrollTo().performClick()
         compose.onNodeWithTag("additional-scan-error").performScrollTo()
             .assertTextContains("확인 불가", substring = true)
@@ -150,8 +168,8 @@ class ScanFlowTest {
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
-        compose.onNodeWithTag("scan-notice").performScrollTo().assertTextContains("서버와 통신하지 못했습니다.")
+        compose.onNodeWithTag("scan-button").performClick()
+        compose.onNodeWithTag("scan-notice").assertTextContains("서버와 통신하지 못했습니다.")
         compose.onNodeWithTag("verdict-title").assertDoesNotExist()
     }
 
@@ -162,17 +180,19 @@ class ScanFlowTest {
                 MainScreen(
                     sendUrl = { FirstScanResult(it, cleanFirst) },
                     scanAdditional = { detectedExtra },
+                    scanCloaking = { cleanCloaking },
                 )
             }
         }
         compose.onNodeWithTag("url-input").performTextInput(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithTag("additional-scan-button").performScrollTo().performClick()
         compose.onNodeWithTag("verdict-title").performScrollTo().assertTextContains("피싱 의심")
         compose.onNodeWithTag("new-scan-button").performScrollTo().performClick()
         compose.onNodeWithTag("verdict-title").assertDoesNotExist()
-        compose.onNodeWithTag("url-input").assertTextContains(url)
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("url-input").assertIsDisplayed()
+        compose.onNodeWithTag("url-input").performTextInput(url)
+        compose.onNodeWithTag("scan-button").performClick()
         // 새 검사는 추가 검사 결과 없이 1차 결과부터 다시 보여 줍니다.
         compose.onNodeWithTag("verdict-title").assertTextContains("위험 신호 없음")
         compose.onNodeWithTag("additional-scan-button").performScrollTo().assertIsDisplayed()
@@ -187,7 +207,7 @@ class ScanFlowTest {
             }
         }
         compose.onNodeWithTag("url-input").performTextInput("example.com")
-        compose.onNodeWithTag("scan-button").performScrollTo().performClick()
+        compose.onNodeWithTag("scan-button").performClick()
         compose.onNodeWithText("http:// 또는 https://로 시작하는 주소를 입력하세요.").assertExists()
         compose.runOnIdle { assertEquals(0, calls) }
     }
@@ -224,6 +244,16 @@ class ScanFlowTest {
         items = cleanExtra.items.map {
             if (it.id == "static_js") it.copy(status = CheckStatus.DETECTED) else it
         },
+    )
+
+    private val cleanCloaking = Assessment(
+        verdict = CheckStatus.CLEAN,
+        items = listOf(item("cloaking", "클로킹 검사", CheckStatus.CLEAN)),
+    )
+
+    private val detectedCloaking = Assessment(
+        verdict = CheckStatus.DETECTED,
+        items = listOf(item("cloaking", "클로킹 검사", CheckStatus.DETECTED)),
     )
 
     private val failedExtra = Assessment(

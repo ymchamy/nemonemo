@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -57,7 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // 추가 검사에서 실행하는 검사 이름. 버튼 설명과 진행 상황 카드에 쓰입니다.
-private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "JS 동적 분석", "클로킹")
+private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "JS 동적 분석", "클로킹 검사")
 
 /**
  * 결과 화면: 1차 결과 → 추가 검사 중 → 최종 결과
@@ -66,11 +67,11 @@ private val EXTRA_CHECK_NAMES = listOf("URL 모델", "JS 정적 분석", "JS 동
  * @param verdict     종합 판정. 추가 검사 전에는 1차 assessment의 verdict,
  *                    추가 검사 후에는 combineVerdict(1차 verdict, 추가 verdict)를 넘깁니다.
  * @param firstItems  1차 검사 항목 (LinkShield, Google Web Risk, APIVoid)
- * @param extraItems  추가 검사 항목 (URL 모델, JS 정적 등 서버가 보낸 것). 아직 없으면 null
+ * @param extraItems  추가 검사 항목 (URL 모델, JS 정적·동적, 클로킹). 아직 없으면 null
  * @param pageInfo    추가 검사의 페이지 방문 정보. 없으면 null
  * @param extraState  추가 검사 진행 상태
+ * @param extraProgress URL 모델·JS 정적·동적 분석·클로킹 검사의 개별 진행 상태
  * @param extraError  추가 검사 실패 문구 (extraState가 FAILED일 때)
- * @param cloakingNote 클로킹 검사 진행·실패 문구. 오래 걸려서 URL·JS 결과와 따로 표시합니다. 없으면 null
  */
 @Composable
 fun ResultScreen(
@@ -80,10 +81,10 @@ fun ResultScreen(
     extraItems: List<CheckItem>?,
     pageInfo: PageInfo?,
     extraState: ExtraState,
+    extraProgress: List<ExtraProgressItem> = emptyList(),
     extraError: String?,
     onNewScan: () -> Unit,
     onStartExtra: () -> Unit,
-    cloakingNote: String? = null,
 ) {
     // 더보기 상태는 화면 안에서 관리합니다. 검사 주소가 바뀌면 초기화돼요.
     var showDetails by rememberSaveable(url) { mutableStateOf(false) }
@@ -119,7 +120,7 @@ fun ResultScreen(
                 )
 
                 ExtraState.RUNNING -> {
-                    ExtraProgressCard()
+                    ExtraProgressCard(extraProgress)
                     PrimaryButton(title = "추가 검사 중…", subtitle = null, enabled = false, onClick = {})
                 }
 
@@ -143,18 +144,6 @@ fun ResultScreen(
                 }
 
                 ExtraState.DONE -> Unit
-            }
-
-            cloakingNote?.let { note ->
-                Text(
-                    text = note,
-                    fontSize = 13.sp,
-                    lineHeight = 19.sp,
-                    color = Palette.TextSub,
-                    modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .testTag("cloaking-scan-status"),
-                )
             }
 
             if (!running) {
@@ -182,7 +171,7 @@ fun ResultScreen(
                         SectionTitle("1차 검사 · 외부 평판 조회")
                         CheckList(firstItems, null, expandedIds, toggle)
                         if (extraItems != null) {
-                            SectionTitle("추가 검사 · 모델과 페이지 분석")
+                            SectionTitle("추가 검사 · 모델·페이지·클로킹 분석")
                             CheckList(extraItems, pageInfo, expandedIds, toggle)
                         }
                     }
@@ -410,7 +399,12 @@ private fun UrlSummaryCard(url: String, enabled: Boolean, onNewScan: () -> Unit)
 }
 
 @Composable
-private fun ExtraProgressCard() {
+private fun ExtraProgressCard(progress: List<ExtraProgressItem>) {
+    val rows = progress.ifEmpty {
+        EXTRA_CHECK_NAMES.mapIndexed { index, name ->
+            ExtraProgressItem("extra-$index", name, ExtraState.RUNNING)
+        }
+    }
     SurfaceCard(spacing = 0.dp) {
         Text(
             "추가 검사 진행 상황",
@@ -419,25 +413,57 @@ private fun ExtraProgressCard() {
             color = Palette.TextMid,
             modifier = Modifier.padding(bottom = 4.dp),
         )
-        EXTRA_CHECK_NAMES.forEach { name ->
+        rows.forEach { item ->
             Row(
-                modifier = Modifier.heightIn(min = 44.dp),
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .semantics(mergeDescendants = true) {}
+                    .testTag("extra-progress-${item.id}"),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = Palette.Blue,
-                )
+                when (item.state) {
+                    ExtraState.RUNNING -> CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = Palette.Blue,
+                    )
+                    ExtraState.DONE -> Icon(
+                        Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = Palette.Blue,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    ExtraState.FAILED -> Icon(
+                        Icons.Rounded.Warning,
+                        contentDescription = null,
+                        tint = Palette.Gray,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    ExtraState.IDLE -> Icon(
+                        Icons.Rounded.RadioButtonUnchecked,
+                        contentDescription = null,
+                        tint = Palette.TextSub,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
                 Text(
-                    name,
+                    item.name,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     color = Palette.Text,
                     modifier = Modifier.weight(1f),
                 )
-                Text("분석 중", fontSize = 13.sp, color = Palette.TextMid)
+                Text(
+                    text = when (item.state) {
+                        ExtraState.IDLE -> "대기"
+                        ExtraState.RUNNING -> "분석 중"
+                        ExtraState.DONE -> "완료"
+                        ExtraState.FAILED -> "확인 불가"
+                    },
+                    fontSize = 13.sp,
+                    color = Palette.TextMid,
+                )
             }
         }
     }

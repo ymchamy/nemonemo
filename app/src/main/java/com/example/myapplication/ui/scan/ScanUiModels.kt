@@ -51,6 +51,25 @@ data class Assessment(
 // 추가 검사 진행 상태
 enum class ExtraState { IDLE, RUNNING, DONE, FAILED }
 
+// 추가 검사 진행 카드의 한 행(URL 모델, JS 정적 분석, 클로킹 검사)
+data class ExtraProgressItem(
+    val id: String,
+    val name: String,
+    val state: ExtraState,
+)
+
+/**
+ * deep 검사와 클로킹 검사는 서로 다른 작업이라 완료 시점이 다릅니다.
+ * 둘 중 하나라도 실행 중이면 전체 추가 검사는 계속 실행 중이며, 둘 다 끝난 뒤에만
+ * DONE/FAILED로 전환해서 화면이 클로킹 결과보다 먼저 "모든 검사 완료"를 표시하지 않게 합니다.
+ */
+fun combineExtraState(deep: ExtraState, cloaking: ExtraState): ExtraState = when {
+    deep == ExtraState.IDLE && cloaking == ExtraState.IDLE -> ExtraState.IDLE
+    deep == ExtraState.RUNNING || cloaking == ExtraState.RUNNING -> ExtraState.RUNNING
+    deep == ExtraState.FAILED || cloaking == ExtraState.FAILED -> ExtraState.FAILED
+    else -> ExtraState.DONE
+}
+
 data class StatusCounts(val detected: Int, val clean: Int, val failed: Int) {
     val total: Int get() = detected + clean + failed
 }
