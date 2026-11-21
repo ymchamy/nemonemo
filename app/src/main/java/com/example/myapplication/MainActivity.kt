@@ -55,10 +55,7 @@ import androidx.core.content.ContextCompat
 
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.data.remote.sendUrlToServer
-import com.example.myapplication.data.remote.formatUrlModelResult
 import com.example.myapplication.data.remote.UrlReceipt
-import com.example.myapplication.data.remote.UrlModelResult
-import com.example.myapplication.data.remote.requestUrlModelScan
 import com.example.myapplication.data.remote.DeepScanResult
 import com.example.myapplication.data.remote.formatDeepScanResult
 import com.example.myapplication.data.remote.requestDeepScan
@@ -67,6 +64,8 @@ import com.example.myapplication.data.remote.formatCloakingResult
 import com.example.myapplication.data.remote.requestCloakingScan
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -103,7 +102,6 @@ enum class InputSource {
 @Composable
 fun MainScreen(
     sendUrl: suspend (String) -> UrlReceipt = ::sendUrlToServer,
-    scanAdditional: suspend (String) -> UrlModelResult = ::requestUrlModelScan,
     scanDeep: suspend (String) -> DeepScanResult = ::requestDeepScan,
     scanCloaking: suspend (String) -> CloakingResult = ::requestCloakingScan,
 ) {
@@ -124,8 +122,6 @@ fun MainScreen(
         mutableStateOf<String?>(null)
     }
     var checkedUrl by rememberSaveable { mutableStateOf<String?>(null) }
-    var additionalMessage by rememberSaveable { mutableStateOf<String?>(null) }
-    var isAdditionalChecking by remember { mutableStateOf(false) }
     var deepMessage by rememberSaveable { mutableStateOf<String?>(null) }
     var isDeepChecking by remember { mutableStateOf(false) }
     var cloakingMessage by rememberSaveable {
@@ -149,7 +145,20 @@ fun MainScreen(
     var isChecking by remember {
         mutableStateOf(false)
     }
-    val isBusy = isChecking || isAdditionalChecking || isDeepChecking || isCloakingChecking
+    // 추가 검사 = URL 모델(입력·최종 URL) + JS 정적·동적(deep) + 클로킹을 동시에 실행
+    var additionalJob by remember { mutableStateOf<Job?>(null) }
+    val isAdditionalRunning = isDeepChecking || isCloakingChecking
+    // 클로킹은 오래 걸릴 수 있어 입력·1차 검사는 막지 않는다. 입력을 바꾸면 진행 중인 추가 검사를 취소한다.
+    val isBusy = isChecking || isDeepChecking
+
+    fun resetAdditional() {
+        additionalJob?.cancel()
+        additionalJob = null
+        isDeepChecking = false
+        isCloakingChecking = false
+        deepMessage = null
+        cloakingMessage = null
+    }
 
     // 같은 이미지를 다시 선택해도 새로 추출하기 위한 번호
     var qrScanRequestId by rememberSaveable {
@@ -191,9 +200,7 @@ fun MainScreen(
             urlError = null
             message = null
             checkedUrl = null
-            additionalMessage = null
-            deepMessage = null
-            cloakingMessage = null
+            resetAdditional()
 
             isExtracting = true
             qrScanRequestId += 1
@@ -297,9 +304,7 @@ fun MainScreen(
                     urlError = null
                     message = null
                     checkedUrl = null
-                    additionalMessage = null
-                    deepMessage = null
-                    cloakingMessage = null
+                    resetAdditional()
                 },
                 modifier = Modifier.fillMaxWidth().testTag("url-input"),
                 label = {
@@ -384,9 +389,7 @@ fun MainScreen(
                     urlError = null
                     message = null
                     checkedUrl = null
-                    additionalMessage = null
-                    deepMessage = null
-                    cloakingMessage = null
+                    resetAdditional()
 
                     // 이번 요청으로 전송할 URL을 확정합니다.
                     val candidate = urlToCheck
@@ -466,130 +469,71 @@ fun MainScreen(
 
             checkedUrl?.takeIf { it == urlToCheck }?.let { firstCheckedUrl ->
                 OutlinedButton(
-                    onClick = {
-                        if (!isBusy && !isExtracting) {
-                            isAdditionalChecking = true
-                            additionalMessage = null
-                            scope.launch {
-                                try {
-                                    additionalMessage = formatUrlModelResult(scanAdditional(firstCheckedUrl))
-                                } catch (error: CancellationException) {
-                                    throw error
-                                } catch (error: SocketTimeoutException) {
-                                    additionalMessage = "추가 검사 시간이 초과되었습니다. 추가 검사를 다시 눌러주세요."
-                                } catch (error: IOException) {
-                                    additionalMessage = "추가 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
-                                } catch (error: Exception) {
-                                    additionalMessage = "추가 검사 결과를 처리하지 못했습니다. 다시 시도해주세요."
-                                } finally {
-                                    isAdditionalChecking = false
+                    onClick = additionalClick@{
+                        if (isChecking || isAdditionalRunning || isExtracting) {
+                            return@additionalClick
+                        }
+                        deepMessage = null
+                        cloakingMessage = null
+                        isDeepChecking = true
+                        isCloakingChecking = true
+
+                        additionalJob = scope.launch {
+                            coroutineScope {
+                                launch {
+                                    try {
+                                        deepMessage = formatDeepScanResult(scanDeep(firstCheckedUrl))
+                                    } catch (error: CancellationException) {
+                                        throw error
+                                    } catch (error: SocketTimeoutException) {
+                                        deepMessage = "URL·JS 검사 시간이 초과되었습니다. 추가 검사를 다시 눌러주세요."
+                                    } catch (error: IOException) {
+                                        deepMessage = "URL·JS 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
+                                    } catch (error: Exception) {
+                                        deepMessage = "URL·JS 검사 결과를 처리하지 못했습니다. 다시 시도해주세요."
+                                    } finally {
+                                        isDeepChecking = false
+                                    }
+                                }
+                                launch {
+                                    try {
+                                        cloakingMessage = formatCloakingResult(scanCloaking(firstCheckedUrl))
+                                    } catch (error: CancellationException) {
+                                        throw error
+                                    } catch (error: SocketTimeoutException) {
+                                        cloakingMessage = "클로킹 검사 시간이 초과되었습니다."
+                                    } catch (error: IOException) {
+                                        cloakingMessage = "클로킹 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
+                                    } catch (error: Exception) {
+                                        cloakingMessage = "클로킹 검사 결과를 처리하지 못했습니다."
+                                    } finally {
+                                        isCloakingChecking = false
+                                    }
                                 }
                             }
                         }
                     },
-                    enabled = !isBusy && !isExtracting,
+                    enabled = !isChecking && !isAdditionalRunning && !isExtracting,
                     modifier = Modifier.fillMaxWidth().testTag("additional-scan-button"),
                 ) {
-                    Text(if (isAdditionalChecking) "추가 검사 중…" else "추가 검사")
+                    Text(if (isAdditionalRunning) "추가 검사 중…" else "추가 검사")
                 }
-                if (additionalMessage == null && !isAdditionalChecking) {
-                    Text("추가 검사를 누르면 URL 문자열 모델로 분석합니다.", style = MaterialTheme.typography.bodySmall)
-                }
-
-                OutlinedButton(
-                    onClick = {
-                        if (!isBusy && !isExtracting) {
-                            isDeepChecking = true
-                            deepMessage = null
-                            scope.launch {
-                                try {
-                                    deepMessage = formatDeepScanResult(scanDeep(firstCheckedUrl))
-                                } catch (error: CancellationException) {
-                                    throw error
-                                } catch (error: SocketTimeoutException) {
-                                    deepMessage = "정밀 검사 시간이 초과되었습니다. 정밀 검사를 다시 눌러주세요."
-                                } catch (error: IOException) {
-                                    deepMessage = "정밀 검사 확인 불가: ${error.message ?: "서버와 통신하지 못했습니다."}"
-                                } catch (error: Exception) {
-                                    deepMessage = "정밀 검사 결과를 처리하지 못했습니다. 다시 시도해주세요."
-                                } finally {
-                                    isDeepChecking = false
-                                }
-                            }
-                        }
-                    },
-                    enabled = !isBusy && !isExtracting,
-                    modifier = Modifier.fillMaxWidth().testTag("deep-scan-button"),
-                ) {
-                    Text(if (isDeepChecking) "정밀 검사 중… (최대 3분)" else "정밀 검사")
-                }
-                if (deepMessage == null && !isDeepChecking) {
+                if (deepMessage == null && cloakingMessage == null && !isAdditionalRunning) {
                     Text(
-                        "정밀 검사는 서버가 페이지를 직접 방문해 스크립트를 분석합니다. 1~3분 걸릴 수 있습니다.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = cloakingClick@{
-                        if (isBusy || isExtracting) {
-                            return@cloakingClick
-                        }
-
-                        isCloakingChecking = true
-                        cloakingMessage = null
-
-                        scope.launch {
-                            try {
-                                val result = scanCloaking(firstCheckedUrl)
-                                cloakingMessage = formatCloakingResult(result)
-                            } catch (error: CancellationException) {
-                                throw error
-                            } catch (error: SocketTimeoutException) {
-                                cloakingMessage =
-                                    "클로킹 검사 시간이 초과되었습니다."
-                            } catch (error: IOException) {
-                                cloakingMessage =
-                                    "클로킹 검사 확인 불가: " +
-                                        (error.message ?: "서버와 통신하지 못했습니다.")
-                            } catch (error: Exception) {
-                                cloakingMessage =
-                                    "클로킹 검사 결과를 처리하지 못했습니다."
-                            } finally {
-                                isCloakingChecking = false
-                            }
-                        }
-                    },
-                    enabled = !isBusy && !isExtracting,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("cloaking-scan-button"),
-                ) {
-                    Text(
-                        if (isCloakingChecking) {
-                            "클로킹 검사 중…"
-                        } else {
-                            "Android 클로킹 검사"
-                        }
-                    )
-                }
-
-                if (cloakingMessage == null && !isCloakingChecking) {
-                    Text(
-                        text = "Android Chrome·WebView·검색 프로필을 반복 비교합니다.",
+                        "추가 검사는 URL 모델(입력·최종 URL), JS 정적·동적 분석, Android 클로킹 검사를 함께 실행합니다. " +
+                            "URL·JS는 최대 3분, 클로킹은 더 오래 걸릴 수 있습니다.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
             }
 
-            additionalMessage?.let { result ->
+            if (isDeepChecking) {
                 Text(
-                    text = result,
-                    modifier = Modifier.testTag("additional-scan-result"),
-                    style = MaterialTheme.typography.bodyMedium,
+                    "URL·JS 검사 중… (최대 3분)",
+                    modifier = Modifier.testTag("deep-scan-progress"),
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
-
             deepMessage?.let { result ->
                 Text(
                     text = result,
@@ -598,6 +542,13 @@ fun MainScreen(
                 )
             }
 
+            if (isCloakingChecking) {
+                Text(
+                    "클로킹 검사 중… (다른 URL을 입력하면 취소됩니다)",
+                    modifier = Modifier.testTag("cloaking-scan-progress"),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             cloakingMessage?.let { result ->
                 Text(
                     text = result,
