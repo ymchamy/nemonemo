@@ -12,6 +12,7 @@ function recoveryCode(error) {
 
 export function childVisit(cfg, job, signal, lock, launch = fork) {
   return new Promise((resolve, reject) => {
+    const started = performance.now();
     const child = launch(path.join(ROOT, 'src', 'visit-child.mjs'), [], {
       stdio: ['ignore', 'ignore', 'ignore', 'ipc'], windowsHide: true,
       // Management credentials are not passed to the browser process or page.
@@ -27,9 +28,11 @@ export function childVisit(cfg, job, signal, lock, launch = fork) {
         reject(new Error('child_unreaped')); // caller quarantines; never release an unconfirmed child
       }, 5000);
     };
-    const timer = setTimeout(stop, cfg.visitMs);
+    const timer = setTimeout(stop, Math.max(1, cfg.visitMs - (performance.now() - started)));
     signal.addEventListener('abort', stop, { once: true });
-    child.on('message', message => { if (message.result) result = message.result; });
+    let ready;
+    const childReady = new Promise(resolve => { ready = resolve; });
+    child.on('message', message => { if (message.ready) ready(); if (message.result) result = message.result; });
     child.once('error', () => { childError = true; stop(); });
     child.once('close', () => {
       clearTimeout(timer); signal.removeEventListener('abort', stop);
@@ -39,8 +42,11 @@ export function childVisit(cfg, job, signal, lock, launch = fork) {
       else if (!result) reject(new Error('child_failed'));
       else resolve(result);
     });
-    lock.update(job.scan_id, child.pid).then(() => {
-      if (signal.aborted) stop(); else child.send(job);
+    Promise.all([lock.update(job.scan_id, child.pid), childReady]).then(() => {
+      const remaining = Math.floor(cfg.visitMs - (performance.now() - started));
+      if (timedOut) return;
+      if (signal.aborted || remaining <= 0) stop();
+      else child.send({ ...job, visit_budget_ms: remaining });
     }).catch(stop);
   });
 }

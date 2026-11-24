@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fork } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { Manager, childVisit } from '../src/manager.mjs';
 import { Store } from '../src/store.mjs';
 import { createServer } from '../src/server.mjs';
@@ -101,4 +102,23 @@ test('real child watchdog waits for OS close and leaves no running collector pro
   await assert.rejects(childVisit({visitMs:200},{scan_id:randomUUID(),visit_id:'A1'},new AbortController().signal,lock,launch),/visit_timeout/);
   assert.ok(pid>0);
   assert.throws(()=>process.kill(pid,0));
+});
+
+test('collector work budget is sent only after child readiness and lock acquisition', async () => {
+  const child = new EventEmitter(); child.pid = 123;
+  let unlock, sent;
+  const lock = { update: () => new Promise(resolve => { unlock = resolve; }) };
+  child.kill = () => { child.emit('close'); };
+  child.send = job => {
+    sent = job;
+    queueMicrotask(() => { child.emit('message', { result: { status: 'ok' } }); child.emit('close'); });
+  };
+  const pending = childVisit({ visitMs: 2000 }, { scan_id: randomUUID(), visit_id: 'A1' },
+    new AbortController().signal, lock, () => child);
+  child.emit('message', { ready: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(sent, undefined);
+  unlock();
+  assert.equal((await pending).status, 'ok');
+  assert.ok(sent.visit_budget_ms > 0 && sent.visit_budget_ms < 2000);
 });

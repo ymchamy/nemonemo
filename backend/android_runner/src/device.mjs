@@ -82,8 +82,7 @@ export async function stopApps(cfg, budget = new Budget(cfg.recoveryMs), run = a
     throw e;
   }
 }
-export async function resetVisit(cfg, profile) {
-  const budget = new Budget(cfg.prepareMs);
+export async function resetVisit(cfg, profile, budget = new Budget(cfg.prepareMs)) {
   await stopApps(cfg, budget);
   // pm clear also removes Chrome's non-root command-line opt-in. Do not pretend
   // that a Play Store/user AVD supports this reset strategy automatically.
@@ -97,8 +96,7 @@ export async function resetVisit(cfg, profile) {
   await adb(cfg, ['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP'], budget.left());
   await adb(cfg, ['shell', 'wm', 'dismiss-keyguard'], budget.left());
 }
-export async function versions(cfg) {
-  const budget = new Budget(cfg.prepareMs);
+export async function versions(cfg, budget = new Budget(cfg.prepareMs)) {
   const android = await adb(cfg, ['shell', 'getprop', 'ro.build.version.release'], budget.left());
   const chrome = (await adb(cfg, ['shell', 'dumpsys', 'package', CHROME], budget.left())).match(/versionName=([^\s]+)/)?.[1] || 'unknown';
   const webview = (await adb(cfg, ['shell', 'dumpsys', 'webviewupdate'], budget.left())).match(/Current WebView package[^\n]*/)?.[0] || 'unknown';

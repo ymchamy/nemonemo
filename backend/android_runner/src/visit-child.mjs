@@ -6,7 +6,9 @@ import { collectVisit } from './collect.mjs';
 const cfg = config();
 process.on('disconnect', () => process.exit(2));
 process.once('message', async job => {
-  if (!validId(job.scan_id) || !ORDER.includes(job.visit_id)) process.exit(2);
+  if (!validId(job.scan_id) || !ORDER.includes(job.visit_id) ||
+      (job.visit_budget_ms !== undefined && (!Number.isInteger(job.visit_budget_ms) ||
+        job.visit_budget_ms <= 0 || job.visit_budget_ms > cfg.visitMs))) process.exit(2);
   try {
     const result = await collectVisit(job, cfg, async image => {
       const sha = createHash('sha256').update(image).digest('hex');
@@ -18,3 +20,5 @@ process.once('message', async job => {
     process.send({ result }, () => process.exit(0));
   } catch { process.send({ error: 'visit_process_failed' }, () => process.exit(1)); }
 });
+// The parent subtracts process startup and lock acquisition from the work budget.
+process.send({ ready: true });

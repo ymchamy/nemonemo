@@ -5,6 +5,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const CHROME = 'com.android.chrome';
 export const PROBE = 'com.nemonemo.cloakingprobe';
 export const ORDER = ['A1', 'B1', 'C1', 'B2', 'C2', 'A2'];
+// Two bounded 3-second closes, plus time to return the result before the parent watchdog.
+export const VISIT_CLEANUP_RESERVE_MS = 8000;
 export function unavailableVisit(job, code, status = 'unavailable') {
   return { scan_id: job.scan_id, visit_id: job.visit_id, profile: job.visit_id[0], order: job.order,
     status, error_code: code, incomplete_reasons: code ? [code] : [],
@@ -48,7 +50,8 @@ export function config(env = process.env) {
     mode: env.RUNNER_MODE || 'development', fixtureOrigin: env.FIXTURE_ORIGIN,
     externalTestOrigins: [],
     prepareMs: num('ANDROID_PREPARE_MS', 40000), navMs: num('ANDROID_NAV_MS', 20000),
-    observeMs: num('ANDROID_OBSERVE_MS', 5000), captureMs: num('ANDROID_CAPTURE_MS', 5000),
+    observeMs: num('ANDROID_OBSERVE_MS', 5000), captureMs: num('ANDROID_CAPTURE_MS', 10000),
+    captureStageMs: num('ANDROID_CAPTURE_STAGE_MS', 25000),
     visitMs: num('ANDROID_VISIT_MS', 90000), scanMs: num('ANDROID_SCAN_MS', 700000),
     leaseMs: num('RUNNER_LEASE_MS', 30000), recoveryMs: num('ANDROID_RECOVERY_MS', 20000),
     keepMs: num('RUNNER_KEEP_MS', 86400000, 60000, 604800000),
@@ -66,7 +69,8 @@ export function config(env = process.env) {
     if (env.ANDROID_ISOLATION_ACK) throw new Error('external_test_isolation_ack_forbidden');
   }
   if (c.mode === 'production' && env.ANDROID_ISOLATION_ACK !== 'dedicated-egress-verified') throw new Error('external_isolation_required');
-  if (c.scanMs < c.visitMs || c.leaseMs < 5000) throw new Error('invalid_budgets');
+  if (c.scanMs < c.visitMs || c.leaseMs < 5000 || c.visitMs <= VISIT_CLEANUP_RESERVE_MS ||
+      c.captureStageMs < c.captureMs) throw new Error('invalid_budgets');
   return c;
 }
 
