@@ -98,3 +98,18 @@ node_modules/
 /ml/url-phishing-ml/.runtime*/
 /ml/url-phishing-ml/models/
 /ml/url-phishing-ml/reports/
+
+# 동적 분석 실험·학습·진단 스크립트와 데이터 (wip/form-retrain 브랜치에서 관리, 팀 브랜치에는 서비스 실행 파일만)
+/backend/data/
+/data_preprocessing/
+/backend/worker_sandbox/experiment_env/
+/backend/worker_sandbox/threshold_eval/
+/backend/worker_sandbox/test_samples/
+/backend/worker_sandbox/build_dataset.py
+/backend/worker_sandbox/build_from_processed.py
+/backend/worker_sandbox/experiment_html.py
+/backend/worker_sandbox/experiment_v2.py
+/backend/worker_sandbox/prepare_compphish.py
+/backend/worker_sandbox/run_tests.py
+/backend/worker_sandbox/train_dynamic.py
+/backend/worker_sandbox/train_with_extra.py

@@ -13,12 +13,12 @@
 | mysql | mysql:8.4 | db (인터넷 차단) | mysql-data | 검사 결과(url_reputation: 1차·URL 모델·JS·클로킹). 호스트 포트 미노출 |
 | flask | python:3.11-slim | public, db | 없음 | API 서버 (gunicorn, :5000) |
 | worker-browser | python:3.11-slim + Playwright Chromium | public | shared(rw), ./models(ro) | JS 수집, URL 모델, JS 정적 모델 |
-| worker-sandbox | python:3.11-slim | internal (인터넷 차단) | shared(ro) | 동적 분석 자리. 현재 더미 |
+| worker-sandbox | python:3.11-slim | internal (인터넷 차단) | shared(ro), ./models(ro) | JS 동적 분석 (방문 페이지 HTML + 폼 입력) |
 
 - `internal` 네트워크는 `internal: true` → 외부·DNS·호스트 PC 접근 불가. redis만 양쪽 네트워크에 연결.
 - `db` 네트워크도 `internal: true` → mysql은 flask만 접근. DB 계정(db.env)은 mysql·flask에만 전달.
-- `shared` 볼륨: browser가 `/shared/{scan_id}/js/{sha256}.js`로 저장, sandbox는 읽기 전용.
-- `./models`: 학습된 모델 파일만 둔다 (코드 아님). `url_model.pkl`, `js_static.bin`, `js_static.json`.
+- `shared` 볼륨: browser가 `/shared/{scan_id}/js/{sha256}.js`, `page.html`(JS 실행 후 DOM, 스크립트 내용 제외, 3MB 상한), `manifest.json`으로 저장, sandbox는 읽기 전용.
+- `./models`: 학습된 모델 파일만 둔다 (코드 아님). `url_model.pkl`, `js_static.bin`, `js_static.json`, `dynamic_rf_form44.pkl`(동적, 임계값 0.832).
 
 ## 폴더 구조
 
@@ -41,7 +41,7 @@ worker_browser/
   url_model/              # 동결된 HGB31/0.5 모델용 71개 특징과 score_url
   static_model/           # js_features.py(학습 코드로 교체 예정), __init__.py(score_js_dir)
 worker_sandbox/
-  tasks.py                # sandbox.dynamic_scan(더미), sandbox.selftest(격리 확인)
+  tasks.py                # sandbox.dynamic_scan(page.html + JS 실행, 폼 입력), sandbox.selftest(격리 확인)
 models/                   # bind mount; 검증된 배포용 url_model.pkl만 Git에 포함
 ```
 
@@ -56,8 +56,9 @@ URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 �
 
 1. `POST /api/scan/deep {"url": ...}` → URL 검증(http/https, 공인 IP) → `send_task("browser.deep_scan")` → `scan_id` 반환 (202)
 2. worker-browser: URL 모델 점수 → Playwright 모바일 크롬(Pixel 5)으로 방문 → 외부·인라인 JS 저장(리다이렉트 후 최종 페이지 기준) → 정적 모델 점수(max/평균). 최종 URL 문자열은 검사하지 않고 방문 정보로만 표시
-3. 결과를 redis에 저장. `cloaking`, `dynamic_js`는 아직 `null`
-4. `GET /api/scan/<scan_id>` → queued / started / done / failed
+3. worker-sandbox: page.html 위에서 JS 실행 + 폼에 가짜 값 입력·제출 → 동적 피처 44개 → `dynamic_rf_form44.pkl` 점수 (학습 추출 `build_from_processed.py`와 같은 방식)
+4. 결과를 redis에 저장. deep 안의 `cloaking`은 `null` (클로킹은 `/api/scan/cloaking`)
+5. `GET /api/scan/<scan_id>` → queued / started / done / failed
 
 ### DB 저장 (`url_reputation`, URL당 1행, `server/scan_cache.py`)
 
@@ -85,7 +86,7 @@ URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 �
 - **sandbox는 실행 중 인터넷이 없다.** 필요한 패키지·브라우저는 전부 Dockerfile 빌드 단계에서 설치.
 - **수집 JS는 browser에서 절대 Node 등으로 실행하지 않는다.** 정적 분석은 코드 읽기만.
 - **SSRF 방지 유지**: flask 입력 검사 + 워커 재검사 + Playwright `ctx.route`로 모든 요청 검사, WebSocket 미연결, Service Worker 차단, 다운로드 거부.
-- **파일명은 내용 해시**로만. URL에서 온 문자열을 경로에 쓰지 않는다. 파일 1MB, 검사당 10MB, 100개 상한, 1시간 후 삭제.
+- **파일명은 내용 해시**로만. URL에서 온 문자열을 경로에 쓰지 않는다. JS 파일 1MB·page.html 3MB, 검사당 10MB, 100개 상한, 1시간 후 삭제.
 - **모든 컨테이너 non-root(uid 10001)**, `read_only`, `cap_drop: ALL`, `no-new-privileges`. 쓰기는 `/tmp`(tmpfs)와 `/shared`(browser만).
 - **학습·추론 특징 추출 코드는 동일해야 한다.** `url_features.py`, `js_features.py`는 학습 코드로 교체하고 특징 순서를 바꾸지 않는다.
 - URL 모델은 `20261105T080332_635688Z_4a9f7672`의 원본 `url_model.pkl`, 임계값 0.5를 사용한다. SHA-256 검증을 유지한다.
@@ -96,7 +97,7 @@ URL·JS 결과가 먼저 나오면 바로 표시하고, 클로킹만 남았을 �
 - UI 재설계 후: 저장된 추가검사·클로킹 결과를 앱에 돌려주는 기능 (지금은 저장만. 캐시 응답은 1차 결과만)
 - 모델 오탐: URL 모델이 example.com을, JS 정적 모델이 github.com을 악성으로 판정. "하나라도 악성" 정책이라 14일간 악성으로 캐시됨
 - 클로킹 실행 환경: worker-android(`--profile android`) + android_runner + AVD 설정 필요 (android_runner/README.md)
-- 동적 분석 방식 미정. 어떤 방식이든 sandbox(격리)에서 실행
+- 동적 분석: page.html이 없거나 3MB를 넘으면 가짜 로그인 폼 템플릿으로 실행 (학습 HTML의 약 0.2%가 3MB 초과)
 - 동적 분석 붙이기 전: Redis ACL로 sandbox 계정 권한 축소
 - 알려진 한계: DNS 리바인딩, Chromium 자체 샌드박스 비활성(컨테이너 제한으로 대체)
 

@@ -1,7 +1,8 @@
 """Playwright로 URL을 방문해 JS를 수집한다.
 
 저장 위치: /shared/{scan_id}/js/{sha256}.js
-실행 순서: /shared/{scan_id}/manifest.json  {"js_order": [sha256, ...]}  (sandbox 동적 분석용)
+페이지 HTML: /shared/{scan_id}/page.html  (JS 실행 후 DOM. 학습 데이터 CompPhish HTML과 같은 종류)
+실행 순서: /shared/{scan_id}/manifest.json  {"js_order": [sha256, ...], "html": "page.html"}  (sandbox 동적 분석용)
 보안
 - 모든 요청(리다이렉트, 하위 리소스 포함)을 가로채 내부망·로컬 주소면 차단 (SSRF 방지)
 - WebSocket은 서버에 연결하지 않음, Service Worker 차단, 다운로드 거부
@@ -10,6 +11,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import time
 from pathlib import Path
@@ -21,12 +23,16 @@ from playwright.sync_api import sync_playwright
 from common.netguard import host_is_public
 
 SHARED = Path(os.environ.get("SHARED_DIR", "/shared"))
-MAX_FILE_BYTES = 1 * 1024 * 1024        # 파일 하나 1MB
+MAX_FILE_BYTES = 1 * 1024 * 1024        # JS 파일 하나 1MB
+MAX_HTML_BYTES = 3 * 1024 * 1024        # page.html 3MB (스크립트 내용 뺀 뒤. 학습 HTML의 99.8%가 이 안)
 MAX_TOTAL_BYTES = 10 * 1024 * 1024      # 검사 하나당 10MB
 MAX_FILES = 100
 NAV_TIMEOUT_MS = 20_000
 SETTLE_MS = 3_000
 KEEP_SECONDS = 60 * 60                  # 수집 파일 1시간 보관
+HTML_NAME = "page.html"                 # 고정 이름 (URL에서 온 문자열을 경로에 쓰지 않음)
+# 스크립트 내용은 따로 JS 파일로 저장하고 sandbox도 HTML의 <script>는 지우고 쓰므로, HTML에서는 내용만 뺀다
+SCRIPT_BODY = re.compile(r"(<script\b[^>]*>).*?(</script\s*>)", re.I | re.S)
 
 
 def cleanup_old(now=None):
@@ -62,11 +68,26 @@ class _Store:
         return h
 
 
-def _write_manifest(scan_dir, store, dom_order):
+def _save_html(scan_dir, store, html):
+    """방문 페이지 DOM을 page.html로 저장. 스크립트 내용을 뺀 뒤 HTML 상한(3MB)·검사당 상한을 넘으면 저장 안 함."""
+    if not html:
+        return None
+    data = SCRIPT_BODY.sub(r"\1\2", html).encode("utf-8", "replace")
+    if len(data) > MAX_HTML_BYTES or store.total + len(data) > MAX_TOTAL_BYTES:
+        return None
+    (scan_dir / HTML_NAME).write_bytes(data)
+    store.total += len(data)
+    return HTML_NAME
+
+
+def _write_manifest(scan_dir, store, dom_order, html_name=None):
     """DOM에 있던 <script> 순서를 먼저, 동적으로 들어왔다 사라진 스크립트는 뒤에 붙인다."""
     order = [h for h in dict.fromkeys(dom_order) if h in store.saved]
     order += [h for h in store.order if h not in order]
-    (scan_dir / "manifest.json").write_text(json.dumps({"js_order": order}), encoding="utf-8")
+    data = {"js_order": order}
+    if html_name:
+        data["html"] = html_name
+    (scan_dir / "manifest.json").write_text(json.dumps(data), encoding="utf-8")
 
 
 def _guard(route):
@@ -84,7 +105,7 @@ def collect(url, scan_id):
     js_dir.mkdir(parents=True, exist_ok=True)
     store = _Store(js_dir)
     out = {"js_dir": str(js_dir), "final_url": None, "status": None,
-           "redirect_chain": [], "js_files": 0, "error": None}
+           "redirect_chain": [], "js_files": 0, "html_saved": False, "error": None}
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -141,8 +162,16 @@ def collect(url, scan_id):
             except Exception:  # noqa: BLE001
                 pass
 
+            # 스크립트를 읽은 같은 시점의 DOM (JS 실행 후)
+            html_name = None
             try:
-                _write_manifest(js_dir.parent, store, dom_order)
+                html_name = _save_html(js_dir.parent, store, page.content())
+            except Exception:  # noqa: BLE001
+                pass
+            out["html_saved"] = html_name is not None
+
+            try:
+                _write_manifest(js_dir.parent, store, dom_order, html_name)
             except OSError:
                 pass
 

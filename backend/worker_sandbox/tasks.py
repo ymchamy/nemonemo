@@ -1,6 +1,8 @@
 """sandbox 큐 작업 (인터넷 차단 컨테이너).
 
-- sandbox.dynamic_scan : /shared/{scan_id}/js 의 JS를 Chromium에서 실행해 동적 피처 + 모델 점수 반환
+- sandbox.dynamic_scan : /shared/{scan_id}/page.html(방문 페이지 DOM) 위에서 /shared/{scan_id}/js 의 JS를
+                         Chromium으로 실행하고 폼에 가짜 값을 입력·제출해 동적 피처 + 모델 점수 반환
+                         (학습 데이터 추출 build_from_processed.py와 같은 방식)
 - sandbox.selftest     : 격리 자가진단
 """
 import os
@@ -14,9 +16,23 @@ from common.celery_app import app  # noqa: F401
 
 SHARED = Path("/shared")
 SCAN_ID_RE = re.compile(r"^[0-9a-f-]{36}$")      # Celery 작업 ID(UUID) 형식만 허용
+HTML_NAME = "page.html"                         # collect.py가 쓰는 고정 이름
+MAX_HTML_BYTES = 3 * 1024 * 1024                # collect.py의 page.html 상한과 같음
 
 
-@app.task(name="sandbox.dynamic_scan", time_limit=120, soft_time_limit=100)
+def read_page_html(scan_dir):
+    """page.html → 문자열 (학습 추출과 같게 UTF-8, 깨진 바이트는 대체). 없거나 너무 크면 None (템플릿 사용)."""
+    path = scan_dir / HTML_NAME
+    try:
+        if path.is_file() and path.stat().st_size <= MAX_HTML_BYTES:
+            return path.read_bytes().decode("utf-8", errors="replace")
+    except OSError:
+        pass
+    return None
+
+
+# HTML+폼 입력 실측(CompPhish 9,275페이지): 평균 6.6초, 99.9% 22초, 60초 넘는 페이지 3개(0.03%)
+@app.task(name="sandbox.dynamic_scan", time_limit=75, soft_time_limit=60)
 def dynamic_scan(scan_id):
     # 무거운 import는 작업 안에서 (selftest는 Playwright 없이도 돌도록)
     from playwright.sync_api import sync_playwright
@@ -31,12 +47,13 @@ def dynamic_scan(scan_id):
     paths = list_js(js_dir) if js_dir.is_dir() else []
     if not paths:
         return {"status": "no_js", "js_files": 0}
+    html = read_page_html(SHARED / scan_id)
 
     try:
         with sync_playwright() as p:
             browser = launch_browser(p)
             try:
-                out = analyze_js_files(browser, paths)
+                out = analyze_js_files(browser, paths, html=html, form_interaction=True)
             finally:
                 browser.close()
     except Exception as e:  # noqa: BLE001  (브라우저 실행 실패 등)
@@ -51,6 +68,8 @@ def dynamic_scan(scan_id):
         "js_found": len(paths),
         "load_timeout": out["load_timeout"],
         "exec_time_ms": out["exec_time_ms"],
+        "html_used": html is not None,
+        "interaction": out["interaction"],
         "features": out["features"],
         "destinations": out["network"]["destinations"],
         "model": score({**out["features"], "load_timeout": out["load_timeout"]}),

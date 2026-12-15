@@ -6,7 +6,7 @@ from collect import cleanup_old, collect
 from static_model import score_js_dir
 from url_model import score_url
 
-SANDBOX_WAIT_SEC = 45
+SANDBOX_WAIT_SEC = 80   # sandbox 작업 한도(75초) + 큐 대기 여유. HTML+폼 입력 실측: 평균 6.6초, 99.9% 22초
 
 
 @app.task(name="browser.url_scan", bind=True, time_limit=15, soft_time_limit=12)
