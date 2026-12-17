@@ -1,0 +1,1 @@
+var placeTrackingPixel=function(){var a=document.createElement("img");a.style.cssText="display:none";a.src="https://mpp.vindicosuite.com/conv/v\x3d5;m\x3d1;t\x3d28687;ts\x3d"+Date.now()+";pixel_type\x3dconversion;action\x3dhomepage;campaign\x3d0063s00000GyJCYAA3";document.body.appendChild(a)};placeTrackingPixel();

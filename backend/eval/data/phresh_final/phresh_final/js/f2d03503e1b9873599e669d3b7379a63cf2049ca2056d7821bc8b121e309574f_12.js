@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"caf1b24bfceb902c421d5963afe3396c"},"ajax":{"ajaxurl":"https:\/\/careersourcebfv.com\/wp-admin\/admin-ajax.php","ajax_submission_nonce":"ab3b9aa0d7","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again."}}}},"hmr_dev":"","public_path":"https:\/\/careersourcebfv.com\/wp-content\/plugins\/gravityforms\/assets\/js\/dist\/","config_nonce":"7dbdbf671d"};
+/* ]]> */

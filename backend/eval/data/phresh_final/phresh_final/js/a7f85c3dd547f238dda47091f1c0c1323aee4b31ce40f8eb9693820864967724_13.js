@@ -1,0 +1,1 @@
+window.gtranslateSettings = {"default_language":"en","detect_browser_language":true,"languages":["en","fr","de","it","es","no","pl","ro","sv","pt","hu","nl","da","hr","el","cs"],"wrapper_selector":".gtranslate_wrapper","flag_style":"3d"}

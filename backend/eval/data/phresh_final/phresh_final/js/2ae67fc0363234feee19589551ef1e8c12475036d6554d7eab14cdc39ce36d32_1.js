@@ -1,0 +1,1 @@
+!function(e){window.addEventListener("OnlineShopperReady",function(){e.OnlineShopper.start(function(e,n){var t="OnlineShopperV2GarageUpdate";if(window.CustomEvent)var i=new CustomEvent(t,{detail:{vehicles:e,garage:n}});else(i=document.createEvent("CustomEvent")).initCustomEvent(t,!0,!0,{vehicles:e,garage:n});document.dispatchEvent(i)})})}(window,document);

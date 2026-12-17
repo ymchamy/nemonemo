@@ -1,0 +1,1 @@
+window.EH=window.EH||{};window.EH.initialReduxState=window.EH.initialReduxState||{};window.EH.initialReduxState['device']={"deviceType":"desktop"};

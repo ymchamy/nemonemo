@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var et_pb_sticky_elements = {"et_pb_column_2_tb_body":{"id":"et_pb_column_2_tb_body","selector":".et_pb_column_2_tb_body","position":"top","topOffset":"40%","bottomOffset":"0px","topLimit":"none","bottomLimit":"row","offsetSurrounding":"off","transition":"off","styles":{"positioning":"relative"},"stickyStyles":{"position_origin_r":"top_left","horizontal_offset":"","vertical_offset":""}}};
+/* ]]> */

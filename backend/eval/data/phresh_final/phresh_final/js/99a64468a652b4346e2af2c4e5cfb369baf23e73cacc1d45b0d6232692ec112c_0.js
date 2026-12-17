@@ -1,0 +1,1 @@
+(function(){const f="";if(f){}else{}})();

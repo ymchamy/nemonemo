@@ -1,0 +1,1 @@
+self.__next_f.push([1,"37:[\"$\",\"div\",null,{\"className\":\"hidden h-96 w-full bg-black lg:flex\"}]\n38:[\"$\",\"$L3d\",null,{\"src\":\"https://cdn.corpemf.com/blogs/99263.png\",\"alt\":\"\",\"height\":1920,\"width\":960,\"className\":\"mx-auto w-full max-w-7xl lg:-mt-96 lg:rounded-3xl\"}]\n3f:T6674,"])

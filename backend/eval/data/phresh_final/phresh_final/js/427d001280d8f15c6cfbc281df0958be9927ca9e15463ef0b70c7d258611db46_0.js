@@ -1,0 +1,1 @@
+(function(c){c.add('sv-js');c.remove('sv-no-js');})(document.documentElement.classList)

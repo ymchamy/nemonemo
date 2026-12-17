@@ -1,0 +1,1 @@
+!function () { var e = document.createElement("script"), t = document.getElementsByTagName("script")[0]; e.async = 1, e.src ="https://inlinemanual.com/embed/player.6288d04885cf64bcffa6bd18712ba427.js", e.charset = "UTF-8", t.parentNode.insertBefore(e, t) }();

@@ -1,0 +1,3 @@
+_satellite["_runScript3"](function(event, target, Promise) {
+quarterFired=!1,halfFired=!1,threeQuarterFired=!1,fullFired=!1,window.addEventListener("scroll",(()=>{percent=getScrollPercent(),percent>=25&&percent<50&&(quarterFired||(adobeDataLayer.push({event:"scrollMilestone",scrollDepth:"25%"}),quarterFired=!0)),percent>=50&&percent<75&&(halfFired||(adobeDataLayer.push({event:"scrollMilestone",scrollDepth:"50%"}),halfFired=!0)),percent>=75&&percent<100&&(threeQuarterFired||(adobeDataLayer.push({event:"scrollMilestone",scrollDepth:"75%"}),threeQuarterFired=!0)),100==percent&&(fullFired||(adobeDataLayer.push({event:"scrollMilestone",scrollDepth:"100%"}),fullFired=!0))}));
+});

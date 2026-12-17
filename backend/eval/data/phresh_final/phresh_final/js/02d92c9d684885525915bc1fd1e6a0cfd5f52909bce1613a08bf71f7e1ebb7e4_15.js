@@ -1,0 +1,4 @@
+/* <![CDATA[ */
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"","ajax_url":"https:\/\/scnaonline.org\/wp-admin\/admin-ajax.php","fes_nonce":"3287953eff","fes_thankyou_page_time":"2000","fes_upload_nonce":"55e61bb4cc","current_year":"2025","current_month":"10","datepicker_format":"mm\/dd\/yy&m\/d\/Y"};
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"","ajax_url":"https:\/\/scnaonline.org\/wp-admin\/admin-ajax.php","fes_nonce":"3287953eff","fes_thankyou_page_time":"2000","fes_upload_nonce":"55e61bb4cc","current_year":"2025","current_month":"10","datepicker_format":"mm\/dd\/yy&m\/d\/Y"};
+/* ]]> */

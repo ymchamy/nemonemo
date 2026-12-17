@@ -1,0 +1,1 @@
+window.dataLayer = [{gaClientId: '', pageType: 'moonshot-facilities', pageView: { 'page': ''}, siteType: 'moonshot',}];function gtag(){dataLayer.push(arguments);}

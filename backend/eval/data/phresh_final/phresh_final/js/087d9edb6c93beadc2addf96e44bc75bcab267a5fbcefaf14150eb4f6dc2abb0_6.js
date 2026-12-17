@@ -1,0 +1,1 @@
+var __st={"a":63473975491,"offset":-25200,"reqid":"2e5c81da-cd4a-4939-aee0-1f64bcef7e34-1760917189","pageurl":"www.shipwreckbeads.com\/?srsltid=AfmBOooPTLV_inqc9wo57fc19HrsSKO05kgxwnls30S3mhjbP42Eywqc","u":"b8c0178eed85","p":"home"};

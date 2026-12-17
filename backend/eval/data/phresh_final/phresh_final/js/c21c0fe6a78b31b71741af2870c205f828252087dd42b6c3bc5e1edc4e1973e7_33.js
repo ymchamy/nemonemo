@@ -1,0 +1,1 @@
+var vars = {"ajaxurl":"https:\/\/lawyerist.com\/wp-admin\/admin-ajax.php"};

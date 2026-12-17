@@ -1,0 +1,1 @@
+var ajax_url = "https://www.astound.com/wp-admin/admin-ajax.php";

@@ -1,0 +1,1 @@
+(function(a){"function"===typeof TTDUniversalPixelApi&&(a=new TTDUniversalPixelApi,a.init("t7b794i",["rofc98h"],"https://insight.adsrvr.org/track/up","ttdUniversalPixelTagd8dd925c3a7d448b9e0adbf384de507e"))})(this);

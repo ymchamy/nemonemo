@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var wphbGlobal = {"ajaxurl":"https:\/\/qdromasters.com\/v2\/wp-admin\/admin-ajax.php","commentForm":"","preloadComment":""};;;var wpilFrontend = {"ajaxUrl":"\/v2\/wp-admin\/admin-ajax.php","postId":"13","postType":"post","openInternalInNewTab":"0","openExternalInNewTab":"0","disableClicks":"0","openLinksWithJS":"0","trackAllElementClicks":"0","clicksI18n":{"imageNoText":"Image in link: No Text","imageText":"Image Title: ","noText":"No Anchor Text Found"}};
+/* ]]> */

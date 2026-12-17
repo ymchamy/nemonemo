@@ -1,0 +1,1 @@
+(function(a,e,f,g,b,c,d){a[b]=a[b]||function(){(a[b].q=a[b].q||[]).push(arguments)};c=e.createElement(f);c.async=1;c.src=g;d=e.getElementsByTagName(f)[0];d.parentNode.insertBefore(c,d)})(window,document,"script","https://cdn.opecloud.com/ope-mediaconsortium.js","ope");ope("mediaconsortium","init","implied");

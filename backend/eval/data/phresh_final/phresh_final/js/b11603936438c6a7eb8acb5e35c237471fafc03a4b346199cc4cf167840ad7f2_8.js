@@ -1,0 +1,1 @@
+var __st={"a":2018228,"offset":39600,"reqid":"c7342e91-62d4-495c-bff4-c0066effc9ec-1760885355","pageurl":"www.fatshackvintage.com.au\/pages\/how-to-choose-the-right-spotlights","s":"pages-63214616730","u":"bfb275522830","p":"page","rtyp":"page","rid":63214616730};

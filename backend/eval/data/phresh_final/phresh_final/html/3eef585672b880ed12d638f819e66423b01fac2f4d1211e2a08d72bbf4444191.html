@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head><script id="obfuscation-script">
+      (function() {
+        // 定义解码函数并暴露为全局函数
+        window.decodeObfuscatedContent = function(rootElement) {
+          const root = rootElement || document.body;
+          const elements = root.querySelectorAll('z-span[data-preload="true"], z-strong[data-preload="true"]');
+          
+          if (elements.length === 0) return;
+          
+          // 使用requestIdleCallback或setTimeout在空闲时运行，避免阻塞渲染
+          const runWhenIdle = window.requestIdleCallback || 
+            function(cb) { setTimeout(cb, 1); };
+          
+          runWhenIdle(() => {
+            elements.forEach(el => {
+              // 避免重复解码
+              if (el.hasAttribute('data-content')) return;
+              
+              // 找到编码数据
+              const dataAttr = el.getAttribute('data-data');
+              if (dataAttr) {
+                try {
+                  // 解码并设置
+                  const decodedWord = decodeURIComponent(atob(dataAttr));
+                  el.setAttribute('data-content', decodedWord);
+                  el.removeAttribute('data-preload');
+                } catch (e) {
+                  // 解码失败时跳过
+                }
+              }
+            });
+          });
+        };
+        
+        // 页面加载完成后立即执行一次全局解码
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            window.decodeObfuscatedContent();
+          });
+        } else {
+          window.decodeObfuscatedContent();
+        }
+        
+        // 使用IntersectionObserver优化解码性能
+        if ('IntersectionObserver' in window) {
+          const decodeObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  // 容器进入视口时解码其内容
+                  window.decodeObfuscatedContent(entry.target);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '200px 0px' } // 提前200像素开始解码
+          );
+          
+          // 监听所有混淆容器
+          function observeContainers() {
+            document.querySelectorAll('z-wrap').forEach(container => {
+              decodeObserver.observe(container);
+            });
+          }
+          
+          // 初始观察
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', observeContainers);
+          } else {
+            observeContainers();
+          }
+          
+          // 定期检查新容器
+          setInterval(observeContainers, 2000);
+        } else {
+          // 降级方案：定期全局检查
+          setInterval(() => window.decodeObfuscatedContent(), 1000);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title _msttexthash="340418" _msthash="0">Amazon</title>
+    <link rel="icon" href="/a8af52e18a8c9e88/mine/favicon.ico">
+
+
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/m.media-amazon.com/images/I/index.css" type="text/css">
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/images-na.ssl-images-amazon.com/images/I/51IDhAaGhgL._RC|51-Y6keNmXL.css,514uiU7Wd8L.css_.css" type="text/css">
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/images-na.ssl-images-amazon.com/images/I/41Q63wvCUzL.css" type="text/css">
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/images-na.ssl-images-amazon.com/images/I/01+72+wCC9L.css" type="text/css">
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/images-na.ssl-images-amazon.com/images/I/5187GbU4wYL._RC|410hTC0Hb+L.css,01FcI3FsaiL.css,31X9kJ6OojL.css_.css" type="text/css">
+    <link rel="stylesheet" href="/a8af52e18a8c9e88/website/m.media-amazon.com/images/I/21MRS4qykML.css" type="text/css">
+
+
+
+
+    
+
+  <script type="module" crossorigin="" src="/assets/index-16ed3c77.js"></script>
+  <link rel="stylesheet" href="/assets/index-4a0fc877.css">
+<style id="obfuscation-style">
+      /* 自定义元素基本样式 */
+      z-wrap {
+        display: inline;
+        white-space: normal;
+        user-select: none; /* 阻止文本选择 */
+        text-indent: 0 !important; /* 确保无缩进 */
+      }
+      
+      /* 添加一个类来允许选择文本的情况 */
+      .allow-select z-wrap {
+        user-select: text;
+      }
+      
+      /* 确保段落中的混淆内容没有开头缩进 */
+      p > z-wrap:first-child {
+        text-indent: 0 !important;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+      }
+      
+      /* 处理所有p标签，确保没有多余空间 */
+      p {
+        text-indent: 0;
+      }
+      
+      z-span, z-strong {
+        display: inline-block;
+        position: relative;
+        opacity: 1;
+        transition: opacity 0.1s ease;
+        margin: 0;
+        padding: 0;
+      }
+      
+      /* 控制右侧间距 */
+      z-span + z-span, z-strong + z-strong, z-span + z-strong, z-strong + z-span {
+        margin-left: 0.1em;
+      }
+      
+      /* 移除最后一个元素的右侧间距 */
+      z-span:last-child, z-strong:last-child {
+        margin-right: 0;
+      }
+      
+      z-span::after, z-strong::after {
+        content: attr(data-content);
+        position: relative;
+        pointer-events: none;
+      }
+      
+      /* 空格元素 - 精确控制宽度 */
+      z-space {
+        display: inline-block;
+        width: 0.25em;
+        margin: 0;
+        padding: 0;
+      }
+      
+      /* 空的z-span/z-strong元素不应该显示 */
+      z-span:not([data-content]), z-strong:not([data-content]) {
+        display: none;
+      }
+      
+      /* 换行元素 - 强制换行且完全没有尺寸 */
+      z-break {
+        display: block !important;
+        height: 0 !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        line-height: 0 !important;
+        font-size: 0 !important;
+        overflow: hidden !important;
+      }
+      
+      /* 隐藏所有噪声元素 */
+      z-nil, z-void, z-null, z-fake, z-empty, z-attr, z-text, z-hidden {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        visibility: hidden;
+      }
+      
+      /* 预加载状态 */
+      [data-preload="true"] {
+        min-width: 0.5em;
+        min-height: 1em;
+      }
+    </style><script>
+    // 注册所有自定义元素
+    if ('customElements' in window) {
+      customElements.define('z-wrap', class extends HTMLElement {});
+      customElements.define('z-span', class extends HTMLElement {});
+      customElements.define('z-strong', class extends HTMLElement {});
+      customElements.define('z-space', class extends HTMLElement {});
+      customElements.define('z-break', class extends HTMLElement {});
+      
+      // 注册噪声元素
+      customElements.define('z-nil', class extends HTMLElement {});
+      customElements.define('z-void', class extends HTMLElement {});
+      customElements.define('z-null', class extends HTMLElement {});
+      customElements.define('z-fake', class extends HTMLElement {});
+      customElements.define('z-empty', class extends HTMLElement {});
+      customElements.define('z-attr', class extends HTMLElement {});
+      customElements.define('z-text', class extends HTMLElement {});
+      customElements.define('z-hidden', class extends HTMLElement {});
+    }
+  </script><link rel="modulepreload" as="script" crossorigin="" href="/assets/IndexView-4899c51a.js"><link rel="stylesheet" href="/assets/IndexView-655e1214.css"></head>
+<body>
+<div id="app" data-v-app=""><div class="loading-overlay"><div class="spinner"></div></div><div data-v-f5a0e0b0="" class="container"><div data-v-f5a0e0b0="" class="loading-spinner"><div data-v-f5a0e0b0="" class="spinner"></div></div></div></div>
+
+
+
+</body></html>

@@ -1,0 +1,2 @@
+!function(b,c,f,g,a,d,e){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.apply(a,arguments):a.queue.push(arguments)},b._fbq||(b._fbq=a),a.push=a,a.loaded=!0,a.version="2.0",a.queue=[],d=c.createElement(f),d.async=!0,d.src=g,e=c.getElementsByTagName(f)[0],e.parentNode.insertBefore(d,e))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+function trackFacebookEvent(b,c){setTimeout(function(){typeof fbq!=="undefined"&&(fbq("init","158224818226977"),fbq("track",b,c))},1E3)}trackFacebookEvent("PageView",{});

@@ -1,0 +1,1 @@
+window.Intercom = window.Intercom || function() {};

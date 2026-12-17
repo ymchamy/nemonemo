@@ -1,0 +1,3 @@
+sha256,label,bucket,url,host,reg_domain,html_file
+ptsmall,benign,benign_other,https://small.example.com/,small.example.com,example.com,
+ptbroken,benign,benign_other,https://broken.example.com/,broken.example.com,example.com,

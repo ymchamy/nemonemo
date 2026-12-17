@@ -1,0 +1,1 @@
+AppRegistry.registerApp({applicationId:'fontAwesomeFree|6.1.3',htmlElementId:'svid12_1760fa2c18f37a5f77610b31',route:'/',portletId:'12.1760fa2c18f37a5f77610b31',locale:'sv',defaultLocale:'en',webAppId:'fontAwesomeFree',webAppVersion:'6.1.3',webAppAopId:'360.6c20b2211900c4726b24f1b8',webAppImportTime:'1719405403970',requiredLibs:{},childComponentStateExtractionStrategy:'BY_ID'});

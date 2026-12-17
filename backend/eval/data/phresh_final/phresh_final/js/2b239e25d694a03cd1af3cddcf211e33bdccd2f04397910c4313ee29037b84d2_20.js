@@ -1,0 +1,1 @@
+self.__next_f.push([1,":HL[\"/_next/static/media/e4af272ccee01ff0-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/css/2e43e073deaccbf5.css\",\"style\"]\n:HL[\"/_next/static/css/d4d00b455bd5a8e0.css\",\"style\"]\n:HL[\"/_next/static/css/9fa4654becf0d4ce.css\",\"style\"]\n"])

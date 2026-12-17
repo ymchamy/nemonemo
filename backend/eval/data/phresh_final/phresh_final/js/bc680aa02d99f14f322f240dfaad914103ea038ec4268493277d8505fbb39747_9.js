@@ -1,0 +1,1 @@
+freestar.config.enabled_slots.push({ placementName: "officeholidays_leaderboard_atf", slotId: "officeholidays_leaderboard_atf_2" });

@@ -1,0 +1,1 @@
+window.__webpack_public_path__ = "https://cdn11.bigcommerce.com/s-31430/stencil/d5fe2ae0-97bc-013a-e134-7e06f6727a40/e/e7891ea0-97bd-013a-5ca6-3292c9497550/dist/";

@@ -1,0 +1,1 @@
+var f12_cf7_captcha_elementor = {"ajaxurl":"https:\/\/lionsclubs.co\/MembersNews\/wp-admin\/admin-ajax.php"};

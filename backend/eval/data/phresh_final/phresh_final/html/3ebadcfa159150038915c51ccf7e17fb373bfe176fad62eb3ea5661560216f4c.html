@@ -1,0 +1,946 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="it-it" lang="it-it" dir="ltr" slick-uniqueid="3"><head>
+	 			  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="">
+  <meta name="og:url" content="http://www.commercialisti.imperia.it/index.php">
+  <meta name="og:type" content="website">
+  <meta name="twitter:title" content="Eventi in e-learning">
+  <meta name="apple-mobile-web-app-title" content="Eventi in e-learning">
+  <meta name="og:title" content="Eventi in e-learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:domain" content="www.commercialisti.imperia.it">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="">
+  <meta name="generator" content="ARMONIA 2.0 - Webloom S.r.l.">
+  <title>Ordine dei Dottori Commercialisti e degli Esperti Contabili di Imperia - Eventi in e-learning</title>
+  <link href="/favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <link href="/favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="/favicon-96x96.png" rel="icon" type="image/png" sizes="96x96">
+  <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+  <link rel="stylesheet" href="https://www.commercialisti.imperia.it/media/swiper/css/swiper-bundle.min.css" type="text/css" media="screen">
+  <link rel="stylesheet" href="/media/mod_wbmimgcicla/css/wbmimgcicla.css" type="text/css" media="screen">
+  <script src="https://www.commercialisti.imperia.it//media/system/js/mootools/mootools-core.js?v=1611249633" type="text/javascript"></script>
+  <script src="https://www.commercialisti.imperia.it//media/system/js/mootools/mootools-more.js?v=1611249634" type="text/javascript"></script>
+  <script src="https://www.commercialisti.imperia.it//media/widget_modal/simple-modal.js?v=1488465669" type="text/javascript"></script>
+  <script src="https://www.commercialisti.imperia.it//media/mod_googlecalendar/js/wbmcalendar.js?v=1488465669" type="text/javascript"></script>
+  <script src="https://www.commercialisti.imperia.it/media/swiper/js/swiper-bundle.min.js" type="text/javascript"></script>
+  <script src="/media/mod_wbmimgcicla/js/wbmimgcicla.js" type="text/javascript"></script>
+  <script src="https://www.commercialisti.imperia.it//media/system/js/armonia-base.js?v=1687182286" type="text/javascript"></script>
+  <script type="text/javascript">
+        
+        window.addEvent('domready', function(){
+
+            var WBMcorsiext = WBMcorsiext || {};
+            WBMcorsiext.apricorso = function (mypage, w, h) {
+               var scroll = 'yes';
+                var winl = (screen.width - w) / 2;
+                var wint = (screen.height - h) / 2;
+                winprops = 'height='+h+',width='+w+',top='+wint+',left='+winl+',scrollbars='+scroll;
+                win = window.open(mypage, '', winprops)
+                if (parseInt(navigator.appVersion) >= 4) { win.window.focus(); }
+            };
+                if ( typeOf($('catalogo')) == 'element' )
+                {
+                    WBMcorsiext.aprilink = $('catalogo').getElements('a.corsoext');
+                    WBMcorsiext.popup = function (e)
+                    {
+                        e.preventDefault();
+                        var temp = this.getProperty('href');
+                        WBMcorsiext.apricorso(temp, 975, 550);
+                    };
+                    for (var i = 0, l = WBMcorsiext.aprilink.length; i < l; i++)
+                    {
+                        WBMcorsiext.aprilink[i].addEvent('click', WBMcorsiext.popup);
+                    }
+                }
+        });                function inviaform(id_evento,id_calendario,multi,pagamento,tipo)
+                {
+                    var mess = "";
+                    if (tipo == 'E' && 0 === 1)
+                    {
+                        mess="";
+                    }
+                    else if (!pagamento)
+                    {
+                        mess="Confermi l\'iscrizione al corso?";
+                        if (multi) mess="ATTENZIONE! se confermi, verrai iscritto a tutte le date previste dal calendario del corso.";
+                    }
+                    else
+                    {
+                        mess="";
+                        if (multi) mess="";
+                    }
+                    if (!confirm(mess)) return;
+                    document.getElementById('input_idevento').value = id_evento;
+                    document.getElementById('input_idcalendario').value = id_calendario;
+                    document.getElementById('gestIscrizione').submit();
+                };
+
+                function aprilinkext(linkext,multiext)
+                {
+                    var messext="";
+                    if (multiext) messext="";
+                    if (!confirm(messext))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        var w = 800;
+                        var h = 500;
+                        var scroll = 'yes';
+                        var winl = (screen.width - w) / 2;
+                        var wint = (screen.height - h) / 2;
+                        winprops = 'height='+h+',width='+w+',top='+wint+',left='+winl+',scrollbars='+scroll+',resizable'
+                        win = window.open(linkext, 'IsiFormazione', winprops)
+                        if (parseInt(navigator.appVersion) >= 4) { win.window.focus(); }
+                    }
+                };
+    
+	
+		window.addEvent('domready', function()
+		{
+		if($('ricerca_avvia_mod') != null){
+		$('ricerca_avvia_mod').addEvent('click', function() { document.cercaAlboMod.submit(); });
+	}
+	})
+	
+window.addEvent('domready', function(){
+        
+    var nomeLocale = 'rssfeed_contenitore_37';
+    var wbm = {};
+    var stato = 'toBottom';
+    wbm.ritorna = function() {
+        if (stato == 'toBottom') this.toTop();
+            else this.toBottom();
+	};
+    wbm.esegui = function( quale ) {
+        wbm.rss_scroll = undefined;
+	wbm.rss_scroll = new Fx.Scroll($(quale),{
+            duration: 15000,
+            transition: 'linear',
+            wheelStops: true,
+            onComplete: function() {
+                wbm.esegui( quale );
+            }
+	});
+	if (stato == 'toBottom') {
+            wbm.rss_scroll.setOptions({duration: 50000});
+            stato = 'toTop';
+            wbm.ritorna.delay(2500, wbm.rss_scroll);
+	}
+	else if (stato == 'toTop') {
+            wbm.rss_scroll.setOptions({duration: 300});
+            stato = 'toBottom';
+            wbm.ritorna.delay(2500, wbm.rss_scroll);
+	}
+    }
+    var checkMod = $(nomeLocale);
+    if( checkMod !== null )
+    {
+        checkMod.addEvent('mouseenter',function(event) {
+            event.stop();
+            wbm.rss_scroll.pause();
+        });
+        checkMod.addEvent('mouseleave',function(event) {
+            event.stop();
+            wbm.rss_scroll.resume();
+        });
+        wbm.esegui(nomeLocale);
+    }
+});
+        document.addEventListener('DOMContentLoaded',function() {
+            WBM.wbmimgcicla.initSwiper('#wbmimgcicla-23', {"altezza":350,"larghezza":1170,"imageFit":"cover","imageAlign":"center","timeout":4000,"speed":1000,"autoPlay":true,"slidesPerView":1,"spaceBetween":0,"loop":true,"effect":"fade","direction":"horizontal","pauseOnMouseEnter":false,"pagination":false,"paginationType":"bullets","paginationPosition":"normal","paginationClickable":false,"navigation":false,"navigationHover":false,"navigationSize":30,"navigationPosition":"inside","allowTouchMove":false,"idSelector":"wbmimgcicla-23","textType":"caption","ridAltezza":true,"templateName":"slide","textModeType":"textarea","imagePosition":"background","seText":true,"textParams":[],"text":[]});
+        });
+window.addEvent('domready', function(){
+	var orologio = new WBM.orologio('arm-orario','arm-data');
+                var mobNomeTagClasse = 'button.'+'navbar-toggle';
+        var mobPulsMenuToggle = $$(mobNomeTagClasse);
+	var mobPulsFx = null;
+        var mobDivTarget = null;
+	if (mobPulsMenuToggle.length == 1)
+        {
+            mobPulsMenuToggle = mobPulsMenuToggle[0];
+            if (mobPulsMenuToggle.getStyle('display') == 'none')
+            {
+            }
+            else
+            {
+                mobIdentif = mobPulsMenuToggle.get('wbm-target');
+                mobDivTarget = $$('[class*="'+mobIdentif+'"]');
+                if (mobDivTarget.length == 1)
+                {
+                    mobDivTarget = mobDivTarget[0];
+                    mobPulsFx = new Fx.Slide(mobDivTarget, {
+                        duration: 500,
+                        transition: Fx.Transitions.Pow.easeOut
+                    });
+                    mobPulsFx.hide();
+                }
+            }
+	}
+	if (mobPulsFx != null)
+	{
+            mobPulsMenuToggle.addEvent('click',function(evento) {
+                mobPulsFx.toggle();
+            });
+	}
+        
+});
+	
+        window.addEvent('domready', function() {
+            if($('arm-searchlink') != null) {
+                if( typeof $('arm-searchlink').addEvent == 'function' ) {
+                    $('arm-searchlink').addEvent('click', function() { document.armsearch.submit(); });
+                }
+            }
+        });
+	
+        
+        function accettaCookie()
+        {
+            var aj = new Request.JSON(
+            {
+                url: 'index.php',
+                method: 'POST',
+                data: {
+                    accettoicookie: true
+                    }
+
+            });
+            aj.send();
+            $('arm-box-accettacookie').destroy();
+        }
+        
+  </script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/general.css" type="text/css">
+		<link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/bootstrap.css" media="screen">
+   	<link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/template.css?v1663672054" media="screen, projection">
+   	<link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/print.css" type="text/css" media="print">
+        <!--[if IE]>
+        <link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/ie.css" type="text/css"  media="screen, projection" />
+        <![endif]-->
+        <!--[if lte IE 9]>
+    <link rel="stylesheet" href="https://www.commercialisti.imperia.it/templates/pubblico/css/ie9.css" type="text/css"  media="screen, projection" />
+    <![endif]-->
+        <script type="text/javascript">
+            function dimWrap()
+            {
+                document.getElementById("arm-globale").style.minHeight = document.getElementById("arm-coldestra").clientHeight + 165 + 'px';
+            }
+				
+        </script>
+		<script language="javascript" src="https://www.commercialisti.imperia.it/templates/pubblico/js/wbm.functions.js">
+		</script>
+    </head>
+    <body>
+        <div id="arm-globale">
+            <div id="banner">
+                <div id="arm-box-accettacookie" class="bannercookie">
+    <img class="chiudi-banner" alt="chiudi" src="/media/media/images/close.png" onclick="accettaCookie()">
+    Questo sito fa uso di cookie per migliorare l’esperienza di navigazione degli utenti e per raccogliere informazioni sull’utilizzo del sito stesso. Può conoscere i dettagli consultando la nostra privacy policy. Proseguendo nella navigazione si accetta l’uso dei cookie; in caso contrario è possibile abbandonare il sito.    <p>
+                    <span class="info-cookie">Se vuoi saperne di più leggi <a href="/index.php?option=com_content&amp;view=article&amp;id=2">l'informativa sui Cookie</a>.</span>
+                    <span class="accetta-cookie"> <button onclick="accettaCookie()" title="Accetta e chiudi il banner">Accetto</button></span>
+    </p>
+</div>
+            </div>
+                <div id="arm-int-top">
+					<div class="container bianco riga-rossa">
+						<div class="riga-datario col-sm-12">
+                                                    <p class="arm-datario"><span id="arm-data">Venerdì 26 Settembre 2025</span> - <span id="arm-orario">18:34</span></p>
+						</div>
+                                                <div id="arm-area_sx_top" class="col-sm-6">
+							<a href="https://www.commercialisti.imperia.it/"><img id="arm-logo" class="img-responsive visible-lg visible-md visible-sm" src="https://www.commercialisti.imperia.it/templates/pubblico/img/logo-odcec-imperia.svg" width="470" alt="Ordine dei Dottori Commercialisti e degli Esperti Contabili di Imperia"><img id="arm-logo_sm" class="img-responsive hidden-lg hidden-md hidden-sm" src="https://www.commercialisti.imperia.it/templates/pubblico/img/logo-odcec-imperia.svg" width="100%" alt="Ordine dei Dottori Commercialisti e degli Esperti Contabili di Imperia"></a>
+						</div> <!-- FINE DIV AREA_SX -->
+                                                <div class="fascia-top col-sm-6">                                                      
+                                                    		<div class="arm-modulo arm-search">
+						<span class="arm-titolo"></span>
+<form action="index.php" method="post" name="armsearch">
+    <div class="search arm-search">
+        <div id="arm-cerca"><input name="searchword" id="mod_search_searchword" value="" required="" autocomplete="off" maxlength=" 20" title="CERCA" class="inputbox arm-search" type="search" size="20" onblur="if(this.value=='') this.value='cerca nel sito';" onfocus="if(this.value=='cerca nel sito') this.value='';"><a id="arm-searchlink" href="#" class="button arm-search">CERCA</a></div>    </div>
+    <input type="hidden" name="task" value="search">
+    <input type="hidden" name="option" value="com_search">
+    <input type="hidden" name="Itemid" value="2">
+</form>
+		</div>
+	
+                                                    		<div class="arm-modulo social-button">
+						<p><a href="https://www.facebook.com/odcecimperia/" target="_blank"><img src="/files/icone/icon-fb.png" alt="Facebook" width="28"></a></p>		</div>
+	
+                                                    
+                                                </div>	
+						<div id="arm-area_dx_top" class="col-sm-12">
+                                                    <div id="arm-area_nav-dx" class="col-sm-8 col-md-9">
+								<nav class="navbar navbar-default">
+									<div class="navbar-header">
+										<button data-target="navbar-responsive-collapse" data-toggle="collapse" wbm-target="navbar-collapse" class="navbar-toggle" type="button">
+											<span class="icon-bar"></span>
+											<span class="icon-bar"></span>
+											<span class="icon-bar"></span>
+										</button>
+									</div>
+									<div class="navbar-collapse">
+												<div class="arm-modulo-menu">
+						<div class="arm-menu arm-menulivello_0">	<ul id="menulist_root" class="mainlevel"><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=blog&amp;id=8&amp;Itemid=13" class="mainlevel" id="menulink_1"><span class="expanded">Ordine</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_1"><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=pulsanti&amp;id=8&amp;Itemid=34" class="sublevel" id="menulink_1_1"><span class="expanded">Organi</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_1_1"><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=227&amp;Itemid=37" class="sublevel" id="menulink_1_1_1">Consiglio dell’Ordine</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=94&amp;Itemid=38" class="sublevel" id="menulink_1_1_2">Collegio dei Revisori</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=108&amp;Itemid=39" class="sublevel" id="menulink_1_1_3">Consiglio di Disciplina</a>
+</li><li class="arm-ultima_2">
+<a href="/index.php?option=com_content&amp;view=article&amp;id=245&amp;Itemid=69" class="sublevel" id="menulink_1_1_4">Comitato Pari Opportunità</a>
+</li></ul>
+</li><li class="arm-ultima_1">
+<a href="/index.php?option=com_content&amp;view=category&amp;layout=pulsanti&amp;id=59&amp;Itemid=35" class="sublevel" id="menulink_1_2"><span class="expanded">Commissioni e Delegati</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_1_2"><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=116&amp;Itemid=55" class="sublevel" id="menulink_1_2_1">Commissioni e Delegati</a>
+</li><li class="arm-ultima_2">
+<a href="/index.php?option=com_content&amp;view=article&amp;id=117&amp;Itemid=56" class="sublevel" id="menulink_1_2_2">Delegati alle Casse di Previdenza</a>
+</li></ul>
+</li></ul>
+</li><li>
+<a href="/index.php?option=com_wbmalbo&amp;view=iscritti&amp;Itemid=15" class="mainlevel" id="menulink_2"><span class="expanded">Funzioni</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_2"><li>
+<a href="/index.php?option=com_wbmalbo&amp;view=iscritti&amp;Itemid=15" class="sublevel" id="menulink_2_1"><span class="expanded">Albo</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_2_1"><li>
+<a href="/index.php?option=com_wbmalbo&amp;view=iscritti&amp;Itemid=15" class="sublevel" id="menulink_2_1_1">Ricerca iscritti</a>
+</li><li>
+<a href="/index.php?option=com_wbmalbo&amp;view=orga&amp;layout=ogsa&amp;Itemid=17" class="sublevel" id="menulink_2_1_2">Ricerca Studi Associati</a>
+</li><li class="arm-ultima_2">
+<a href="/index.php?option=com_wbmalbo&amp;view=orga&amp;layout=ogstp&amp;Itemid=18" class="sublevel" id="menulink_2_1_3">Ricerca STP</a>
+</li></ul>
+</li><li>
+<a href="/index.php?option=com_eventi&amp;view=catalogo&amp;Itemid=19" class="sublevel" id="menulink_2_2"><span class="expanded">Formazione</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_2_2"><li>
+<a href="/index.php?option=com_eventi&amp;view=catalogo&amp;Itemid=19" class="sublevel" id="menulink_2_2_1">Eventi in aula</a>
+</li><li class="arm-ultima_2">
+<a href="/index.php?option=com_eventi&amp;view=elearning&amp;Itemid=21" class="sublevel" id="menulink_2_2_2">Eventi e-learning</a>
+</li></ul>
+</li><li class="arm-ultima_1">
+<a href="/index.php?option=com_content&amp;view=article&amp;id=213&amp;Itemid=68" class="sublevel" id="menulink_2_3">Elenco degli Esperti crisi d'impresa</a>
+</li></ul>
+</li><li>
+<a href="/index.php?option=com_wbmbacheca&amp;view=bacheca&amp;Itemid=23" class="mainlevel" id="menulink_3"><span class="expanded">Servizi</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_3"><li>
+<a href="/index.php?option=com_wbmbacheca&amp;view=bacheca&amp;Itemid=23" class="sublevel" id="menulink_3_1">Bacheca</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=blog&amp;id=18&amp;Itemid=24" class="sublevel" id="menulink_3_2">Convezioni</a>
+</li><li class="arm-ultima_1">
+<a href="/index.php?option=com_content&amp;view=article&amp;id=120&amp;Itemid=36" class="sublevel" id="menulink_3_3">O.C.C. – Sovraindebitamento</a>
+</li></ul>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=oneblog&amp;id=13&amp;Itemid=25" class="mainlevel" id="menulink_4"><span class="expanded">Documenti</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_4"><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=oneblog&amp;id=13&amp;Itemid=25" class="sublevel" id="menulink_4_1">Normative e Regolamenti</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=oneblog&amp;id=14&amp;Itemid=27" class="sublevel" id="menulink_4_2">Modulistica</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=112&amp;Itemid=57" class="sublevel" id="menulink_4_3">Antiriciclaggio</a>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=126&amp;Itemid=54" class="sublevel" id="menulink_4_4">Comunicazione Trasparenza</a>
+</li><li class="arm-ultima_1">
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=pulsanti&amp;id=6&amp;Itemid=28" class="sublevel" id="menulink_4_5">Amministrazione Trasparente</a>
+</li></ul>
+</li><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=blog&amp;id=15&amp;Itemid=30" class="mainlevel" id="menulink_5"><span class="expanded">Comunicazione</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_5"><li>
+<a href="/index.php?option=com_content&amp;view=section&amp;layout=blog&amp;id=15&amp;Itemid=30" class="sublevel" id="menulink_5_1">Notizie</a>
+</li><li class="arm-ultima_1">
+<a href="https://www.commercialisti.it/" target="_blank" class="sublevel" id="menulink_5_2"><span class="expanded">CNDCEC - Consiglio Nazionale</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_5_2"><li>
+<a href="https://www.commercialisti.it/archivio-documenti-cndcec" target="_blank" class="sublevel" id="menulink_5_2_1">Comunicati stampa</a>
+</li><li>
+<a href="https://www.commercialisti.it/informative" target="_blank" class="sublevel" id="menulink_5_2_2">Informative</a>
+</li><li>
+<a href="https://www.commercialisti.it/documenti-studi-e-ricerche" target="_blank" class="sublevel" id="menulink_5_2_3">Documenti, Studi e Ricerche</a>
+</li><li>
+<a href="https://www.commercialisti.it/pronto-ordini" target="_blank" class="sublevel" id="menulink_5_2_4">Pronto Ordini</a>
+</li><li class="arm-ultima_2">
+<a href="http://press-magazine.it/" target="_blank" class="sublevel" id="menulink_5_2_5">PRESS - rivista CNDCEC</a>
+</li></ul>
+</li></ul>
+</li><li class="arm-ultima_0">
+<a href="/index.php?option=com_content&amp;view=article&amp;id=26&amp;Itemid=31" class="mainlevel" id="menulink_6"><span class="expanded">Contatti</span></a>
+<img class="solo-mobile" alt="apri-menu" src="/templates/pubblico/img/freccia-menu-mobile.png"><ul id="menulist_6"><li>
+<a href="/index.php?option=com_content&amp;view=article&amp;id=26&amp;Itemid=31" class="sublevel" id="menulink_6_1">Uffici</a>
+</li><li class="arm-ultima_1">
+<a href="/index.php?option=com_content&amp;view=category&amp;layout=pulsanti&amp;id=10&amp;Itemid=33" class="sublevel" id="menulink_6_2">Siti utili</a>
+</li></ul>
+</li></ul> </div>		</div>
+	
+									</div>
+								</nav>
+							</div>
+							<div class="col-sm-4 col-md-3 login">
+                                                            
+                                                            		<div class="arm-modulo_login spid">
+						        <div class="arm-login">
+                        <h3 id="arm-h-link"><a href="/index.php?option=com_autenticazione">Area Riservata</a></h3>
+                    </div>
+        		</div>
+	
+                                                            										
+                                                        </div>	
+						</div>
+                                                
+					</div>
+				</div>
+				<section class="galleria-foto">
+					<div class="container riga-rossa">
+						<div id="arm-int-bot" class="row">          		 
+							<div id="arm-area_dx_bot" class="col-sm-12">
+										<div class="arm-modulo foto-home">
+						<div id="wbmimgcicla-23" class="wbmimgcicla swiper-container wbmimgcicla-height-fit swiper-container-fade swiper-container-initialized swiper-container-horizontal swiper-container-pointer-events" style="max-height: 350px; width: 1170px;">
+    <!-- Additional required wrapper -->
+    <div class="carousel-inner swiper-wrapper " style="transition-duration: 0ms;" id="swiper-wrapper-e49d9711fc3af415" aria-live="off"><div class="swiper-slide swiper-slide-duplicate swiper-slide-prev" data-swiper-slide-index="18" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(0px, 0px, 0px);" role="group" aria-label="19 / 19">
+                                    <img data-src="/files/fotohome/Arma di Taggia.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+        <!-- Slides -->
+                    <div class="swiper-slide swiper-slide-active" data-swiper-slide-index="0" style="width: 1170px; transition-duration: 0ms; opacity: 1; transform: translate3d(-1170px, 0px, 0px);" role="group" aria-label="1 / 19">
+                                    <img class="wbmimgcicla-img swiper-lazy swiper-lazy-loaded" alt="Photo gallery" src="/files/fotohome/Andagna.jpg">                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide swiper-slide-next" data-swiper-slide-index="1" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-2340px, 0px, 0px);" role="group" aria-label="2 / 19">
+                                    <img data-src="/files/fotohome/Sanremo Chiesa Russa.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="2" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-3510px, 0px, 0px);" role="group" aria-label="3 / 19">
+                                    <img data-src="/files/fotohome/Ventimiglia.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="3" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-4680px, 0px, 0px);" role="group" aria-label="4 / 19">
+                                    <img data-src="/files/fotohome/Dolceacqua.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="4" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-5850px, 0px, 0px);" role="group" aria-label="5 / 19">
+                                    <img data-src="/files/fotohome/Imperia.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="5" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-7020px, 0px, 0px);" role="group" aria-label="6 / 19">
+                                    <img data-src="/files/fotohome/Sanremo Imperatrice.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="6" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-8190px, 0px, 0px);" role="group" aria-label="7 / 19">
+                                    <img data-src="/files/fotohome/Apricale.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="7" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-9360px, 0px, 0px);" role="group" aria-label="8 / 19">
+                                    <img data-src="/files/fotohome/Realdo.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="8" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-10530px, 0px, 0px);" role="group" aria-label="9 / 19">
+                                    <img data-src="/files/fotohome/Arma di Taggia -Chiarotti.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="9" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-11700px, 0px, 0px);" role="group" aria-label="10 / 19">
+                                    <img data-src="/files/fotohome/Imperia Villa Grock.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="10" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-12870px, 0px, 0px);" role="group" aria-label="11 / 19">
+                                    <img data-src="/files/fotohome/Sanremo Casin.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="11" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-14040px, 0px, 0px);" role="group" aria-label="12 / 19">
+                                    <img data-src="/files/fotohome/Diano Marina.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="12" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-15210px, 0px, 0px);" role="group" aria-label="13 / 19">
+                                    <img data-src="/files/fotohome/Porto Maurizio.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="13" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-16380px, 0px, 0px);" role="group" aria-label="14 / 19">
+                                    <img data-src="/files/fotohome/Triora.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="14" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-17550px, 0px, 0px);" role="group" aria-label="15 / 19">
+                                    <img data-src="/files/fotohome/Arma-Bussana notturna.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="15" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-18720px, 0px, 0px);" role="group" aria-label="16 / 19">
+                                    <img data-src="/files/fotohome/Imperia Calata Cuneo.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="16" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-19890px, 0px, 0px);" role="group" aria-label="17 / 19">
+                                    <img data-src="/files/fotohome/Cervo.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide" data-swiper-slide-index="17" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-21060px, 0px, 0px);" role="group" aria-label="18 / 19">
+                                    <img data-src="/files/fotohome/Pista ciclabile.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+                    <div class="swiper-slide swiper-slide-duplicate-prev" data-swiper-slide-index="18" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-22230px, 0px, 0px);" role="group" aria-label="19 / 19">
+                                    <img data-src="/files/fotohome/Arma di Taggia.jpg" class="wbmimgcicla-img swiper-lazy" alt="Photo gallery"><div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div>
+            <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="0" style="width: 1170px; transition-duration: 0ms; opacity: 0; transform: translate3d(-23400px, 0px, 0px);" role="group" aria-label="1 / 19">
+                                    <img class="wbmimgcicla-img swiper-lazy swiper-lazy-loaded" alt="Photo gallery" src="/files/fotohome/Andagna.jpg">                                <div class="wbmimgcicla-content wbmimgcicla-content-caption wbmimgcicla-content-has-caption">
+                                            <div class="wbmimgcicla-text"></div>
+                                        </div>
+            </div></div>
+    <!-- If we need pagination -->
+    <div class="swiper-pagination swiper-pagination-white"></div>
+    <!-- If we need navigation buttons -->
+    <div class="swiper-button-prev swiper-button-white wbmimgcicla-button-hidden" tabindex="0" role="button" aria-label="Previous slide" aria-controls="swiper-wrapper-e49d9711fc3af415"></div>
+    <div class="swiper-button-next swiper-button-white wbmimgcicla-button-hidden" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-e49d9711fc3af415"></div>
+<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+
+		</div>
+	
+							</div>
+						</div>
+                                                <div class="hidden-xs col-sm-12 accesso-rapido">
+                                                        		<div class="arm-modulo box-rapido ar-albo col-sm-offset-2 col-sm-2">
+						<div class="cerchio-rapido"><a href="/index.php?option=com_wbmalbo&amp;view=iscritti&amp;Itemid=15">
+<p>Albo</p>
+</a></div>		</div>
+			<div class="arm-modulo box-rapido ar-trasp col-sm-offset-1 col-sm-2">
+						<div class="cerchio-rapido"><a href="/index.php?option=com_content&amp;view=section&amp;layout=pulsanti&amp;id=6&amp;Itemid=28">
+<p>Amministrazione Trasparente</p>
+</a></div>		</div>
+	
+                                                                                                                		<div class="arm-modulo box-rapido ar-learning col-sm-offset-1 col-sm-2">
+						<div class="cerchio-rapido"><a href="/index.php?option=com_eventi&amp;view=elearning&amp;Itemid=21">
+<p>Eventi e-learning</p>
+</a></div>		</div>
+			<div class="arm-modulo box-rapido ar-aula col-sm-offset-1 col-sm-2">
+						<div class="cerchio-rapido"><a href="/index.php?option=com_eventi&amp;view=catalogo&amp;Itemid=19">
+<p>Eventi in aula</p>
+</a></div>		</div>
+	
+                                                                                                                            
+                                                </div>
+					</div>
+				</section>
+				<div class="clear"></div>
+				<div class="solo-mobile col-sm-12">
+					
+				</div>
+				<section class="pagina-centrale">
+					<div class="container">
+						<div id="arm-contenuto" class="row">
+							<div id="arm-main"> 
+                                                                                                                             
+								<div class="sfondo-grigio flex col-md-9 col-md-push-3">
+									
+										                                                                    
+										                                                                                    <div class="col-sm-12 col-md-7 flex">
+                                                                                        <div class="centro-mid col-sm-12">
+                                                                                              <div id="arm-wbmcorsi">
+    <div class="arm-catalogo">
+        <div class="arm-catalogo-intro">
+                            <h1 class="arm-component-titolo">
+                    Eventi in e-learning                </h1>
+                        </div>
+        <table class="legenda-ico-corsi">
+    <tbody><tr>            <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-verde.png"></td><td class="td-desc">Iscrizioni aperte</td>
+                        <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-verde-futuro.png"></td><td class="td-desc">Iscrizioni aperte dalla mezzanotte della data prevista nella scheda corso</td>
+            </tr><tr>            <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-rosso.png"></td><td class="td-desc">Iscrizioni chiuse</td>
+                        <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-giallo.png"></td><td class="td-desc">Iscrizioni in lista di attesa</td>
+            </tr><tr>            <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-azzurro.png"></td><td class="td-desc">Iscrizioni secondo modalità riportate nei programmi</td>
+                        <td class="td-ico"><img alt="" src="https://www.commercialisti.imperia.it//media/eventi/images/stato-bianco.png"></td><td class="td-desc">Le iscrizioni saranno aperte nei prossimi giorni</td>
+            </tr></tbody></table><div id="catalogo" class="arm-box-catalogo"><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=521">Le operazioni e le procedure doganali</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=520">L’IVA e la cessione d’azienda</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=519">Formazione del valore doganale e incidenza dei costi di royalties e licenze</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=517">Il sistema di controllo interno e di gestione dei rischi alla luce del codice della crisi d’impresa e dell’insolvenza</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=516">Aspetti fiscali della scissione</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=515">Oneri di utilità sociale ed erogazioni liberali (art. 100 del TUIR)</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=514">La fiscalità di interessi e canoni corrisposti a soggetti UE (art. 26-quater del DPR 600/1973)</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=513">La determinazione della base imponibile IRES e la derivazione rafforzata (art. 83 del TUIR)</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=512">Gli strumenti della pianificazione patrimoniale</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=511">La disciplina fiscale dei trust liberali per il passaggio generazionale</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=510">Stabile organizzazione, scelta delle imprese, contrasto ai paradisi fiscali</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=509">Il Registro Unico Nazionale del Terzo Settore</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=508">L'importazione in dogana e la Detrazione Iva</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=507">Accertamento e Iva - strategie e casistica</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=506">Prassi in materia di fiscalita' internazionale per le societa' di capitale italiane</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=505">Le carte di lavoro, la documentazione delle procedure svolte</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=504">Introduzione alla composizione della crisi da sovraindebitamento tra la L. n. 3/2012 e il Codice della crisi: differenze e novità</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=503">Le tre procedure da sovraindebitamento: la ristrutturazione dei debiti del consumatore, il concordato minore e la liquidazione controllata del sovraindebitato. Tratti comuni e differenze</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=502">Il concordato minore. Presupposti soggettivi oggettivi e casi di inammissibilità</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div><div class="riga1"><a href="/index.php?option=com_eventi&amp;task=scheda&amp;Itemid=12&amp;id_evento=501">La ristrutturazione dei debiti del consumatore</a></div><div class="riga2"><p>data ultima per l'iscrizione al corso: 31-12-2024</p></div><div class="riga4"><div><img src="https://www.commercialisti.imperia.it//media/wbmcorsi/images/stato-rosso.png" alt="stato-rosso" class="editlinktip hasTip" title="Iscrizioni chiuse"></div><div class="hr sepvoci">&nbsp;</div></div></div><div id="paginazione">&lt;&lt; <span class="pagenav ">Inizio</span> &lt; <span class="pagenav ">Prec.</span> <span class="pagenav pagecurrent">1</span> <a title="2" href="/index.php?limitstart=20" class="pagenav">2</a> <a title="3" href="/index.php?limitstart=40" class="pagenav">3</a> <a title="4" href="/index.php?limitstart=60" class="pagenav">4</a> <a title="5" href="/index.php?limitstart=80" class="pagenav">5</a> <a title="6" href="/index.php?limitstart=100" class="pagenav">6</a> <a title="7" href="/index.php?limitstart=120" class="pagenav">7</a> <a title="8" href="/index.php?limitstart=140" class="pagenav">8</a> <a title="9" href="/index.php?limitstart=160" class="pagenav">9</a> <a title="10" href="/index.php?limitstart=180" class="pagenav">10</a> <a title="Succ." href="/index.php?limitstart=20" class="pagenav">Succ.</a> &gt; <a title="Fine" href="/index.php?limitstart=300" class="pagenav">Fine</a> &gt;&gt;</div><form id="gestIscrizione" method="post" name="gestIscrizione" action="/index.php"><input type="hidden" name="option" value="com_eventi"><input type="hidden" name="task" value="iscrivi"><input type="hidden" name="id_evento" id="input_idevento" value=""><input type="hidden" name="id_calendario" id="input_idcalendario" value=""></form></div></div>
+                                                                                        </div> 
+                                                                                    </div>
+                                                                                    <div class="col-sm-12 col-md-5">
+                                                                                        <div class="centro-mid col-sm-12">
+                                                                                              		<div class="arm-modulo notizie">
+							<h3>Ultime Notizie</h3>
+						<div class="link_category notizie">
+            <a href="/index.php?option=com_content&amp;view=category&amp;id=8&amp;layout=blog&amp;Itemid=30" class="link_category notizie">Archivio Notizie</a>
+        </div>
+<div class="mod_category notizie">
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=309:convegno-enti-locali-su-pnrr-del-25-giugno-2025-0900-1400--comune-di-sanremo&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Convegno Enti Locali su P.N.R.R. del 25 giugno 2025 09.00-14.00 – Comune di Sanremo</a>
+                                </div>
+                            <div class="data_article notizie">
+                    16/06/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=308:2025-05-07-15-43-21&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Dichiarazione Redditi 2025: conferme, novità e criticità 23/05/2025 14:30 17.30</a>
+                                </div>
+                            <div class="data_article notizie">
+                    07/05/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=303:antiriciclaggio-11042025-0900&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">ANTIRICICLAGGIO 11/04/2025 09.00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    17/03/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=302:corso-di-formazione-revisori-enti-locali-31032025-1400-1900&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Corso di formazione Revisori Enti Locali 31/03/2025 14:00 - 19:00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    17/03/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=304:versamento-quote-albo-ed-elenco-speciale-anno-2025&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Versamento quote Albo ed Elenco speciale anno 2025</a>
+                                </div>
+                            <div class="data_article notizie">
+                    12/03/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=305:convocazione-assemblea-iscritti-16042025-1700&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Convocazione assemblea iscritti 16/04/2025 17:00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    05/03/2025                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=300:2024-12-07-17-24-41&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">NOVITÀ IN MATERIA DI ANTIRICICLAGGIO 17/12/2024 14.00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    07/12/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=299:convocazione-assemblea-iscritti-05122024-1630&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Convocazione assemblea iscritti 05/12/2024 16.30</a>
+                                </div>
+                            <div class="data_article notizie">
+                    28/11/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=301:corso-di-formazione-revisori-enti-locali-12112024-e-20112024-1400-1900&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Corso di formazione Revisori Enti Locali 12/11/2024 e 20/11/2024 14:00 - 19:00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    04/11/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=297:di-che-stile-sei-di-vita-evento-formativo-del-cpo-di-imperia&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Di che STILE Sei (di vita) - Evento Formativo del CPO di Imperia</a>
+                                </div>
+                            <div class="data_article notizie">
+                    17/10/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=290:dichiarazioni-reddituali-2024-dal-vecchio-al-nuovo-30052024-1500-1800&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Dichiarazioni reddituali 2024: dal vecchio al nuovo 30/05/2024 15:00 18.00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    13/05/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=291:il-concordato-preventivo-biennale-24052024-1000-1300&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Il concordato preventivo biennale 24/05/2024 10:00 13.00</a>
+                                </div>
+                            <div class="data_article notizie">
+                    10/05/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=288:convocazione-assemblea-iscritti-17042024-1630&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Convocazione assemblea iscritti 17/04/2024 16:30</a>
+                                </div>
+                            <div class="data_article notizie">
+                    30/03/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=287:versamento-quote-albo-ed-elenco-speciale-anno-2024&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">Versamento quote Albo ed Elenco speciale anno 2024</a>
+                                </div>
+                            <div class="data_article notizie">
+                    30/03/2024                </div>
+                                </div>
+            <div class="article_category notizie">
+            <div class="title_article notizie">
+                                    <a href="/index.php?option=com_content&amp;view=article&amp;id=286:lordine-incontra-lagenzia-delle-entrate&amp;catid=8:notizie&amp;Itemid=30" class="link_article notizie">L'Ordine incontra l'Agenzia delle Entrate</a>
+                                </div>
+                            <div class="data_article notizie">
+                    03/03/2024                </div>
+                                </div>
+    </div>
+
+		</div>
+	
+                                                                                        </div>
+                                                                                        <div class="centro-mid col-sm-12">
+                                                                                              		<div class="arm-modulo_rss">
+							<h3>Fondazione Nazionale Commercialisti</h3>
+						<div id="rssfeed_contenitore_37" class="rss-container_rss" style="text-align:left;">		<div class="rssfeed_list_rss" style="margin-left:0px;padding-left:0px;">
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1850" title="" target="_blank" rel="news">Le aggregazione di società a partecipazione pubblica</a>
+<br>Il documento analizza i processi di aggregazione 
+delle società a partecipazione pubblica, che rappresentano&nbsp;un fenomeno 
+attuato con sempre maggior frequenza&nbsp;poiché consente sia di&nbsp;superare la 
+frammentazione delle gestioni dei servizi pubblici
+ locali, come auspicatoleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1849" title="" target="_blank" rel="news">Metodologie operative per mitigare i rischi di carbon washing</a>
+<br>La riduzione delle emissioni di gas a effetto serra
+ (GES) - greenhouse gas (GHG) emissions - in atmosfera e la mitigazione 
+degli effetti del
+climate change sono temi centrali dell'attuale politica ambientale planetaria. La minaccia rappresentata dal&nbsp;greenwashingleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1848" title="" target="_blank" rel="news">Osservatorio sui bilanci delle società di capitale - Bilanci 2023 e stime fatturato 2024-2025</a>
+<br>Analisi dei bilanci delle società di capitali per classi dimensionali e settori di attività economica.
+Dopo
+ il forte rallentamento del 2023, il fatturato delle società di 
+capitali, che rappresenta il 75% del fatturato totaleleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1847" title="" target="_blank" rel="news">Relazione dell’organo di revisione sulla proposta di deliberazione consiliare e sullo schema di bilancio consolidato</a>
+<br>Il Consiglio Nazionale dei Dottori Commercialisti e
+ degli Esperti Contabili, la Fondazione Nazionale di Ricerca dei 
+Commercialisti in collaborazione con l'Associazione Nazionale 
+Certificatori e Revisorileggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1846" title="" target="_blank" rel="news">La fiscalità nell’internazionalizzazione delle imprese</a>
+<br>La necessità di guardare ai mercati internazionali 
+per intraprendere un percorso di crescita non rappresenta più una 
+peculiarità dei soggetti economici di grandi dimensioni, costituendo una
+ scelta adottata anche da numerose piccole e medie
+ impreseleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1845" title="" target="_blank" rel="news">Il rischio penale dell’attività dell’esperto facilitatore nella composizione negoziata</a>
+<br>Il documento di ricerca "Il rischio penale 
+dell'attività dell'esperto facilitatore nella composizione negoziata", 
+soffermandosi sulla composizione negoziata - una delle novità di maggior
+ rilievo del Codice della crisi d'impresa e dell'insolvenza&nbsp;-, esamina i potenziali profilileggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1843" title="" target="_blank" rel="news">La revisione negli enti locali: parere sul riconoscimento della spesa per lavori pubblici di somma urgenza</a>
+<br>Il documento, con un approccio pratico, propone uno
+ strumento operativo di supporto all'organo di revisione di enti locali 
+nello svolgimento dell'attività di vigilanza e controllo.
+L'elaborato riguarda, in particolareleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1842" title="" target="_blank" rel="news">L’importanza dell’assurance nel reporting di sostenibilità</a>
+<br>Il documento prende le mosse dall'approvazione, da 
+parte del Parlamento europeo e del Consiglio dell'Unione Europea, della 
+proposta di direttiva sul rinvio dei termini (Stop-the clock Proposal) 
+che si pone l'obiettivo di rinviare le date
+ di applicazione&nbsp;di alcuni obblighi afferentileggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1841" title="" target="_blank" rel="news">La revisione negli enti locali: parere sul ripiano del disavanzo di amministrazione</a>
+<br>Il documento, riguarda la predisposizione da parte 
+dell'organo di revisione del parere in ordine al provvedimento di 
+ripiano del disavanzo di amministrazione accertato con il rendiconto 
+della gestione, procedura disciplinataleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1840" title="" target="_blank" rel="news">La tassazione delle plusvalenze su immobili oggetto di interventi agevolati con il c.d. “superbonus”: aspetti controversi</a>
+<br>Dal 1° gennaio 2024, le plusvalenze su cessioni di 
+immobili oggetto di interventi agevolati con il c.d. "superbonus" 
+conclusi da non più di dieci anni sono tassate come redditi diversi ai 
+fini dell'IRPEFleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1839" title="" target="_blank" rel="news">Il piano di ristrutturazione soggetto a omologazione alla luce delle novità introdotte dal correttivo</a>
+<br>Non previsto nella versione originaria del Codice 
+della crisi, il PRO è stato introdotto dal d.lgs. n. 83 del 17 giugno 
+2022, che ha recepito la Direttiva Insolvency, e successivamente è stato
+ modificato dal d.lgs. n. 136/2024 (decreto
+ correttivo del Codice della crisi).
+Come strumento di regolazioneleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1838" title="" target="_blank" rel="news">Sindaci e revisori legali: la nomina del tribunale e la disciplina degli incarichi nelle s.r.l.</a>
+<br>Il documento analizza, alla luce del novellato 
+art. 2477, comma 5, c.c., il particolare procedimento di nomina del 
+tribunale, in sostituzione di quella assembleare, che in questi mesi sta
+ interessando le società che non hanno provveduto
+ all'obbligoleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1836" title="" target="_blank" rel="news">Rapporto 2025 sull’Albo dei Dottori Commercialisti e degli Esperti Contabili</a>
+<br>Nel
+ corso del 2024, si sono registrate 1.958 nuove iscrizioni, in aumento 
+del 5% rispetto alle 1.864 del 2023. Il reddito medio, riferito all'anno
+ di imposta 2023, è cresciuto del 10,1%
+ fino a raggiungere la cifra di 80.648 euro con un incrementoleggi tutto<br></div>
+<div class="slide_rss">
+<a href="https://www.fondazionenazionalecommercialisti.it/node/1835" title="" target="_blank" rel="news">L’aiuto intelligente al Commercialista</a>
+<br>Fornire un aggiornamento sulle principali 
+innovazioni nel campo dell'intelligenza artificiale applicata alla 
+professione contabile e fiscale e offrire indicazioni pratiche su come 
+utilizzare queste tecnologie per migliorare l'efficienza,
+ la precisione e la qualità dei servizi offertileggi tutto<br></div>
+    </div>
+</div>		</div>
+	
+                                                                                        </div>
+                                                                                    </div>
+                                                                                        
+                                                                                                                                                                              
+                                                                                        
+                                                                                        
+								</div> <!-- FINE DIV MAIN O MAIN_CONSX -->
+                                                                
+																<div id="arm-colsinistra" class="col-md-3 col-md-pull-9">
+											<div class="arm-modulo alboricerca">
+							<h3>Cerca Iscritto</h3>
+						<div class="cercaAlboMod">
+    <form id="cercaAlboMod" action="/index.php?option=com_wbmalbo" method="post" name="cercaAlboMod">
+        <div class="campi">
+            <div class="arm-nome">
+        <!--<label for="nome">nome</label>-->
+                <input class="text_area" type="text" name="chiavi[nome]" id="cerca_nome" maxlength="40" value="" placeholder="nome" title="nome">
+            </div>
+            <div class="arm-cognome">
+        <!--<label for="cognome">cognome</label>-->
+                <input class="text_area" type="text" name="chiavi[cognome]" id="cerca_cognome" maxlength="40" value="" placeholder="cognome" title="cognome">
+            </div>            
+        </div>
+        <div class="pulsanti">
+            <input type="hidden" name="3bc05d0b9c7da7eff5bb9d3dea6ed4a3" value="1">            <input type="hidden" name="task" value="cercaIscritto">
+            <input type="hidden" name="view" value="iscritti">
+            <input type="hidden" name="ItemID" value="2">
+            <p id="arm-ric_avvia"><a id="ricerca_avvia_mod" href="#">Cerca</a></p>
+            <p id="arm-ric_avanz"><a id="ricerca_avanzata" href="https://www.commercialisti.imperia.it/index.php?option=com_wbmalbo&amp;view=iscritti&amp;Itemid=2">Ricerca avanzata</a></p>
+        </div>
+    </form> 
+</div>		</div>
+			<div class="arm-modulo calendario">
+							<h3>Calendario</h3>
+						<link charset="utf-8" title="no title" media="screen" type="text/css" href="/media/widget_modal/assets/css/simplemodal.css" rel="stylesheet">
+<div class="wcalendar calendario">
+    <div class="wcalendar-header calendario">
+        <div class="wcalendar-corr">
+            <button id="wcalendar-corr" title="Vai a oggi">27-09-2025</button>
+        </div>
+    </div>
+    <div id="wcalendar-dati" class="wcalendar-dati calendario "><table class="wcalendar" summary="La tabella riporta i giorni del mese selezionato, nei giorni col bordo blu sono presenti degli eventi formativi">
+    <thead>
+        <tr class="wcalendar-title">
+            <td class="wcalendar-back"><button id="wcalendar-back" title="Vai al mese precedente"><span>Indietro</span></button></td>
+            <td class="wcalendar-mese" colspan="5">Settembre 2025</td>
+            <td class="wcalendar-next"><button id="wcalendar-next" title="Vai al mese successivo"><span>Avanti</span></button></td>
+        </tr>
+        <tr>
+            <th class="wcalendar-1" scope="col">L</th>
+            <th class="wcalendar-2" scope="col">M</th>
+            <th class="wcalendar-3" scope="col">M</th>
+            <th class="wcalendar-4" scope="col">G</th>
+            <th class="wcalendar-5" scope="col">V</th>
+            <th class="wcalendar-6" scope="col">S</th>
+            <th class="wcalendar-0" scope="col">D</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td class="wcalendar-events" data-day="1" data-month="09" data-year="2025">1</td>
+<td class="wcalendar-events" data-day="2" data-month="09" data-year="2025">2</td>
+<td class="wcalendar-events" data-day="3" data-month="09" data-year="2025">3</td>
+<td class="wcalendar-events" data-day="4" data-month="09" data-year="2025">4</td>
+<td class="wcalendar-events" data-day="5" data-month="09" data-year="2025">5</td>
+<td class="wcalendar-events" data-day="6" data-month="09" data-year="2025">6</td>
+<td class="wcalendar-events" data-day="7" data-month="09" data-year="2025">7</td></tr>
+<tr><td class="wcalendar-events" data-day="8" data-month="09" data-year="2025">8</td>
+<td class="wcalendar-events" data-day="9" data-month="09" data-year="2025">9</td>
+<td class="wcalendar-events" data-day="10" data-month="09" data-year="2025">10</td>
+<td class="wcalendar-events" data-day="11" data-month="09" data-year="2025">11</td>
+<td class="wcalendar-events" data-day="12" data-month="09" data-year="2025">12</td>
+<td class="wcalendar-events" data-day="13" data-month="09" data-year="2025">13</td>
+<td class="wcalendar-events" data-day="14" data-month="09" data-year="2025">14</td></tr>
+<tr><td class="wcalendar-events" data-day="15" data-month="09" data-year="2025">15</td>
+<td class="wcalendar-events" data-day="16" data-month="09" data-year="2025">16</td>
+<td class="wcalendar-events" data-day="17" data-month="09" data-year="2025">17</td>
+<td class="wcalendar-events" data-day="18" data-month="09" data-year="2025">18</td>
+<td class="wcalendar-events" data-day="19" data-month="09" data-year="2025">19</td>
+<td class="wcalendar-events" data-day="20" data-month="09" data-year="2025">20</td>
+<td class="wcalendar-events" data-day="21" data-month="09" data-year="2025">21</td></tr>
+<tr><td class="wcalendar-events" data-day="22" data-month="09" data-year="2025">22</td>
+<td class="wcalendar-events" data-day="23" data-month="09" data-year="2025">23</td>
+<td class="wcalendar-events" data-day="24" data-month="09" data-year="2025">24</td>
+<td class="wcalendar-events" data-day="25" data-month="09" data-year="2025">25</td>
+<td class="wcalendar-events" data-day="26" data-month="09" data-year="2025">26</td>
+<td class="wcalendar-events wcalendar-oggi" data-day="27" data-month="09" data-year="2025">27</td>
+<td class="wcalendar-events" data-day="28" data-month="09" data-year="2025">28</td></tr>
+<tr><td class="wcalendar-events" data-day="29" data-month="09" data-year="2025">29</td>
+<td class="wcalendar-events" data-day="30" data-month="09" data-year="2025">30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td></tr>    </tbody>    
+</table>
+</div>
+    <div id="wcalendar-info" class="wcalendar-info calendario">
+    </div>
+    <span id="wcalendar-itemid" data-itemid="12"></span>
+</div>		</div>
+	
+											<div class="arm-modulo">
+						<p><img style="display: block; margin-left: auto; margin-right: auto;" src="/files/immagini_generiche/EXE-ODCEC-LOGO-05.png" alt="" width="260" height="260"></p>		</div>
+	
+											<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=120&amp;Itemid=36"><img style="display: block; max-width: 100%; height: 125px; margin: auto;" src="/files/istituzionale/occIM.png" alt="" width="401"></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=142"><img src="/files/banner/datev-koinos-concerto.jpg" style="margin: auto; display: block; max-width: 100%; height: auto;" width="250" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=307"><img style="display: block; max-width: 100%; height: 249px; margin: auto;" src="/files/immagini_generiche/CTA-formazione-professionale.png" alt="" width="249"></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=143"><img src="/files/banner/banner-directio.jpg" style="margin: auto; display: block; max-width: 100%; height: auto;" width="250" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="http://www.saftoscoligure.it/" target="_blank"><img src="/files/banner/logo_saf_2.jpg" style="margin: auto; display: block;  max-width: 100%; height: auto;" width="269" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="https://commercialisti.it/" target="_blank"><img src="/files/banner/logocndcec.jpg" style="margin: auto; display: block;  max-width: 100%; height: auto;" width="249" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="https://professionisti.notartel.it/" target="_blank" rel="noopener"><img style="display: block; max-width: 100%; height: 84px; margin: auto;" src="/files/banner/ar-sos.png" alt="" width="284"></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="https://www.cnpadc.it/" target="_blank" rel="noopener"><img style="display: block; max-width: 100%; height: 92px; margin: auto;" src="/files/banner/cdc.png" alt="" width="200"></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="https://www.cassaragionieri.it/" target="_blank"><img src="/files/banner/logocnpr.jpg" style="margin: auto; display: block;  max-width: 100%; height: auto;" width="249" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=139"><img src="/files/banner/pagoPA-logo.png" style="margin: auto; display: block;  max-width: 100%; height: auto;" width="120" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="/index.php?option=com_content&amp;view=article&amp;id=140"><img src="/files/banner/fatturapa.png" style="margin: auto; display: block; max-width: 100%; height: auto;" width="152" alt=""></a></p>		</div>
+			<div class="arm-modulo">
+						<p><a href="mailto:ordine.imperia@pec.commercialisti.it <ordine.imperia@pec.commercialisti.it>;?subject=Richiesta%20elenco%20e-mail%20PEC%20dei%20Vs.%20Iscritti"><img src="/files/banner/odcec_banner_pa_04.gif" style="margin: auto; display: block; max-width: 100%; height: auto;" width="189" alt=""></a></p>		</div>
+	
+								</div> <!-- FINE DIV COLDESTRA -->
+															</div>
+						</div>
+					</div> <!-- FINE DIV CONTENUTO -->
+				</section>
+        </div> <!-- FINE DIV GLOBALE -->
+		<footer class="footer">
+			<div class="container bianco riga-rossa">
+				<div class="row">
+				<div class="col-sm-12">
+        				<div id="arm-piedipagina">
+									<div class="arm-modulo_arm-footer">
+						<div id="arm-piedipagina">
+<div class="arm-modulo">
+<p style="text-align: center;"><strong>© Ordine dei Dottori Commercialisti e degli Esperti Contabili di Imperia </strong><br>Ente Pubblico Non Economico - C.F.:&nbsp; 91035800084</p>
+<p style="text-align: center;">Via XXV Aprile, 94 bis - 18100 Imperia - Tel. 0183 961021 - Fax 0183 754507<br>Email info@commercialisti.imperia.it - Pec ordine.imperia@pec.commercialisti.it</p>
+<p style="text-align: center;"><a href="/index.php?option=com_content&amp;view=article&amp;id=1">Privacy policy</a> - <a href="/index.php?option=com_content&amp;view=article&amp;id=2">Cookie policy</a> - <a title="Accessibilità" href="/index.php?option=com_content&amp;view=article&amp;id=208">Accessibilità</a></p>
+<p style="text-align: center;">Realizzato da <a href="https://www.webloom.it/" target="_blank" rel="noopener">Webloom srl</a></p>
+</div>
+</div>		</div>
+	
+						</div> <!-- FINE DIV PIEDIPAGINA -->
+					</div>
+				</div>
+			</div>
+		</footer>
+    
+
+
+</body></html>

@@ -1,0 +1,211 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Kiwibank Internet Banking</title>
+    <meta name="description" content="Take care of your banking online – check your balances, pay your bills, transfer money, open accounts – with Kiwibank Internet Banking.">
+    <meta http-equiv="Content-Security-Policy" content="child-src 'self' blob: https://*.kiwibank.co.nz; connect-src 'self' data: https://*.kiwibank.co.nz https://*.client-api.atomic.io wss://*.client-api.atomic.io https://*.dynatrace.com https://*.launchdarkly.com https://*.google-analytics.com https://*.analytics.google.com www.googletagmanager.com https://*.qualtrics.com; script-src 'self' 'sha256-KfRoQa0iHMnZeDlsYIJ1MzsAjsf6n3fqy1vIp0qvFdY=' 'sha256-69iCFgvW4IlOKwohLArb6LBPipUV1Po15157RzTauhI=' https://downloads.atomic.io https://*.dynatrace.com https://www.googletagmanager.com https://*.qualtrics.com;">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    
+    <link rel="icon" sizes="48x48" href="/favicon.ico">
+    
+    <link rel="icon" type="”image/svg+xml”" sizes="any" href="/favicon.svg">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preload" href="https://media.kiwibank.co.nz/static/fonts/geograph-medium.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="https://media.kiwibank.co.nz/static/fonts/geograph-regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preconnect" href="https://auth.kiwibank.co.nz">
+    <link rel="preconnect" href="https://app.launchdarkly.com">
+    <link rel="preconnect" href="https://apis.kiwibank.co.nz/graphql">
+    
+    <script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-T58RVSMP"></script><script src="/runtime-config.js"></script>
+    
+    
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',window.kbConfig?window.kbConfig.GOOGLE_ANALYTICS_ID:'');</script>
+    
+    <script>(function(d, src){if(!src)return;var js=d.createElement('script');js.src=src;js.defer=true;d.head.appendChild(js);})(document,window.kbConfig?window.kbConfig.DYNATRACE_URI:'');</script><script src="https://js-cdn.dynatrace.com/jstag/16c6b3f0987/bf08130fbz/963d614351615185_complete.js" defer=""></script>
+
+    <script type="module" crossorigin="" src="/assets/snippet-DasyfkcX.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/snippet-U-liclEZ.css">
+  </head>
+  <body>
+    <style>
+      /* qualtrics stuff */
+      #QSIFeedbackButton-target-container[aria-hidden="false"]{
+        height: 500px !important;
+      }
+      #QSIFeedbackButton-close-btn-container{
+        margin:16px !important;
+        margin-right:20px !important;
+      }
+      /*
+        fix conflicts with side menu on mobile,
+        instead of setting its z-index to a small value, which causes issue,
+        we hide it when the side menu is open
+      */
+      #root:has(button[aria-label="Close menu"]) ~ .QSIFeedbackButton {
+        display: none !important;
+      }
+        /* z-index of timeout popup is 2000 */
+      .QSIFeedbackButton,
+      .QSIWebResponsiveShadowBox,
+      .QSIFeedbackButton-pullup-container,
+      .QSIWebResponsive-creative-container-fade{
+        z-index: 1000 !important;
+      }
+      #QSIFeedbackButton-shadowbox{
+        z-index: 999 !important;
+      }
+
+      .QSIFeedbackButton button{
+        transform: scale(1.25);
+        transform-origin: 100% 100%;
+        right: 0px !important;
+      }
+      .QSIFeedbackButton button[aria-expanded="true"]{
+        display: none;
+
+      }
+
+    </style>
+    <style id="load-header-styles">
+      .load-header {
+        width: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        z-index: -1;
+        background-color: #000000;
+        padding-block: 0.25rem;
+      }
+      .load-header-wrapper {
+        display: flex;
+        align-items: center;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 73rem;
+        padding: 0.5rem 1rem;
+      }
+      .load-header-logo {
+        cursor: pointer;
+        pointer-events: none;
+        display: flex;
+        min-width: 8.25rem;
+        background-repeat: no-repeat;
+        padding: 0.25rem 0rem;
+
+      }
+      .load-header svg {
+        pointer-events: none;
+        height: 1.635rem;
+      }
+
+      @media (min-width: 768px) {
+        .load-header {
+          padding-block: 0rem;
+        }
+        .load-header-wrapper {
+          padding: 0.5rem 1.5rem;
+        }
+        .load-header svg {
+          align-self: flex-start;
+          height: 2rem;
+        }
+      }
+
+      @media (min-width: 992px) {
+        .load-header-wrapper {
+          padding: 0.5rem 2.5rem;
+        }
+      }
+
+    </style>
+    <header class="load-header" id="load-header">
+      <div class="load-header-wrapper">
+        <span class="load-header-logo">
+          <svg viewBox="0 0 163 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_4_2)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M6 26V6L1.87316 10.648C0.673945 11.8446 0.000150987 13.4676 0 15.16L0 32H26V26H6Z" fill="#2E8752"></path>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M25.7847 0H15.1897C13.4929 0 11.8669 0.672 10.6685 1.86933L6 6H26V26H32V0H25.7847Z" fill="#19E480"></path>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M103.629 15.0307C103.139 15.0265 102.653 15.1232 102.202 15.3147C101.771 15.5008 101.384 15.7741 101.064 16.1173C100.736 16.4723 100.478 16.8857 100.304 17.336C100.118 17.8211 100.025 18.3367 100.03 18.856C100.03 19.4027 100.123 19.9213 100.305 20.3933C100.487 20.864 100.743 21.2733 101.063 21.608C101.391 21.9553 101.787 22.2321 102.226 22.4212C102.665 22.6104 103.138 22.708 103.617 22.708C104.095 22.708 104.568 22.6104 105.007 22.4212C105.447 22.2321 105.842 21.9553 106.17 21.608C106.491 21.2707 106.75 20.8613 106.941 20.3893C107.131 19.9187 107.227 19.4027 107.227 18.856C107.242 17.845 106.862 16.8679 106.169 16.1307C105.844 15.7915 105.456 15.5185 105.027 15.3267C104.588 15.1291 104.111 15.0281 103.629 15.0307ZM104.311 26.072C103.385 26.0748 102.472 25.8562 101.648 25.4347C101.074 25.1527 100.56 24.7629 100.134 24.2867V25.7587H96.2662V5.46533H100.134V13.4267C100.56 12.9507 101.074 12.561 101.648 12.2787C102.472 11.8567 103.385 11.6382 104.311 11.6413C105.331 11.6413 106.268 11.836 107.096 12.2227C107.904 12.5953 108.627 13.1284 109.221 13.7893C109.815 14.4634 110.274 15.2457 110.571 16.0933C110.884 16.968 111.042 17.8973 111.042 18.856C111.042 19.816 110.884 20.7453 110.571 21.62C110.275 22.4676 109.816 23.25 109.222 23.924C108.635 24.5773 107.921 25.1053 107.098 25.4907C106.269 25.8773 105.33 26.072 104.311 26.072ZM60.3046 25.7347H55.6124L48.2667 16.4747V25.7347H44.3199V6.228H48.2667V14.4587L55.0379 6.228H59.7796L51.9729 15.2267L60.3046 25.7333V25.7347ZM61.0034 25.7347H64.8713V11.9333H61.0047V25.7333L61.0034 25.7347ZM93.8252 25.7347H89.9573V11.9333H93.8252V25.7333V25.7347ZM118.033 15.3133C118.476 15.1236 118.952 15.027 119.434 15.0293C119.944 15.0293 120.424 15.1253 120.859 15.3133C121.295 15.5027 121.678 15.7733 121.997 16.116C122.318 16.46 122.575 16.8707 122.756 17.3347C122.939 17.7973 123.032 18.3093 123.032 18.856C123.032 19.4027 122.938 19.92 122.756 20.392C122.586 20.8431 122.329 21.2563 121.999 21.608C121.674 21.9475 121.286 22.2209 120.856 22.4133C120.001 22.8 118.919 22.8133 118.036 22.4133C117.606 22.2211 117.218 21.9476 116.892 21.608C116.562 21.2562 116.305 20.843 116.135 20.392C115.949 19.9013 115.856 19.3805 115.861 18.856C115.861 18.3067 115.954 17.7947 116.135 17.3347C116.318 16.8707 116.573 16.4613 116.895 16.116C117.216 15.772 117.598 15.5027 118.033 15.3133ZM115.993 25.4907C116.82 25.8773 117.749 26.072 118.752 26.072C119.725 26.072 120.633 25.8573 121.455 25.4347C122.062 25.1213 122.564 24.736 122.954 24.288V25.7573H126.822V11.9547H122.954V13.4267C122.532 12.9521 122.023 12.5624 121.455 12.2787C120.619 11.852 119.691 11.6333 118.752 11.6413C117.749 11.6413 116.82 11.836 115.992 12.2227C115.181 12.5969 114.458 13.1354 113.868 13.804C113.276 14.4805 112.814 15.2596 112.505 16.1027C112.181 16.9844 112.017 17.9168 112.021 18.856C112.021 19.8187 112.184 20.744 112.505 21.6093C112.828 22.476 113.285 23.2493 113.868 23.9093C114.451 24.5733 115.168 25.1053 115.993 25.4907ZM141.873 25.7573H138.005V17.8613C138.005 17.0613 137.784 16.4027 137.348 15.9013C136.912 15.4027 136.336 15.16 135.588 15.16C134.856 15.16 134.284 15.4067 133.839 15.9147C133.394 16.424 133.168 17.088 133.168 17.888V25.7573H129.3V11.9547H133.168V13.1387C133.521 12.752 133.953 12.428 134.459 12.172C135.175 11.8148 135.966 11.6324 136.766 11.64C138.338 11.64 139.596 12.124 140.506 13.076C141.413 14.0267 141.873 15.3293 141.873 16.9453V25.7573ZM152.891 25.7573H157.537L151.475 18.3933L157.358 11.9547H152.714L147.87 17.48V5.46667H144.029V25.7587H147.87V19.488L152.891 25.7573ZM160.778 25.98H160.73C160.122 25.98 159.598 25.7653 159.174 25.34C158.965 25.1346 158.8 24.8889 158.69 24.6179C158.58 24.3469 158.526 24.0564 158.532 23.764C158.532 23.1573 158.749 22.6347 159.175 22.2093C159.6 21.7853 160.123 21.5693 160.73 21.5693H160.778C161.383 21.5693 161.911 21.7853 162.345 22.2093C162.78 22.6347 163 23.1573 163 23.764C163 24.3853 162.784 24.916 162.359 25.3413C161.934 25.7653 161.402 25.98 160.778 25.98ZM90.2819 9.616C90.7148 10.0373 91.2439 10.2507 91.8839 10.2507C92.4971 10.2507 93.0262 10.0373 93.4564 9.616C93.6676 9.41522 93.8348 9.17294 93.9475 8.90444C94.0602 8.63594 94.1159 8.34705 94.1111 8.056C94.1111 7.44267 93.8906 6.916 93.4564 6.49333C93.2465 6.28542 92.9966 6.12202 92.7218 6.01295C92.4469 5.90389 92.1528 5.85141 91.8572 5.85867C91.2439 5.85867 90.7148 6.072 90.2833 6.49333C90.0723 6.69453 89.9054 6.93711 89.793 7.20581C89.6805 7.47451 89.625 7.76352 89.6299 8.05467C89.6299 8.668 89.8491 9.19333 90.2819 9.616ZM62.9487 10.2507C62.3074 10.2507 61.7783 10.0373 61.3468 9.616C61.1361 9.41494 60.9694 9.17254 60.8572 8.90407C60.745 8.63559 60.6897 8.34685 60.6948 8.056C60.6948 7.44267 60.9139 6.916 61.3468 6.49333C61.7783 6.072 62.3087 5.85867 62.922 5.85867C63.5606 5.85867 64.0897 6.072 64.5213 6.49333C64.9541 6.916 65.1746 7.44133 65.1746 8.05467C65.1746 8.668 64.9541 9.19333 64.5213 9.616C64.3149 9.82161 64.0692 9.98375 63.7989 10.0928C63.5285 10.2018 63.2389 10.2555 62.9474 10.2507H62.9487ZM79.898 25.7333H83.7138L88.7468 11.96H84.9323L81.9462 20.5973L79.2754 11.96H75.4676L72.9077 20.5693L69.8722 11.96H65.9789L71.1455 25.7333H75.0147L77.4049 17.3653L79.898 25.7333Z" fill="white"></path>
+            </g>
+            <defs>
+              <clipPath id="clip0_4_2">
+                <rect width="163" height="32" fill="white"></rect>
+              </clipPath>
+            </defs>
+          </svg>
+        </span>
+      </div>
+    </header>
+    <div id="root">
+      <div class="kb-full-page-vertical-align">
+        <style>
+          :root {
+            --clip: polygon(100% 81%, 81% 81%, 81% 20%, 20% 20%, 20% 81%, 81% 81%, 81% 100%, 0% 100%, 0% 0%, 100% 0%);
+            --mask-0: 52px 52px, -50px -51px;
+            --mask-1: 52px -13px, -50px -51px;
+            --mask-2: 14px -13px, -50px -51px;
+            --mask-3: 14px -13px, -51px 13px;
+            --mask-4: 14px -13px, -13px 13px;
+          }
+          @keyframes loader {
+            0% {
+              opacity: 0;
+              -webkit-mask-position: var(--mask-0);
+                      mask-position: var(--mask-0);
+            }
+            20% {
+              -webkit-mask-position: var(--mask-1);
+                      mask-position: var(--mask-1);
+            }
+            40% {
+              -webkit-mask-position: var(--mask-2);
+                      mask-position: var(--mask-2);
+            }
+            60% {
+              -webkit-mask-position: var(--mask-3);
+                      mask-position: var(--mask-3);
+              opacity: 1;
+            }
+            80% {
+              -webkit-mask-position: var(--mask-4);
+                      mask-position: var(--mask-4);
+              opacity: 0.25;
+            }
+            100% {
+              -webkit-mask-position: var(--mask-4);
+                      mask-position: var(--mask-4);
+              opacity: 0;
+            }
+          }
+          .loader {
+            opacity: 0;
+            clip-path: var(--clip);
+            animation: 1.4s loader infinite linear;
+            -webkit-mask: linear-gradient(#000, #000), linear-gradient(#000, #000);
+                    mask: linear-gradient(#000, #000), linear-gradient(#000, #000);
+            -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+            -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+            -webkit-mask-position: var(--mask-4);
+                    mask-position: var(--mask-4);
+            max-width: 4rem;
+            max-height: 4rem;
+          }
+        </style>
+        <svg class="loader" viewBox="0 0 64 64" fill="none" aria-label="loading" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#2E8752" d="M13 51V13l-8.7678 8.768C1.8389 24.1613 0 26.9368 0 30.3213v33.6792h51V51H13Z"></path>
+          <path fill="#19E480" d="M51 0H30.3168c-3.3851 0-6.1557 1.8387-8.549 4.232L13 13h38v38h13V0H51Z"></path>
+        </svg>
+      </div>
+      <noscript>
+        <p style="text-align: center;">This website requires JavaScript to be enabled.</p>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T58RVSMP" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+      </noscript>
+    </div>
+  
+
+</body></html>

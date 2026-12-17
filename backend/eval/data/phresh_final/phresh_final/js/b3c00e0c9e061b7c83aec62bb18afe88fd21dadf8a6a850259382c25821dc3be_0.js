@@ -1,0 +1,1 @@
+WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Material Symbols Rounded:300,regular,500","Plus Jakarta Sans:regular,500,600,700,800,italic,500italic,600italic,700italic,800italic","Bebas Neue:regular"]  }});

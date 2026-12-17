@@ -1,0 +1,2 @@
+(function(c,e){var f=[],g=function(){for(var a=arguments.length,b=Array(a),d=0;d<a;d++)b[d]=arguments[d];return c.spotAds.conv.q.push(b)},a="script",b=e.getElementsByTagName(a);b=b[b.length-1];a=e.createElement(a);a.async=!0;a.id="spotevents";a.src="https://pixel-static.spotify.com/conversion.min.js";try{c.spotAds?!c.spotAds.conv&&(c.spotAds.conv={q:f,sdk:g}):c.spotAds={conv:{q:f,sdk:g}},b.parentNode.appendChild(a)}catch(h){}})(window,document);window.spotAds.conv.sdk("init","1845535171");
+window.spotAds.conv.sdk("track","PAGE_VIEW");

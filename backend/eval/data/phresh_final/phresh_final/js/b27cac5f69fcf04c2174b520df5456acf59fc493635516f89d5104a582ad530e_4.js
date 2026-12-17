@@ -1,0 +1,1 @@
+var SF_LDATA = {"ajax_url":"https:\/\/www.futurefilmfestival.it\/wp-admin\/admin-ajax.php","home_url":"https:\/\/www.futurefilmfestival.it\/it\/","extensions":[]};

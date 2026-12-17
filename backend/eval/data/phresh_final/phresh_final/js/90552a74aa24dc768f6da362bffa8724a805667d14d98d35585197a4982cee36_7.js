@@ -1,0 +1,1 @@
+var __st={"a":12685407,"offset":-25200,"reqid":"0e870626-52a0-434e-a92a-c3829d6dfbe9-1760323683","pageurl":"infinity-cable-products.com\/blogs\/compare\/best-gauge-for-speaker-wire","s":"articles-588062163188","u":"c5b67965f396","p":"article","rtyp":"article","rid":588062163188};

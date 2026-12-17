@@ -1,0 +1,1 @@
+document.addEventListener("wpcf7mailsent",function(a){dataLayer.push({event:"wpcf7successfulsubmit",CF7formID:a.detail.contactFormId})},!1);

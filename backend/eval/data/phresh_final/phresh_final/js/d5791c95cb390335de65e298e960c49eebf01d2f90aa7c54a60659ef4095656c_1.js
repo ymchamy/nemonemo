@@ -1,0 +1,1 @@
+self.__next_f.push([1,"1:HL[\"/_next/static/css/7842686bd70a1bd9.css\",\"style\",{\"crossOrigin\":\"\"}]\n0:\"$L2\"\n"])

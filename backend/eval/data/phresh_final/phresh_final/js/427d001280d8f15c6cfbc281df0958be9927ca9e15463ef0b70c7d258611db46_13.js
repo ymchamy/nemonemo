@@ -1,0 +1,1 @@
+AppRegistry.registerApp({applicationId:'lst-eService-buttons|1.0.0',htmlElementId:'svid12_535d931118f5376b5ee2c689',route:'/',portletId:'12.535d931118f5376b5ee2c689',locale:'sv',defaultLocale:'en',webAppId:'lst-eService-buttons',webAppVersion:'1.0.0',webAppAopId:'360.454d12f618c809f71173c56',webAppImportTime:'1729755486854',requiredLibs:{"react":"17.0.2"}});

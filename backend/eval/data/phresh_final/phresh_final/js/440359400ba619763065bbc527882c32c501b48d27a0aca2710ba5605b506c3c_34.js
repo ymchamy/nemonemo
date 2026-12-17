@@ -1,0 +1,5 @@
+window.kickflip = {
+    ...(window.kickflip || {}),
+    cart: {"note":null,"attributes":{},"original_total_price":0,"total_price":0,"total_discount":0,"total_weight":0.0,"item_count":0,"items":[],"requires_shipping":false,"currency":"USD","items_subtotal_price":0,"cart_level_discount_applications":[],"checkout_charge_amount":0},
+    integrationSettings: {"integration_type":"customize_button","customize_button_text":"Customize","modal_width":85,"modal_height":85,"corner_radius":0,"close_button_color":"#FFFFFF","customize_button_class":"","customizer_height":80,"customizer_horizontal_padding":0,"customizer_vertical_padding":0,"advanced_mode":false,"add_button_selector":"","customizer_only_selector":"","hide_selectors":"","cart_advanced_mode":false,"cart_main_container_selector":"","cart_other_container_selectors":""},
+  };

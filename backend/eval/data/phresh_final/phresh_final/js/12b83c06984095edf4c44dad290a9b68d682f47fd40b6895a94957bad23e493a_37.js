@@ -1,0 +1,1 @@
+window.productLabels = [{"rule":"new","background":"background: #51B577;","text":"New"},{"rule":"sale","background":"background: #D14648;","text":"Sale"},{"rule":"customise","background":"background: #8096AF;\r\n","text":"Customise"}];

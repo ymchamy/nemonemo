@@ -1,0 +1,1 @@
+var sbiajaxurl = "https://walkoffame.com/wp-admin/admin-ajax.php";

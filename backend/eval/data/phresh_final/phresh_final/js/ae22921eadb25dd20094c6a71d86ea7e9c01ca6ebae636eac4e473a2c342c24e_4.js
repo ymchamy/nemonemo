@@ -1,0 +1,1 @@
+window.taboola_pixel_id_array = []

@@ -1,0 +1,11 @@
+var Shopify = Shopify || {};
+Shopify.shop = "dynamic-brands-rva.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"USD","rate":"1.0"};
+Shopify.country = "US";
+Shopify.theme = {"name":"Enterprise - New Theme For Bag ...","id":181139898680,"schema_name":"Enterprise","schema_version":"2.0.0","theme_store_id":1657,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "bagboy.com/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";

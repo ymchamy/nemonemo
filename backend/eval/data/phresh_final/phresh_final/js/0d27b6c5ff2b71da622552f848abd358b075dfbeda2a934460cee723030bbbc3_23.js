@@ -1,0 +1,1 @@
+""!=document.location.search&!sessionStorage.getItem("queryparams")&&(console.log("Query Params: "+String(document.location.search)),console.log("queryparams value: "+String(!sessionStorage.getItem("queryparams"))),sessionStorage.setItem("queryparams",document.location.search),console.log("Session Storage Item: queryparams set to: "+String(document.location.search)));

@@ -1,0 +1,1 @@
+var logState = 'Log In';

@@ -1,0 +1,1 @@
+if (typeof jQuery == 'undefined') {document.write('<script src="/Resources/libraries/jQuery/03_05_01/jquery.js" type="text/javascript"></' + 'script>');}

@@ -1,0 +1,3 @@
+var axel = Math.random() + "";
+var a = axel * 10000000000000;
+document.write('<iframe src="https://urldefense.com/v3/__https://4371413.fls.doubleclick.net/activityi;src=4371413;type=conve0;cat=round0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=$*7BGDPR*7D;gdpr_consent=$*7BGDPR_CONSENT_755*7D;ord=__;JSUlJQ!!CHxsMZu7wRvZGA!Df34kiVAKR4nr_7W8nTZEW6loL7Rv4LdaqaelAMRtPBQRjyJgcJwoq7RUlEMXaRLf4z9XcA$ ' + a + '?" width="1" height="1" frameborder="0" style="display:none"></iframe>');

@@ -1,0 +1,1 @@
+var generatepressMenu = {"toggleOpenedSubMenus":true,"openSubMenuLabel":"Open Submenu","closeSubMenuLabel":"Close Submenu"};

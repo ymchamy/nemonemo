@@ -1,0 +1,5 @@
+sample_id,url,label,url_sha256
+PT04,https://example.com:81/,정상,
+PT05,http://info.cern.ch/,정상,
+PT06,https://www.rfc-editor.org/rfc/rfc2616.txt,정상,
+PT03,http://127.0.0.1/,정상,

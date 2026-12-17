@@ -1,0 +1,1 @@
+window.gtranslateSettings = {"default_language":"en","url_structure":"sub_domain","languages":["en","zh-CN","ar","ja","ko","es","fr","it","th","vi","de","ru"],"wrapper_selector":".gtranslate_wrapper","switcher_horizontal_position":"right","float_switcher_open_direction":"bottom"}

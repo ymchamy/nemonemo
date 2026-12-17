@@ -1,0 +1,1 @@
+//$(function(){$("img").lazyload({placeholder:"/img/images/spacer.gif", effect:"fadeIn", failurelimit:"50"});});

@@ -1,0 +1,2 @@
+var _b = _b || {}, BV = BV || {}; _b.init = [];   
+    document.documentElement.className += ' bv-js ';

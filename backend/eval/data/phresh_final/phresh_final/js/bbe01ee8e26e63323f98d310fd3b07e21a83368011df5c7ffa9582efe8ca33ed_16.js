@@ -1,0 +1,1 @@
+var endurance_ajax = {"admin_url":"https:\/\/www.endurancewarranty.com\/wp-admin\/admin-ajax.php"};

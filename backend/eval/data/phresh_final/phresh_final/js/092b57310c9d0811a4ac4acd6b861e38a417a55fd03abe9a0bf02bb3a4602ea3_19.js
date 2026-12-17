@@ -1,0 +1,1 @@
+window.yjDataLayer=window.yjDataLayer||[];function ytag(){yjDataLayer.push(arguments)}ytag({type:"ycl_cookie",config:{ycl_use_non_cookie_storage:!0}});

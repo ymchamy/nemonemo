@@ -1,0 +1,2974 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NaTHNaC - Tetanus</title>
+
+    <link rel="icon" href="/img/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;900&amp;family=Titillium+Web:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/bootstrap.min.css">
+    <link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/slick.css">
+        <link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/thp-styles.css?v=1.0.3">
+            <!--<link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/thp-styles-upd.css?v=65" />-->
+    <link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/jquery.cookiebar.css">
+        <link rel="stylesheet" media="screen" href="https://travelhealthpro.org.uk/css/custom.css">
+    <script src="https://connect.facebook.net/en_US/all.js?hash=64464efac61eee46d1d46cff02a26a6b" async="" crossorigin="anonymous"></script><script type="text/javascript" async="" charset="utf-8" src="https://www.gstatic.com/recaptcha/releases/KmpMK968ITgSdSG_2lbUmd1o/recaptcha__en.js" crossorigin="anonymous" integrity="sha384-qWlX9DATG60zGx212yddKhWx0Vfq1aHzjo55NjxKQLqy/5cVwdHENaAyGpD+m8l6"></script><script id="facebook-jssdk" src="//connect.facebook.net/en_US/all.js"></script><script async="" src="//www.google-analytics.com/analytics.js"></script><script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+     <!--<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAQXHDp2nk55e9uBWCIBHeVYOW-b12Dujc&libraries=places"></script>-->
+<style>
+.content-section .resource-sec h2{
+    color:black!important;
+    font-size: 24px !important;
+    font-family: var(--fontPrimary) !important;
+    font-weight: 700 !important;
+    margin-top: 40px;
+}
+.content-section .resource-sec ul li a{
+    /*color : black!important;*/
+}
+    /*.country-content-sec img{*/
+    /*    width:auto;*/
+    /*}*/
+    /*.country-content-sec .image-fluid img{*/
+    /*    width:845px;*/
+    /*}*/
+</style>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-61846429-1', 'auto');
+  ga('send', 'pageview');
+</script>
+<script>
+  window.fbAsyncInit = function() {
+    // init the FB JS SDK
+    FB.init({    
+      appId      : 1254214971260561,                        
+      status     : true,                                 
+      xfbml      : true                                  
+    });
+
+  };
+ 
+  // Load the SDK asynchronously
+  (function(d, s, id){
+     var js, fjs = d.getElementsByTagName(s)[0];
+     if (d.getElementById(id)) {return;}
+     js = d.createElement(s); js.id = id;
+     js.src = "//connect.facebook.net/en_US/all.js";
+     fjs.parentNode.insertBefore(js, fjs);
+   }(document, 'script', 'facebook-jssdk'));
+
+function FBShareOp(ids){
+  var name = jQuery(".name-"+ids).val();
+  var desc = jQuery(".desc-"+ids).val();
+  var imgs = jQuery(".imgs-"+ids).val();
+  var urls = jQuery(".urls-"+ids).val();
+  var product_name   = name;
+  var description    = desc;
+  var share_image    = imgs;
+  var share_url    = urls;  
+  var share_capt     = urls;
+
+  	description = description.replace(urls, '');
+
+    FB.ui({
+        method: 'feed',
+        name: product_name,
+        link: share_url,
+        picture: share_image,
+        caption: share_capt,
+        description: description
+
+    }, function(response) {
+        if(response && response.post_id){}
+        else{}
+    });
+
+}
+function mailShareOp(ids){
+  var name = jQuery(".name-"+ids).val();
+  var desc = jQuery(".desc-"+ids).val();
+  var imgs = jQuery(".imgs-"+ids).val();
+  var urls = jQuery(".urls-"+ids).val(); 
+//   modal.style.display = "block";
+    $('#po_title').val(name);
+     $('#po_url').val(urls);
+     $('#shcesc').val(desc);
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0RRN3757LQ"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0RRN3757LQ');
+</script>
+<style type="text/css" data-fbcssmodules="css:fb.css.base css:fb.css.dialog css:fb.css.iframewidget">.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https://connect.facebook.net/rsrc.php/v4/yd/r/Cou7n-nqK52.gif) no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100%;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100%}.fb_dialog.fb_dialog_mobile.loading{background:url(https://connect.facebook.net/rsrc.php/v4/ya/r/3rhSv5V8j3o.gif) #fff no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100%}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100%;position:absolute;width:100%;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100%}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https://connect.facebook.net/rsrc.php/v4/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https://connect.facebook.net/rsrc.php/v4/yD/r/t-wz8gw1xG1.png);background-position:50% 50%;background-repeat:no-repeat;height:24px;width:24px}@keyframes rotateSpinner{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100%}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100%}
+</style></head>
+
+<body>
+  
+        
+    
+    <main class="page-wrapper">
+
+        <header>
+            <div class="topbar">
+                <div class="container">
+                    <div class="topbar-container">
+                        <a href="https://nathnac.net/" class="back-to-site" area-label="Go to the nathnac.net">
+                            <img src="https://travelhealthpro.org.uk/img/NaTHNaC-logo.svg" alt="NaTHNac">
+                        </a>
+                        <ul class="top-menu">
+                            <li><a href="https://travelhealthpro.org.uk/about">About Us</a></li>
+                            <!--<li><a href="https://travelhealthpro.org.uk/press.php">Press</a></li>-->
+                            <li><a href="https://travelhealthpro.org.uk/contact">Contact</a></li>
+                            <!--<li class="dropdown">-->
+                            <!--    <a class="dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">-->
+                            <!--      More-->
+                            <!--    </a>-->
+                            <!--    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">-->
+                            <!--      <li><a class="dropdown-item" href="#">Menu 1</a></li>-->
+                            <!--      <li><a class="dropdown-item" href="#">Menu 2</a></li>-->
+                            <!--     </ul>-->
+                            <!--  </li>-->
+                        </ul>
+                        <div class="search-box ">
+                            <form method="get" id="searchform" action="https://travelhealthpro.org.uk/search.php">
+                                <input type="text" placeholder="Search TravelHealthPro" aria-label="Search TravelHealthPro" value="" name="s" id="s">
+                                <button type="submit" id="searchsubmit" name="ge_srch" class="btn-search" aria-label="Search TravelHealthPro website"></button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="navbar">
+                <div class="container">
+                    <a href="https://travelhealthpro.org.uk/index.php" class="site-logo" aria-label="Go to the travelhealthpro.org.uk Homepage">
+                        <img src="https://travelhealthpro.org.uk/img/THP-logo.svg" alt="Travel Health Pro Logo">
+                    </a>
+
+                    <a href="javascript:;" class="mobile-nav-toggle" aria-label="Toggle Navigation">
+                        <img src="https://travelhealthpro.org.uk/img/icon-menu.svg" alt="Menu Toggle">
+                    </a>
+                    <ul class="main-nav">
+                        <li class=""><a href="https://travelhealthpro.org.uk/countries"><span>COUNTRY</span>INFORMATION</a></li>
+                        <li class=""><a href="https://travelhealthpro.org.uk/latest-news"><span>LATEST</span>NEWS</a></li>
+                        <li class=""><a href="https://travelhealthpro.org.uk/outbreaks"><span>OUTBREAK</span>SURVEILLANCE</a></li>
+                        <li class="active"><a href="https://travelhealthpro.org.uk/topics"><span>TOPICS </span>IN BRIEF</a></li>
+                        <li class=""><a href="https://travelhealthpro.org.uk/factsheets"><span>FACTSHEETS</span>&amp; RESOURCES</a></li>
+                        <li class=""><a href="https://travelhealthpro.org.uk/world-overview"><span>WORLD</span>OVERVIEW</a></li>
+                        <li class="mb-menu-item">
+                            <hr>
+                        </li>
+                        <li class="mb-menu-item"><a href="https://travelhealthpro.org.uk/about.php">About</a></li>
+                        <!--<li class="mb-menu-item"><a href="https://travelhealthpro.org.uk/press.php">Press</a></li>-->
+                        <li class="mb-menu-item"><a href="https://travelhealthpro.org.uk/contact.php">Contact</a></li>
+                        <!--<li class="mb-menu-item" data-bs-toggle="collapse" data-bs-target="#sub-menu">-->
+                        <!--    <a href="javascript:;" class="dropdown-toggle"> More</a>-->
+                              
+                        <!--      <div class="collapse navbar-collapse" id="sub-menu">-->
+                        <!--    <ul class="navbar-nav me-auto">-->
+                        <!--      <li><a class="mb-menu-item" href="#">Menu 1</a></li>-->
+                        <!--      <li ><a class="mb-menu-item" href="#">Menu 2</a></li>-->
+                        <!--     </ul>-->
+                        <!--     </div>-->
+                        <!--  </li>-->
+                    </ul>
+                </div>
+            </div>
+        </header>
+                   <style>
+   .icon_qrcode img {
+  width: 94px !important;
+  margin: 0;
+}
+</style>
+        <hr>
+      <section class="main-content">
+         <div class="container">
+            <nav aria-label="breadcrumb">
+               <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="https://travelhealthpro.org.uk/">Home</a></li>
+                  <li class="breadcrumb-item"><a href="https://travelhealthpro.org.uk//topics.php">Topics in Brief</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Tetanus</li>
+               </ol>
+            </nav>
+         </div>
+         <div class="container">
+            <div class="row">
+               <!--article content section-->
+               <div class="col-12 col-lg-8 ">
+                <div class="content-section d-block pe-0 pe-lg-4">
+                    <div class="col-12 col-lg-12 share d-flex justify-content-between align-items-center">
+                        <div>
+                        <!--<h6>23 November 2018</h6>-->
+                        </div>
+                        <div class="d-flex">
+                         <a href="javascript:;" class="d-flex" data-bs-toggle="modal" data-bs-target="#shareModal">
+                            <div class="shareIt d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#shareModal">
+                            <span>Share</span>
+                         </div>
+                         </a>
+                         </div>
+                      </div>
+                             <!-- Modal -->
+                     <!-- Modal -->
+                      
+                      <div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header border-0 p-0">
+                            <button type="button" class="share_btn_close btn-close" data-bs-dismiss="modal" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.292786 0.29302C0.480314 0.105549 0.734622 0.000233689 0.999786 0.000233689C1.26495 0.000233689 1.51926 0.105549 1.70679 0.29302L7.99979 6.58602L14.2928 0.29302C14.385 0.19751 14.4954 0.121328 14.6174 0.0689187C14.7394 0.0165097 14.8706 -0.0110765 15.0034 -0.0122303C15.1362 -0.0133841 15.2678 0.0119176 15.3907 0.0621985C15.5136 0.112479 15.6253 0.186732 15.7192 0.280625C15.8131 0.374518 15.8873 0.48617 15.9376 0.609066C15.9879 0.731962 16.0132 0.863642 16.012 0.996421C16.0109 1.1292 15.9833 1.26042 15.9309 1.38242C15.8785 1.50443 15.8023 1.61477 15.7068 1.70702L9.41379 8.00002L15.7068 14.293C15.8889 14.4816 15.9897 14.7342 15.9875 14.9964C15.9852 15.2586 15.88 15.5094 15.6946 15.6948C15.5092 15.8802 15.2584 15.9854 14.9962 15.9877C14.734 15.99 14.4814 15.8892 14.2928 15.707L7.99979 9.41402L1.70679 15.707C1.51818 15.8892 1.26558 15.99 1.00339 15.9877C0.741189 15.9854 0.490376 15.8802 0.304968 15.6948C0.11956 15.5094 0.0143908 15.2586 0.0121124 14.9964C0.00983399 14.7342 0.110628 14.4816 0.292786 14.293L6.58579 8.00002L0.292786 1.70702C0.105315 1.51949 0 1.26518 0 1.00002C0 0.734856 0.105315 0.480548 0.292786 0.29302Z" fill="black"></path>
+</svg>
+</button>                              </div>
+                            
+                    <div class="modal-body">
+                        <h3>SHARE<span>PAGE</span></h3>
+                        <div class="model_image d-flex justify-content-between">
+                                                         <img src="https://travelhealthpro.org.uk/media_lib/mlib-uploads/full/Tetanus.jpg" class="img-fluid" aria-label="Polio">
+                                                          <div>
+                              <div class="two-line-limit">
+                                    Tetanus                              </div>
+                             </div>
+                        </div>
+                        <div class="sw-links">
+                            <div class="row justify-content-center share_model">
+
+                                                                                     <div class="row justify-content-between">
+                                <input type="hidden" value="Tetanus" class="name-168">
+                                <input type="hidden" value="Tetanus is a vaccine-preventable disease caused by a toxin produced by" class="desc-168">
+                                <input type="hidden" value="https://travelhealthpro.org.uk/media_lib/mlib-uploads/full/Tetanus.jpg" class="imgs-168">
+                                <input type="hidden" value="https://travelhealthpro.org.uk/disease/168/tetanus" class="urls-168">
+            
+                            <div class="col-12 col-lg-3 text-center">
+                                <!--<div >-->
+                                <a onclick="window.open('http://www.facebook.com/sharer.php?s=100&amp;p[title]=Tetanus&amp;p[summary]=Tetanus+is+a+vaccine-preventable+disease+caused+by+a+toxin+produced+by+the+bacteria+%3Cem%3EClostridium+tetani%3C%2Fem%3E.+and+spores+are+found+in+soil+throughout+the+world&amp;p[url]=https://travelhealthpro.org.uk/disease/168/tetanus&amp;&amp;p[images][0]=https%3A%2F%2Ftravelhealthpro.org.uk%2F%2Fimage%2FTravel-Health-Pro.png', 'sharer', 'toolbar=0,status=0,width=548,height=325');" target="_parent" href="javascript: void(0)" class="icon_fb">
+                                    <!--<img src="/img/socailmedia-icon/icon-fb.svg" alt="" class="socail_icon" />-->
+                                    <svg width="26" height="50" viewBox="0 0 26 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M23.8499 28.4016L25.1452 19.5292H17.0461V13.7716C17.0461 11.3443 18.1774 8.97829 21.8048 8.97829H25.4868V1.42442C25.4868 1.42442 22.1455 0.825012 18.9508 0.825012C12.2809 0.825012 7.9212 5.07448 7.9212 12.7672V19.5292H0.50708V28.4016H7.9212V49.85H17.0461V28.4016H23.8499Z" fill="black"></path>
+                                    </svg>
+                                </a>
+                                <!--</div>-->
+                            </div>
+                            <!--<div class="col-12 col-lg-3 text-center"><a onclick="FBShareOp('168');" href="javascript:;"><img src="img/circle_facebook_icon1.svg" alt="" style="width:55px;height:55px;"/><span class="d-block">Facebook</span></a></div>-->
+                            <div class="col-12 col-lg-3 text-center"> 
+                            <!--<div >-->
+                                <a href="http://x.com/share?url=https://travelhealthpro.org.uk/disease/168/tetanus&amp;text=Tetanus " target="_blank" class="icon_tw">
+                                    <!--<img src="/img/socailmedia-icon/icon-x.svg" alt="" class="socail_icon"/>-->
+                                    <svg width="49" height="49" viewBox="0 0 49 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M29.454 20.7482L47.3231 0H43.0886L27.5729 18.0153L15.1806 0H0.887451L19.6271 27.2424L0.887451 49H5.12209L21.5071 29.9752L34.5943 49H48.8875L29.4529 20.7482H29.454ZM23.654 27.4824L21.7553 24.7697L6.64789 3.18421H13.1521L25.3439 20.6044L27.2427 23.3171L43.0906 45.9606H36.5865L23.654 27.4834V27.4824Z" fill="black"></path>
+                                    </svg>
+                                </a>
+                                <!--</div>-->
+                            </div>
+                            
+                            <div class="col-12 col-lg-3 text-center">
+                                <!--<div >-->
+                                <!-- <a onclick="mailShareOp('168');" href="javascript:;" id="emailmod" data-bs-toggle="modal" data-bs-target="#emailModal" data-bs-dismiss="modal" class="icon_mail">
+                                    <svg width="44" height="32" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M1.83333 0L0 1.77778V30.2222L1.83333 32H42.1667L44 30.2222V1.77778L42.1667 0H1.83333ZM3.66667 5.79674V28.4444H40.3333V5.79615L21.9998 21.9582L3.66667 5.79674ZM37.4242 3.55556H6.57521L21.9998 17.1529L37.4242 3.55556Z" fill="black"/>
+                                    </svg>
+                                    </a> -->
+                                    <!--</div>-->
+                                                                        <a href="mailto:?subject=TravelHealthPro - Topics in Brief - Tetanus&amp;body=Information shared from TravelHealthPro.%0D%0Ahttps://travelhealthpro.org.uk/disease/168/tetanus" id="emailmod" class="icon_mail">
+                                       <svg width="44" height="32" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path fill-rule="evenodd" clip-rule="evenodd" d="M1.83333 0L0 1.77778V30.2222L1.83333 32H42.1667L44 30.2222V1.77778L42.1667 0H1.83333ZM3.66667 5.79674V28.4444H40.3333V5.79615L21.9998 21.9582L3.66667 5.79674ZM37.4242 3.55556H6.57521L21.9998 17.1529L37.4242 3.55556Z" fill="black"></path>
+                                       </svg>
+                                    </a> 
+                            </div>
+                            
+                            <div class="col-12 col-lg-3 qrcode_section">
+                                <div class="icon_qrcode">
+                                 <!-- QR Code Display -->
+                                                                  <!--<a href="https://travelhealthpro.org.uk/disease/168/tetanus" target="_blank">-->
+                                    <div id="qrcode-168" style="display: inline-block; margin: 0 auto;" title="https://travelhealthpro.org.uk/disease/168/tetanus"><canvas width="150" height="150" style="display: none;"></canvas><img style="display: block;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAALfklEQVR4Xu2d63bcOAyDm/d/6O54nSaObBP6SGoybbDn7J8OrQsIgaA8Sd5+/fr1+/H/0v9+/+6Z4u3tLb3OaA1q3OOzY+w47vHz6LNtI9G4ZKOVNZB5SOyWqZ6sB7OaWDs4ESkVuaOkmliE8hexneAfh1fjWrF44r4o1iplUSXhuGwSO243u35CrHFO9exsSsi+VSwp+1nMFA4m1kWJIoQ1sa7LvIllYs2Kahg3HjATy8R6PrGIzBODS3YSte/ROOpaIDLvXb5D7TO7t8q4XZ2p8nmhYplYKoW1z02sCfysWBMgDSEm1gRmWWKpkkVusrPXFqT0ERUn3aWCOJq3sv7s7f/Ll0ITS1Hqup2PDlHWe5JDY2K9o7zqxM/RYo8iyjKOu2r9VqyLxBCwSSw58SbWtaL+VV1hxbNU2uzsKxJVWohaEA9LfClZA/GwJtYDLUIAVaJIorpiK99uIGswsS7qkxXrumSZWBdkIWbYxHohYhFjeowlVwgV35RdHylnao6upkDNQxqKrCfsXMPLv4SubHb2WXUQSFIjHzK7HhpH1k9iyTr+um83kM1lYytgW7EmrhuyiVHPrepaPO6OfAUHlbvs59/ywxRd9ywVQL/jXugV15sljnrOxHogpErhv3wQFEGyn5tYJlaWO+Fzbw95Xv5zhVF7r96SZ7usVSoU7WX0O5Ub/e/ArJNhJpYwv1fm+JiAVRevJlaC5sSzWLHO7fwqlU+k8vYRK5YVq5NPH2OliaX8Q7Ra8uKTxBKEstaysu/K+iKVJ+N2XehKD5s17xWACVlILAHYxDqjRTAxsW7YRkCMzDohM4kll6lk3G9RLDKpYmw2GdmEK3CJwpJvB4zzkhv978CI4ED2dupij6XQxNrhMbGujymxJV/Mu4llYnU1XSbWBZJWrAbF2pT/zzAE0MolHanzxHNlW/LO9RDVjzxWVy5UnrKe8OSpht8PO/0NUmXWCaCdibxLTpaQqglQ4xIcTKwHAiaW9l9bhIm142TFEmSIWu4rdTOxJojVVbLINwCUJzgmk8TOdjtUdZ6B0bgmsu/OWOL7lvwktDJ2xDASBSBJzhKUJIqoHbEaZA2dsSaWcuDD553gE2Uk5r3rq0aVg4qIdbx5J/kg6kASR9ZAxiWgVGIJLpFqRqqvOlNCWII3GfcpX5shBCAbJeNWyIIATf69H0WWrjs6Nc8s/rJ0W7H0VYqJdaabifWOiRVrB+LlFEt5B7JgIutq3jufok4UUaHZ8qCuKipdIllDV2xkNZQNmfZYKsEm1p5OhdOsYSfjdBFJEZ90pibWBRnIIYm6N5VwUp7VWCs+t2Jd+CiXwjrV2ojVdXmmZJycVBIbQUlAqqhQVOpW4av8zizF1DjHz1WOl3zRT01KyEJiTSzu88hBMLEuGGbF0rq1TLGiqYlnqZSSinHW0OUiSAk7zlBRboLhKsxKOZ+9eS9NAl5zrAIpRyldWiqlmuw1S+7OfaP1mlga+mxSrVgaW/nVZFJGicmeWNryEBNrhxgp1hY/k5lOY9fViXQZcrI3hZVSqbu9K6tBxo3wjbxbBYdxfdO/KpJMSkCojGtiKZprlSGvaYifNLEuJF6px4qyr+Ykh9WKBZNKwFd+oOukkmuBMTa6cFRKrrVqzhd14XAqhceuUCUuuqMhMkkA7VKH2UTQuOy+t3myTQFZY1bpsFkffxLaxCJpOseaWDsmVqwaj05Pm1g3xNpszgzWxLPMjPcnhoxb8R3f0UEqa5EtUwSzyNeNSkPwVbHprrBiWld1LRGhTaxrM0/Me5S3tnssE+u6BJDGxIq11Uvxl1GeAZKSXyvWNdlnlYbgq2KX/LYZRcLjRpUPIX4tG6sORWU/s0nNrv3quUg1s4dve46Ma2JdtMrK8EbJIXdTitBZshECEOKTcU0sE+uDW6q8mVjwqCvlcCk8d5QKs/TPFXZdDFZOCblCICUqW+oUnyuYRb5UzTtb7kgu1K2AiTXR8a5KaraJUWqRNegm1jtyViyiVedytv0LuSAlijv9c4VkC8qTRJuJJJacKHKq1XrJ3klsV3l+VukmJDSxYCkkxFGxJpZCaPhcKYAVawfMxDKxIAJz4T+WWMSsZTuR8TkyZ8W8k3nI3uYo9TzFUtcCXXtb9kU/ssDsSVXvFYm5NLH0EVCW5jiCiXVzVRGBRA6NTtdnRPaAkTmsWImEuxRyiq26hkGKRU7qqk7vuAYizQRyBTZ5+UrWuwozUubJ3qLY0yF//MPHd94VwBFoq0AiiSJkIqWPgE/WuwozE+uRBXWbThJlYu0I/NXEGpNIZDIiQJehrahvZHjJQYgw2j5bpVhdFkZ14WEes6XQxNoRqBDYxJqoMVYsDRLpYl9BNa1YFzmtKMkrJPUV1rCMWM9QoYoPIRuPYivjZP3MaLLJQejELLt+5TXDr82YWGfYCQEU+NlrDBPrHYGuZJBERaVEqQVp17MnXq1BO7bPCOLdnpULK9ZFZ2di7aStEDb8pSDZVygVz0LmJKePKEBFhZ7xrMKX4ELwjvZ2ele4EfPugeykauPH+UisKm9d5HkGObY5sgRQmGXHreBnYlXQE+VBDa084iyh/wpiHW/eI0VQoGTVTanQKr8Tqea4plV7O86j5iAqtGpc0sWGP7AavXJQp0ad3rvPybgE7ApBVdJn9xqtV81B9mpiXWTExLqmqYk1e3xv4kysH0Ys4jsUOaISqzxXJPPZcTv9I7EPs3sh2I/dJimxKpZ089Mei2zOxNrRUoQ1sS7UmZhhcoNrxdoR6DL6SoWIyluxLtQiIqxSFpWcO8DVuP+0Ym05uPPb5N6iomCzfr9SYqNnsx3XVbmb3UtnnMIlmiu7d3Vopt8VqgWYWJ1UYWOZWO94kdKC6vrhL1CpE0XUOEpzdi+MOnH0SxIreqVDJDRKFFGzCuBknux6K81FFs/RzFcODWmkCGFPL6FNrHMHRlSo0r19hxqbWAnpsmLtoBE1Jhe6BN/p35qsSgDZTHRSE3z6eIRsPLtehUN0heBSOJHdrhIwMdVtSNcaKl6CkLmy165nK+slz7YpVvakVgAzsTh6hBzj6ORZE+uBnhVrp1DnXaWJZWJ9CFMrsbYm4k5QicFVi+KizTsc0hSQvRHTHcVWWv3suFncr54jmKVf6ahLuq4Nkc2YWHMlLZsbkgsTC5bCMSlEqX+UYmVv3rOsVyaR3HqTNZAOskKWVapJvjdFYqP1Vg5C2ryTpJJTbmKdveV4GBVGJtYFOxVoWUJbsTRy6tqFvP6xYm1t8ecvjv4ffZdCrpqnbzdsuGou1yIqtfo4c4UA4w7ILXLUDZFxiSWIxq0Qn3yTllQPE+s9YybWWZVUKYzkxcQysb7wg9xNmVgTlduK9UTFIjWVsJd4IxIbrYHsRXkW4rEiTxh5LLJe4tXIuJ04fLl5J4swsbQsKjyz900m1o2fWXWnRNTiGNt5UskafiyxFOB3IKru4hnEItcAar1dJCTXLloPPyNInsi4lSuPsBSSBZPuwsTaU/YMxaoQycSaQC/bBRI/s8VmD5jyY8TTTsCRCiFNjBVrUI6RHCbWJwIvT6zIs6w6uRXFWmUJXsG7kRfLROa+RbFMrHOKFHlXlVgTa+K4kKaAkFslPdsdW7EmkkpOFEnqxNQfISYW7zZ/rGJ1teSRCVe+joCvxiIqdXeoKnN0PatU/OU9lol1plcXOVQ1IN/dOh3c7erlzz9WXgCvKoUm1j9ILMXou8+f9YpknL+L3NG45F6LKAsZN5sX9ZwSlrZ7LLUQE6v2a7MjfJWHyeYmes7EukHHilWjm4llYtUYNIHfFtJm3pesdusOhh+vIiUg+yqG+Dy1b3I/RpoNco1xXKPCM7sGhQOpCOHvblATzX6ugDiOQwhBThRZAzHSle9YmVizDJqUWCvWjoCJZWLdImDF2qEZcfgPlvMUuwBBQ50AAAAASUVORK5CYII="></div>
+                                 <!--</a>-->
+                                 </div>
+                            </div>
+                        </div>
+                        </div>
+                        </div>
+                    </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- modal -->
+                      <!-- Modal -->
+                      <div class="modal fade" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content border-0">
+                                <div class="email_cancel_btn">
+                                  <button type="button" class="email_btn_close btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                              
+                            <h3>SHARE<span>PAGE</span></h3>
+                            <div class="model_image d-flex justify-content-between">
+                                                         <img src="https://travelhealthpro.org.uk/media_lib/mlib-uploads/full/Tetanus.jpg" class="img-fluid" aria-label="Polio">
+                                                          <div>
+                                                              <div class="two-line-limit">
+                                    <p>Tetanus is a vaccine-preventable disease caused by a toxin produced by bacteria called <em>Clostridium tetani</em>. Tetanus spores are found in soil throughout the world. The disease is acquired when material containing these spores, such as soil, contaminates a wound. The toxin released from the bacteria may then attack the nerves of the brain and spinal cord. Tetanus is not spread by person to person contact.</p>
+<p>Tetanus-prone wounds include the following:</p>
+<ul>
+<li>Certain animal bites and scratches.</li>
+<li>Burns.</li>
+<li>Puncture type wounds in a contaminated environment e.g. gardening injuries.</li>
+<li>Eye injuries.</li>
+<li>Wounds containing foreign bodies.</li>
+<li>Bone fractures with broken skin.</li>
+<li>Wounds in people with bloodstream infections.</li>
+</ul>
+<p>Tetanus is found worldwide, but is more common in resource-poor countries with low vaccine coverage.</p>
+<p>Generalised tetanus is responsible for most cases; this is associated with intense, painful contraction and spasm of skeletal muscles. It usually causes lockjaw (trismus) characterised by facial muscles spasm. Other symptoms include: a stiff neck, forceful arching of the back, abnormal breathing and difficulty swallowing. Even with intensive medical support, death occurs in 10 to 20 percent of cases.</p>                                 </div>
+                                                              </div>
+                        </div>
+                            
+                            <div>
+                                 
+                                    <div class="modal-body p-0">
+                                      <form id="sharePostForm" class="align-items-center" action="" method="post">
+                                          <!--<div >-->
+                                                <div class="email_popup">
+                                                    <div class="modal-header email_modal border-0">
+                                                        <h5 class="modal-title">Enter Email address to share this post</h5>
+                                                    </div>
+                                                    <input type="email" placeholder="Enter Email address" class="form-control me-1" name="email">
+
+                                                    <!-- Honeypot field (invisible to users) -->
+                                                    <div style="display: none;">
+                                                      <input type="text" name="honeypot" id="honeypot" value="" autocomplete="off">
+                                                    </div>
+                                                    
+                                                    <input type="hidden" name="title" id="po_title">
+                                                    <input type="hidden" name="url" id="po_url">
+                                                    <input type="hidden" name="shcesc" id="shcesc">
+                                                </div>
+                                                
+                                                <div class="g-recaptcha my-2" data-sitekey="6LePoBorAAAAAH7YxCCtPQTqOQFjjay5-tEIvloA"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" width="304" height="78" role="presentation" name="a-gcplxrep4xhg" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LePoBorAAAAAH7YxCCtPQTqOQFjjay5-tEIvloA&amp;co=aHR0cHM6Ly90cmF2ZWxoZWFsdGhwcm8ub3JnLnVrOjQ0Mw..&amp;hl=en&amp;v=KmpMK968ITgSdSG_2lbUmd1o&amp;size=normal&amp;anchor-ms=20000&amp;execute-ms=15000&amp;cb=prgij4y4jldo"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div>
+                                            
+                                                <div>
+                                                    <input type="submit" name="sharepost" class="btn btn-default px-3 share_button" value="Share Post">
+                                                </div>
+                                            <!--</div>-->
+                                      </form>
+                                    </div>
+                                    
+                                    
+                                  </div>
+                              </div>
+                            </div>
+                            </div>
+                            <!---->
+                            <!-- Modal -->
+                                <div class="modal fade" id="shareSuccessModal" tabindex="-1" aria-labelledby="shareSuccessModalLabel" aria-hidden="true">
+                                  <div class="modal-dialog">
+                                    <div class="modal-content p-4">
+                                      <div class="modal-header">
+                                        <h3>SHARE<span>PAGE</span></h3>
+                                        <button type="button" class="btn-close mail_close_btn" data-bs-dismiss="modal" aria-label="Close"></button>
+                                      </div>
+                                      <div class="model_image d-flex justify-content-between">
+                                                         <img src="https://travelhealthpro.org.uk/media_lib/mlib-uploads/full/Tetanus.jpg" class="img-fluid" aria-label="Polio">
+                                                          <div>
+                                                              <div class="two-line-limit">
+                                    <p>Tetanus is a vaccine-preventable disease caused by a toxin produced by bacteria called <em>Clostridium tetani</em>. Tetanus spores are found in soil throughout the world. The disease is acquired when material containing these spores, such as soil, contaminates a wound. The toxin released from the bacteria may then attack the nerves of the brain and spinal cord. Tetanus is not spread by person to person contact.</p>
+<p>Tetanus-prone wounds include the following:</p>
+<ul>
+<li>Certain animal bites and scratches.</li>
+<li>Burns.</li>
+<li>Puncture type wounds in a contaminated environment e.g. gardening injuries.</li>
+<li>Eye injuries.</li>
+<li>Wounds containing foreign bodies.</li>
+<li>Bone fractures with broken skin.</li>
+<li>Wounds in people with bloodstream infections.</li>
+</ul>
+<p>Tetanus is found worldwide, but is more common in resource-poor countries with low vaccine coverage.</p>
+<p>Generalised tetanus is responsible for most cases; this is associated with intense, painful contraction and spasm of skeletal muscles. It usually causes lockjaw (trismus) characterised by facial muscles spasm. Other symptoms include: a stiff neck, forceful arching of the back, abnormal breathing and difficulty swallowing. Even with intensive medical support, death occurs in 10 to 20 percent of cases.</p>                                 </div>
+                                                              </div>
+                        </div>
+                                        <div class="modal-body post-mail">
+                                          <p>The post has been shared with</p>
+                                          <p><a href="" id="user_email"></a></p>
+                                        </div>
+                                    </div>
+                                  </div>
+                                </div>
+
+
+                              <!-- Modal -->
+                      <!-- modal -->
+                     <h1>Tetanus</h1>
+                     <!--<h5>Sub title if any</h5>-->
+                                          <img src="https://travelhealthpro.org.uk/media_lib/mlib-uploads/full/Tetanus.jpg" class="img-fluid" aria-label="Polio">
+                                                                                                  <p>Tetanus is a vaccine-preventable disease caused by a toxin produced by bacteria called <em>Clostridium tetani</em>. Tetanus spores are found in soil throughout the world. The disease is acquired when material containing these spores, such as soil, contaminates a wound. The toxin released from the bacteria may then attack the nerves of the brain and spinal cord. Tetanus is not spread by person to person contact.</p>
+<p>Tetanus-prone wounds include the following:</p>
+<ul>
+<li>Certain animal bites and scratches.</li>
+<li>Burns.</li>
+<li>Puncture type wounds in a contaminated environment e.g. gardening injuries.</li>
+<li>Eye injuries.</li>
+<li>Wounds containing foreign bodies.</li>
+<li>Bone fractures with broken skin.</li>
+<li>Wounds in people with bloodstream infections.</li>
+</ul>
+<p>Tetanus is found worldwide, but is more common in resource-poor countries with low vaccine coverage.</p>
+<p>Generalised tetanus is responsible for most cases; this is associated with intense, painful contraction and spasm of skeletal muscles. It usually causes lockjaw (trismus) characterised by facial muscles spasm. Other symptoms include: a stiff neck, forceful arching of the back, abnormal breathing and difficulty swallowing. Even with intensive medical support, death occurs in 10 to 20 percent of cases.</p>                                                                                                     <h2> Prevention</h2>
+                                                        <p>All travellers should be aware of the risk of accidents, thoroughly clean all wounds and seek appropriate medical attention. Further vaccines and / or immunoglobulin treatment may be recommended.</p>
+<h4>Tetanus vaccines</h4>
+<p>Travellers should have completed (or be up to date with) a primary UK vaccine course according to the NHS vaccination schedule. If visiting countries where medical facilities may be limited, a booster dose of a tetanus-containing vaccine is recommended if the last dose was more than ten years ago, even if five doses of vaccine have been given previously. This is a precautionary measure in case immunoglobulin (if recommended) is not available to the individual in the event of a tetanus-prone injury overseas.</p>
+<h4>Vaccination schedule</h4>
+<table>
+<tbody>
+<tr>
+<td><strong>Vaccine</strong></td>
+<td><strong>Schedule and age range</strong></td>
+</tr>
+<tr>
+<td>The&nbsp;<a href="https://www.gov.uk/government/publications/hexavalent-combination-vaccine-programme-guidance/hexavalent-dtapipvhibhepb-combination-vaccine-information-for-healthcare-practitioners" target="_blank">6-in-1 vaccine</a>: diphtheria, tetanus, acellular pertussis, polio,&nbsp;<em>Haemophilus influenzae</em>&nbsp;type b and hepatitis B (DTaP/IPV/Hib/HepB)</td>
+<td>Three doses: given at 8, 12 and 16 weeks of age and a fourth dose at 18 months of age</td>
+</tr>
+<tr>
+<td>The&nbsp;<a href="https://www.gov.uk/government/publications/pre-school-vaccinations-a-guide-to-vaccinations-from-2-to-5-years/pre-school-vaccinations-guide-to-vaccinations-from-2-to-5-years" target="_blank">4-in-1 vaccine</a>: diphtheria, tetanus, acellular pertussis and polio (dTaP/IPV)</td>
+<td>Single pre-school booster dose: given at 3 years, 4 months old or soon after</td>
+</tr>
+<tr>
+<td>The <a href="https://www.gov.uk/government/publications/a-guide-to-the-3-in-1-teenage-booster-tdipv/a-guide-to-the-3-in-1-teenage-booster-tdipv-vaccine" target="_blank">3-in-1 vaccine</a>: tetanus, diphtheria and polio (Td/IPV)</td>
+<td>Single booster dose: given at 13/14 years of age<br><br>A low dose diphtheria-containing vaccine should be offered to anyone aged 10 years or over whether they require the vaccine as part of a primary course or as a booster</td>
+</tr>
+<tr>
+<td>Diphtheria, tetanus, and acellular pertussis (Tdap)<br><br>From July 2024, a non-polio (IPV) containing pertussis vaccine is preferred but the diphtheria, tetanus, acellular pertussis, polio vaccine (dTaP/IPV) can be used for pregnant women if Tdap is contraindicated or unavailable [8]</td>
+<td>Single booster dose: offered to pregnant women 16 to 32 weeks gestation*</td>
+</tr>
+</tbody>
+</table>
+<h5>*Recommended for pregnant women between 16 to 32 weeks to protect unborn child against whooping cough (pertussis). Women may still be immunised after week 32 of pregnancy, but this may not offer as high a level of protection to the baby.</h5>                                                                                                     <h2> Resources</h2>
+                                                        <ul>
+<li><a href="https://www.gov.uk/government/publications/tetanus-the-green-book-chapter-30" target="_blank">UKHSA: Immunisation against infectious disease. Tetanus</a></li>
+<li><a href="https://www.gov.uk/government/collections/tetanus-guidance-data-and-analysis" target="_blank">UKHSA: Tetanus: guidance, data and analysis</a></li>
+<li><a href="https://www.who.int/health-topics/tetanus#tab=tab_1" target="_blank">WHO: Tetanus</a></li>
+<li>Further details on the vaccines can be found on the <a href="http://www.medicines.org.uk/emc/" target="_blank">Summary of Product Characteristics (SPC) on the electronic medicines compendium</a></li>
+</ul>                                       </div>
+                                  	                     <div class="postPagination">
+                     <div class="d-lg-flex align-items-center">
+                        <div class="col">
+                           <!--<div class="page_dates">
+                              <span>First published : 23 November 2018</span>
+                              <span>Last updated : 17 July 2025</span>
+                           </div>-->
+                        </div>
+                        <div class="col">
+                           <div class="page_pdf text-start text-lg-start">
+                              <a href="https://travelhealthpro.org.uk/pdfs/generate/diseases.php?dis=168" target="_blank">Download PDF</a>
+                           </div>
+                        </div>
+                        <!--<div class="col">-->
+                        <!--   <div class="page_direction">-->
+                        <!--      <a href="https://travelhealthpro.org.uk/disease/167/streptococcus-suis" class="m-0 mx-lg-4" >Previous</a>-->
+                        <!--      <a href="https://travelhealthpro.org.uk/disease/169/tick-borne-disease-viral">Next</a>-->
+                        <!--   </div>-->
+                        <!--</div>-->
+                     </div>
+                  </div>
+                  <div class="post_section section-tab-content">
+                     <h3>Explore more</h3>
+                     <div class="row">
+                                                 <div class="col-12 col-lg-6 btm-border">
+                           <div class="news-card">
+                              <!--<a href="javascript:;">
+                                   <figure>
+                                   <img src="../image/article.jpg" class="img-fluid">
+                                   </figure> 
+                                   </a>-->
+                          <h4><a href="https://travelhealthpro.org.uk/disease/113/malaria">Malaria</a></h4>
+                          <!--<p>Malaria is a serious and sometimes fatal disease, transmitted by the bite of an infected mosquito occurring in many tropical regions of the world</p>-->
+                          <p>Malaria is a serious and sometimes fatal disease, transmitted by the bite of an infected mosquito occurring in many tropical regions of the world</p>
+                          <!--<span class="updated-date">Updated: 21 October 2025</span>-->
+                      </div>
+                        </div>
+                                                <div class="col-12 col-lg-6 btm-border">
+                           <div class="news-card">
+                              <!--<a href="javascript:;">
+                                   <figure>
+                                   <img src="../image/article.jpg" class="img-fluid">
+                                   </figure> 
+                                   </a>-->
+                          <h4><a href="https://travelhealthpro.org.uk/disease/192/west-nile-virus">West Nile virus</a></h4>
+                          <!--<p>West Nile virus (WNV) is a type of flavivirus (like dengue or Zika) that can cause a potentially serious infection in humans</p>-->
+                          <p>West Nile virus (WNV) is a type of flavivirus (like dengue or Zika) that can cause a potentially serious infection in humans</p>
+                          <!--<span class="updated-date">Updated: 11 September 2025</span>-->
+                      </div>
+                        </div>
+                                                <div class="col-12 col-lg-6 btm-border">
+                           <div class="news-card">
+                              <!--<a href="javascript:;">
+                                   <figure>
+                                   <img src="../image/article.jpg" class="img-fluid">
+                                   </figure> 
+                                   </a>-->
+                          <h4><a href="https://travelhealthpro.org.uk/disease/49/ebola-disease">Ebola disease</a></h4>
+                          <!--<p>Ebola is an infectious disease caused by a virus (filovirus)</p>-->
+                          <p>Ebola is an infectious disease caused by a virus (filovirus)</p>
+                          <!--<span class="updated-date">Updated: 09 September 2025</span>-->
+                      </div>
+                        </div>
+                                                <div class="col-12 col-lg-6 btm-border">
+                           <div class="news-card">
+                              <!--<a href="javascript:;">
+                                   <figure>
+                                   <img src="../image/article.jpg" class="img-fluid">
+                                   </figure> 
+                                   </a>-->
+                          <h4><a href="https://travelhealthpro.org.uk/disease/138/oropouche-virus-disease">Oropouche virus disease</a></h4>
+                          <!--<p>Oropouche virus disease is an arboviral disease caused by the Oropouche virus (OROV) spread to humans mainly through the bite of an infected midge</p>-->
+                          <p>Oropouche virus disease is an arboviral disease caused by the Oropouche virus (OROV) spread to humans mainly through the bite of an infected midge</p>
+                          <!--<span class="updated-date">Updated: 19 August 2025</span>-->
+                      </div>
+                        </div>
+                                                <div class="col-12 col-lg-6 btm-border">
+                           <div class="news-card">
+                              <!--<a href="javascript:;">
+                                   <figure>
+                                   <img src="../image/article.jpg" class="img-fluid">
+                                   </figure> 
+                                   </a>-->
+                          <h4><a href="https://travelhealthpro.org.uk/disease/116/measles">Measles</a></h4>
+                          <!--<p>Measles is a highly infectious viral illness with the potential for serious and life-threatening complications</p>-->
+                          <p>Measles is a highly infectious viral illness with the potential for serious and life-threatening complications</p>
+                          <!--<span class="updated-date">Updated: 04 August 2025</span>-->
+                      </div>
+                        </div>
+                                             </div>
+                  </div>
+               </div>
+               <!-- ends article content section -->
+               <!--sidebar section-->
+               <div class="col-lg-4">
+                        
+
+<style>
+    .outbreak_details .status span{
+        font-size:14px;
+        min-height: 24px;
+    max-width: 250px !important;
+    padding: 4px 16px;
+    }
+    .rs-panel .sidebar_content a{
+        color: #fff !important;
+    }
+</style>
+
+<div class="rs-panel">
+                    <!--<div class="rs-widget index-group mt-3 mt-lg-0">-->
+                    <!--    <h4>Search by</h4>-->
+                    <!--    <form action="search.php" method="get" class="des-search">-->
+                    <!--        <select class="select-style" name="period">-->
+                                <!--<option value="" disabled selected hidden>Period</option>-->
+                    <!--            <option value="1" >Last month</option>-->
+                    <!--            <option value="6" >Last 6 months</option>-->
+                    <!--            <option value="year" >Last year</option>-->
+                    <!--            <option value="-1" >Before one year</option>-->
+                    <!--        </select>-->
+                    <!--        <select  name="coun" id="search-country-list" class="select-style">-->
+                                <!--<option value="" disabled selected hidden>Country</option>-->
+                    <!--            <option value="All">All</option>-->
+                    <!--            -->
+                    <!--            -->
+                    <!--            <option value="1" >Afghanistan</option>-->
+                    <!--            -->
+                    <!--            <option value="2" >Albania</option>-->
+                    <!--            -->
+                    <!--            <option value="3" >Algeria</option>-->
+                    <!--            -->
+                    <!--            <option value="263" >American Samoa, Guam, Northern Mariana Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="5" >Andaman and Nicobar Islands (India)</option>-->
+                    <!--            -->
+                    <!--            <option value="6" >Andorra</option>-->
+                    <!--            -->
+                    <!--            <option value="7" >Angola</option>-->
+                    <!--            -->
+                    <!--            <option value="8" >Anguilla</option>-->
+                    <!--            -->
+                    <!--            <option value="9" >Antarctica</option>-->
+                    <!--            -->
+                    <!--            <option value="10" >Antigua and Barbuda</option>-->
+                    <!--            -->
+                    <!--            <option value="11" >Argentina</option>-->
+                    <!--            -->
+                    <!--            <option value="12" >Armenia</option>-->
+                    <!--            -->
+                    <!--            <option value="14" >Ascension, St Helena, Tristan da Cunha</option>-->
+                    <!--            -->
+                    <!--            <option value="15" >Australia</option>-->
+                    <!--            -->
+                    <!--            <option value="16" >Austria</option>-->
+                    <!--            -->
+                    <!--            <option value="17" >Azerbaijan</option>-->
+                    <!--            -->
+                    <!--            <option value="18" >Azores (Portugal)</option>-->
+                    <!--            -->
+                    <!--            <option value="19" >Bahamas</option>-->
+                    <!--            -->
+                    <!--            <option value="20" >Bahrain</option>-->
+                    <!--            -->
+                    <!--            <option value="22" >Bangladesh</option>-->
+                    <!--            -->
+                    <!--            <option value="23" >Barbados</option>-->
+                    <!--            -->
+                    <!--            <option value="24" >Belarus</option>-->
+                    <!--            -->
+                    <!--            <option value="25" >Belgium</option>-->
+                    <!--            -->
+                    <!--            <option value="26" >Belize</option>-->
+                    <!--            -->
+                    <!--            <option value="27" >Benin</option>-->
+                    <!--            -->
+                    <!--            <option value="28" >Bermuda</option>-->
+                    <!--            -->
+                    <!--            <option value="29" >Bhutan</option>-->
+                    <!--            -->
+                    <!--            <option value="30" >Bolivia</option>-->
+                    <!--            -->
+                    <!--            <option value="31" >Borneo (Indonesia)</option>-->
+                    <!--            -->
+                    <!--            <option value="138" >Borneo (Malaysia)</option>-->
+                    <!--            -->
+                    <!--            <option value="32" >Bosnia and Herzegovina</option>-->
+                    <!--            -->
+                    <!--            <option value="33" >Botswana</option>-->
+                    <!--            -->
+                    <!--            <option value="34" >Brazil</option>-->
+                    <!--            -->
+                    <!--            <option value="241" >British Virgin Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="35" >Brunei</option>-->
+                    <!--            -->
+                    <!--            <option value="36" >Bulgaria</option>-->
+                    <!--            -->
+                    <!--            <option value="37" >Burkina Faso</option>-->
+                    <!--            -->
+                    <!--            <option value="38" >Burundi</option>-->
+                    <!--            -->
+                    <!--            <option value="39" >Cambodia</option>-->
+                    <!--            -->
+                    <!--            <option value="40" >Cameroon</option>-->
+                    <!--            -->
+                    <!--            <option value="41" >Canada</option>-->
+                    <!--            -->
+                    <!--            <option value="43" >Cape Verde</option>-->
+                    <!--            -->
+                    <!--            <option value="262" >Caribbean Islands (France)</option>-->
+                    <!--            -->
+                    <!--            <option value="44" >Caribbean Islands (Netherlands)</option>-->
+                    <!--            -->
+                    <!--            <option value="45" >Cayman Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="46" >Central African Republic</option>-->
+                    <!--            -->
+                    <!--            <option value="47" >Chad</option>-->
+                    <!--            -->
+                    <!--            <option value="48" >Chile</option>-->
+                    <!--            -->
+                    <!--            <option value="49" >China</option>-->
+                    <!--            -->
+                    <!--            <option value="52" >Christmas Island (Australia)</option>-->
+                    <!--            -->
+                    <!--            <option value="53" >Colombia</option>-->
+                    <!--            -->
+                    <!--            <option value="54" >Comoros</option>-->
+                    <!--            -->
+                    <!--            <option value="55" >Congo</option>-->
+                    <!--            -->
+                    <!--            <option value="264" >Cook Islands, Niue, Tokelau</option>-->
+                    <!--            -->
+                    <!--            <option value="58" >Costa Rica</option>-->
+                    <!--            -->
+                    <!--            <option value="112" >Côte d'Ivoire</option>-->
+                    <!--            -->
+                    <!--            <option value="59" >Croatia</option>-->
+                    <!--            -->
+                    <!--            <option value="60" >Cuba</option>-->
+                    <!--            -->
+                    <!--            <option value="61" >Cyprus</option>-->
+                    <!--            -->
+                    <!--            <option value="62" >Czech Republic</option>-->
+                    <!--            -->
+                    <!--            <option value="63" >Democratic Republic of the Congo</option>-->
+                    <!--            -->
+                    <!--            <option value="64" >Denmark</option>-->
+                    <!--            -->
+                    <!--            <option value="65" >Djibouti</option>-->
+                    <!--            -->
+                    <!--            <option value="66" >Dominica</option>-->
+                    <!--            -->
+                    <!--            <option value="67" >Dominican Republic</option>-->
+                    <!--            -->
+                    <!--            <option value="69" >Easter Island (Chile)</option>-->
+                    <!--            -->
+                    <!--            <option value="70" >Ecuador</option>-->
+                    <!--            -->
+                    <!--            <option value="71" >Egypt</option>-->
+                    <!--            -->
+                    <!--            <option value="72" >El Salvador</option>-->
+                    <!--            -->
+                    <!--            <option value="73" >Equatorial Guinea</option>-->
+                    <!--            -->
+                    <!--            <option value="74" >Eritrea</option>-->
+                    <!--            -->
+                    <!--            <option value="75" >Estonia</option>-->
+                    <!--            -->
+                    <!--            <option value="214" >Eswatini</option>-->
+                    <!--            -->
+                    <!--            <option value="76" >Ethiopia</option>-->
+                    <!--            -->
+                    <!--            <option value="77" >Falkland Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="78" >Faroe Islands (Denmark)</option>-->
+                    <!--            -->
+                    <!--            <option value="79" >Fiji</option>-->
+                    <!--            -->
+                    <!--            <option value="80" >Finland</option>-->
+                    <!--            -->
+                    <!--            <option value="81" >France</option>-->
+                    <!--            -->
+                    <!--            <option value="82" >French Guiana</option>-->
+                    <!--            -->
+                    <!--            <option value="83" >French Polynesia</option>-->
+                    <!--            -->
+                    <!--            <option value="84" >Gabon</option>-->
+                    <!--            -->
+                    <!--            <option value="85" >Galapagos (Ecuador)</option>-->
+                    <!--            -->
+                    <!--            <option value="87" >Georgia</option>-->
+                    <!--            -->
+                    <!--            <option value="88" >Germany</option>-->
+                    <!--            -->
+                    <!--            <option value="89" >Ghana</option>-->
+                    <!--            -->
+                    <!--            <option value="90" >Gibraltar</option>-->
+                    <!--            -->
+                    <!--            <option value="91" >Greece</option>-->
+                    <!--            -->
+                    <!--            <option value="92" >Greenland</option>-->
+                    <!--            -->
+                    <!--            <option value="93" >Grenada</option>-->
+                    <!--            -->
+                    <!--            <option value="96" >Guatemala</option>-->
+                    <!--            -->
+                    <!--            <option value="97" >Guinea</option>-->
+                    <!--            -->
+                    <!--            <option value="98" >Guinea-Bissau</option>-->
+                    <!--            -->
+                    <!--            <option value="99" >Guyana</option>-->
+                    <!--            -->
+                    <!--            <option value="100" >Haiti</option>-->
+                    <!--            -->
+                    <!--            <option value="101" >Honduras</option>-->
+                    <!--            -->
+                    <!--            <option value="102" >Hong Kong (China)</option>-->
+                    <!--            -->
+                    <!--            <option value="103" >Hungary</option>-->
+                    <!--            -->
+                    <!--            <option value="104" >Iceland</option>-->
+                    <!--            -->
+                    <!--            <option value="105" >India</option>-->
+                    <!--            -->
+                    <!--            <option value="106" >Indonesia</option>-->
+                    <!--            -->
+                    <!--            <option value="107" >Iran</option>-->
+                    <!--            -->
+                    <!--            <option value="108" >Iraq</option>-->
+                    <!--            -->
+                    <!--            <option value="109" >Ireland</option>-->
+                    <!--            -->
+                    <!--            <option value="110" >Israel</option>-->
+                    <!--            -->
+                    <!--            <option value="111" >Italy</option>-->
+                    <!--            -->
+                    <!--            <option value="113" >Jamaica</option>-->
+                    <!--            -->
+                    <!--            <option value="114" >Japan</option>-->
+                    <!--            -->
+                    <!--            <option value="115" >Jordan</option>-->
+                    <!--            -->
+                    <!--            <option value="116" >Kazakhstan</option>-->
+                    <!--            -->
+                    <!--            <option value="117" >Kenya</option>-->
+                    <!--            -->
+                    <!--            <option value="118" >Kiribati</option>-->
+                    <!--            -->
+                    <!--            <option value="121" >Kosovo</option>-->
+                    <!--            -->
+                    <!--            <option value="122" >Kuwait</option>-->
+                    <!--            -->
+                    <!--            <option value="123" >Kyrgyzstan</option>-->
+                    <!--            -->
+                    <!--            <option value="124" >Laos</option>-->
+                    <!--            -->
+                    <!--            <option value="125" >Latvia</option>-->
+                    <!--            -->
+                    <!--            <option value="126" >Lebanon</option>-->
+                    <!--            -->
+                    <!--            <option value="127" >Lesotho</option>-->
+                    <!--            -->
+                    <!--            <option value="128" >Liberia</option>-->
+                    <!--            -->
+                    <!--            <option value="129" >Libya</option>-->
+                    <!--            -->
+                    <!--            <option value="130" >Liechtenstein</option>-->
+                    <!--            -->
+                    <!--            <option value="131" >Lithuania</option>-->
+                    <!--            -->
+                    <!--            <option value="132" >Luxembourg</option>-->
+                    <!--            -->
+                    <!--            <option value="50" >Macao (China)</option>-->
+                    <!--            -->
+                    <!--            <option value="134" >Madagascar</option>-->
+                    <!--            -->
+                    <!--            <option value="135" >Madeira (Portugal)</option>-->
+                    <!--            -->
+                    <!--            <option value="136" >Malawi</option>-->
+                    <!--            -->
+                    <!--            <option value="137" >Malaysia</option>-->
+                    <!--            -->
+                    <!--            <option value="139" >Maldives</option>-->
+                    <!--            -->
+                    <!--            <option value="140" >Mali</option>-->
+                    <!--            -->
+                    <!--            <option value="141" >Malta</option>-->
+                    <!--            -->
+                    <!--            <option value="142" >Marshall Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="143" >Martinique</option>-->
+                    <!--            -->
+                    <!--            <option value="144" >Mauritania</option>-->
+                    <!--            -->
+                    <!--            <option value="145" >Mauritius</option>-->
+                    <!--            -->
+                    <!--            <option value="146" >Mayotte</option>-->
+                    <!--            -->
+                    <!--            <option value="147" >Mexico</option>-->
+                    <!--            -->
+                    <!--            <option value="148" >Micronesia</option>-->
+                    <!--            -->
+                    <!--            <option value="149" >Moldova</option>-->
+                    <!--            -->
+                    <!--            <option value="150" >Monaco</option>-->
+                    <!--            -->
+                    <!--            <option value="151" >Mongolia</option>-->
+                    <!--            -->
+                    <!--            <option value="152" >Montenegro</option>-->
+                    <!--            -->
+                    <!--            <option value="153" >Montserrat</option>-->
+                    <!--            -->
+                    <!--            <option value="154" >Morocco</option>-->
+                    <!--            -->
+                    <!--            <option value="155" >Mozambique</option>-->
+                    <!--            -->
+                    <!--            <option value="156" >Myanmar (Burma)</option>-->
+                    <!--            -->
+                    <!--            <option value="157" >Namibia</option>-->
+                    <!--            -->
+                    <!--            <option value="158" >Nauru</option>-->
+                    <!--            -->
+                    <!--            <option value="159" >Nepal</option>-->
+                    <!--            -->
+                    <!--            <option value="160" >Netherlands</option>-->
+                    <!--            -->
+                    <!--            <option value="161" >New Caledonia</option>-->
+                    <!--            -->
+                    <!--            <option value="162" >New Zealand</option>-->
+                    <!--            -->
+                    <!--            <option value="163" >Nicaragua</option>-->
+                    <!--            -->
+                    <!--            <option value="164" >Niger</option>-->
+                    <!--            -->
+                    <!--            <option value="165" >Nigeria</option>-->
+                    <!--            -->
+                    <!--            <option value="119" >North Korea</option>-->
+                    <!--            -->
+                    <!--            <option value="133" >North Macedonia</option>-->
+                    <!--            -->
+                    <!--            <option value="168" >Norway</option>-->
+                    <!--            -->
+                    <!--            <option value="170" >Oman</option>-->
+                    <!--            -->
+                    <!--            <option value="171" >Pakistan</option>-->
+                    <!--            -->
+                    <!--            <option value="172" >Palau</option>-->
+                    <!--            -->
+                    <!--            <option value="173" >Palestinian Territories</option>-->
+                    <!--            -->
+                    <!--            <option value="174" >Panama</option>-->
+                    <!--            -->
+                    <!--            <option value="175" >Papua New Guinea</option>-->
+                    <!--            -->
+                    <!--            <option value="176" >Paraguay</option>-->
+                    <!--            -->
+                    <!--            <option value="177" >Peru</option>-->
+                    <!--            -->
+                    <!--            <option value="178" >Philippines</option>-->
+                    <!--            -->
+                    <!--            <option value="179" >Pitcairn Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="180" >Poland</option>-->
+                    <!--            -->
+                    <!--            <option value="181" >Portugal</option>-->
+                    <!--            -->
+                    <!--            <option value="182" >Puerto Rico</option>-->
+                    <!--            -->
+                    <!--            <option value="183" >Qatar</option>-->
+                    <!--            -->
+                    <!--            <option value="184" >Réunion</option>-->
+                    <!--            -->
+                    <!--            <option value="185" >Romania</option>-->
+                    <!--            -->
+                    <!--            <option value="186" >Russia</option>-->
+                    <!--            -->
+                    <!--            <option value="187" >Rwanda</option>-->
+                    <!--            -->
+                    <!--            <option value="188" >Samoa</option>-->
+                    <!--            -->
+                    <!--            <option value="189" >San Marino</option>-->
+                    <!--            -->
+                    <!--            <option value="190" >Sao Tome and Principe</option>-->
+                    <!--            -->
+                    <!--            <option value="191" >Saudi Arabia</option>-->
+                    <!--            -->
+                    <!--            <option value="192" >Senegal</option>-->
+                    <!--            -->
+                    <!--            <option value="193" >Serbia</option>-->
+                    <!--            -->
+                    <!--            <option value="194" >Seychelles</option>-->
+                    <!--            -->
+                    <!--            <option value="195" >Sierra Leone</option>-->
+                    <!--            -->
+                    <!--            <option value="196" >Singapore</option>-->
+                    <!--            -->
+                    <!--            <option value="197" >Slovakia</option>-->
+                    <!--            -->
+                    <!--            <option value="198" >Slovenia</option>-->
+                    <!--            -->
+                    <!--            <option value="199" >Solomon Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="200" >Somalia</option>-->
+                    <!--            -->
+                    <!--            <option value="201" >South Africa</option>-->
+                    <!--            -->
+                    <!--            <option value="120" >South Korea</option>-->
+                    <!--            -->
+                    <!--            <option value="202" >South Sudan</option>-->
+                    <!--            -->
+                    <!--            <option value="203" >Spain</option>-->
+                    <!--            -->
+                    <!--            <option value="204" >Sri Lanka</option>-->
+                    <!--            -->
+                    <!--            <option value="207" >St Kitts and Nevis</option>-->
+                    <!--            -->
+                    <!--            <option value="208" >St Lucia</option>-->
+                    <!--            -->
+                    <!--            <option value="210" >St Pierre and Miquelon</option>-->
+                    <!--            -->
+                    <!--            <option value="211" >St Vincent and the Grenadines</option>-->
+                    <!--            -->
+                    <!--            <option value="212" >Sudan</option>-->
+                    <!--            -->
+                    <!--            <option value="213" >Suriname</option>-->
+                    <!--            -->
+                    <!--            <option value="169" >Svalbard and Jan Mayen (Norway)</option>-->
+                    <!--            -->
+                    <!--            <option value="215" >Sweden</option>-->
+                    <!--            -->
+                    <!--            <option value="216" >Switzerland</option>-->
+                    <!--            -->
+                    <!--            <option value="217" >Syria</option>-->
+                    <!--            -->
+                    <!--            <option value="218" >Taiwan</option>-->
+                    <!--            -->
+                    <!--            <option value="219" >Tajikistan</option>-->
+                    <!--            -->
+                    <!--            <option value="220" >Tanzania</option>-->
+                    <!--            -->
+                    <!--            <option value="221" >Thailand</option>-->
+                    <!--            -->
+                    <!--            <option value="86" >The Gambia</option>-->
+                    <!--            -->
+                    <!--            <option value="51" >Tibet (China)</option>-->
+                    <!--            -->
+                    <!--            <option value="68" >Timor-Leste</option>-->
+                    <!--            -->
+                    <!--            <option value="222" >Togo</option>-->
+                    <!--            -->
+                    <!--            <option value="224" >Tonga</option>-->
+                    <!--            -->
+                    <!--            <option value="225" >Trinidad and Tobago</option>-->
+                    <!--            -->
+                    <!--            <option value="226" >Tunisia</option>-->
+                    <!--            -->
+                    <!--            <option value="227" >Turkey</option>-->
+                    <!--            -->
+                    <!--            <option value="228" >Turkmenistan</option>-->
+                    <!--            -->
+                    <!--            <option value="229" >Turks and Caicos Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="230" >Tuvalu</option>-->
+                    <!--            -->
+                    <!--            <option value="231" >Uganda</option>-->
+                    <!--            -->
+                    <!--            <option value="232" >Ukraine</option>-->
+                    <!--            -->
+                    <!--            <option value="233" >United Arab Emirates</option>-->
+                    <!--            -->
+                    <!--            <option value="234" >United Kingdom</option>-->
+                    <!--            -->
+                    <!--            <option value="236" >Uruguay</option>-->
+                    <!--            -->
+                    <!--            <option value="242" >US Virgin Islands</option>-->
+                    <!--            -->
+                    <!--            <option value="235" >USA</option>-->
+                    <!--            -->
+                    <!--            <option value="237" >Uzbekistan</option>-->
+                    <!--            -->
+                    <!--            <option value="238" >Vanuatu</option>-->
+                    <!--            -->
+                    <!--            <option value="239" >Venezuela</option>-->
+                    <!--            -->
+                    <!--            <option value="240" >Vietnam</option>-->
+                    <!--            -->
+                    <!--            <option value="243" >Wake Island</option>-->
+                    <!--            -->
+                    <!--            <option value="244" >Wallis and Futuna</option>-->
+                    <!--            -->
+                    <!--            <option value="245" >Western Sahara</option>-->
+                    <!--            -->
+                    <!--            <option value="246" >Yemen</option>-->
+                    <!--            -->
+                    <!--            <option value="247" >Zambia</option>-->
+                    <!--            -->
+                    <!--            <option value="248" >Zimbabwe</option>-->
+                    <!--            -->
+                    <!--        </select>-->
+                    <!--        <select name="dis" id="search-disease-list" class="select-style">-->
+                                <!--<option value="" disabled selected hidden>Diseases</option>-->
+                    <!--            <option value="All">All</option>-->
+                    <!--            -->
+                    <!--            -->
+                    <!--            <option value="1" >Acinetobacter baumanii </option>-->
+                    <!--            -->
+                    <!--            <option value="2" >Acute diarrhoeal syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="3" >Acute febrile syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="4" >Acute fever and rash syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="240" >Acute flaccid paralysis (AFP)</option>-->
+                    <!--            -->
+                    <!--            <option value="5" >Acute haemorrhagic fever syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="6" >Acute jaundice syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="7" >Acute neurological syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="8" >Acute respiratory syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="9" >Acute watery diarrhoeal syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="10" >Aflatoxin poisoning</option>-->
+                    <!--            -->
+                    <!--            <option value="11" >Alkhurma haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="12" >Altitude illness</option>-->
+                    <!--            -->
+                    <!--            <option value="13" >Anaplasmosis</option>-->
+                    <!--            -->
+                    <!--            <option value="14" >Angiostrongyliasis</option>-->
+                    <!--            -->
+                    <!--            <option value="15" >Anthrax</option>-->
+                    <!--            -->
+                    <!--            <option value="16" >Arcanobacterium haemolyticum</option>-->
+                    <!--            -->
+                    <!--            <option value="17" >Arenavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="237" >Argentine haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="18" >Australian bat lyssavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="216" >Avian influenza (bird flu)</option>-->
+                    <!--            -->
+                    <!--            <option value="19" >Babesiosis</option>-->
+                    <!--            -->
+                    <!--            <option value="20" >Barmah forest virus</option>-->
+                    <!--            -->
+                    <!--            <option value="21" >Bartonellosis</option>-->
+                    <!--            -->
+                    <!--            <option value="22" >Blastomycosis</option>-->
+                    <!--            -->
+                    <!--            <option value="23" >Bolivian haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="24" >Borna disease virus (BVD) infection</option>-->
+                    <!--            -->
+                    <!--            <option value="25" >Botulism</option>-->
+                    <!--            -->
+                    <!--            <option value="26" >Brazilian spotted fever</option>-->
+                    <!--            -->
+                    <!--            <option value="27" >Brucellosis</option>-->
+                    <!--            -->
+                    <!--            <option value="28" >Brush Fires</option>-->
+                    <!--            -->
+                    <!--            <option value="29" >Capillariasis</option>-->
+                    <!--            -->
+                    <!--            <option value="235" >Chandipura virus</option>-->
+                    <!--            -->
+                    <!--            <option value="236" >Chapare haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="243" >Chemical waste contamination</option>-->
+                    <!--            -->
+                    <!--            <option value="30" >Chickenpox</option>-->
+                    <!--            -->
+                    <!--            <option value="31" >Chikungunya</option>-->
+                    <!--            -->
+                    <!--            <option value="32" >Cholera</option>-->
+                    <!--            -->
+                    <!--            <option value="33" >Coccidiomycosis</option>-->
+                    <!--            -->
+                    <!--            <option value="34" >Congenital Zika Syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="35" >Conjunctivitis - Trachoma</option>-->
+                    <!--            -->
+                    <!--            <option value="221" >COVID-19</option>-->
+                    <!--            -->
+                    <!--            <option value="36" >Cowpox</option>-->
+                    <!--            -->
+                    <!--            <option value="37" >Crimean-Congo haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="38" >Cryptococcus gattii infection</option>-->
+                    <!--            -->
+                    <!--            <option value="39" >Cryptosporidiosis</option>-->
+                    <!--            -->
+                    <!--            <option value="40" >Cyclosporiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="41" >Cysticercosis</option>-->
+                    <!--            -->
+                    <!--            <option value="42" >Dengue</option>-->
+                    <!--            -->
+                    <!--            <option value="210" >Diphtheria</option>-->
+                    <!--            -->
+                    <!--            <option value="44" >Diphyllobothriasis</option>-->
+                    <!--            -->
+                    <!--            <option value="45" >Dirofilariasis</option>-->
+                    <!--            -->
+                    <!--            <option value="215" >Dracunculiasis (Guinea worm)</option>-->
+                    <!--            -->
+                    <!--            <option value="46" >Dysentery</option>-->
+                    <!--            -->
+                    <!--            <option value="47" >E. coli</option>-->
+                    <!--            -->
+                    <!--            <option value="48" >Eastern equine encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="49" >Ebola disease</option>-->
+                    <!--            -->
+                    <!--            <option value="50" >Echinococcosis</option>-->
+                    <!--            -->
+                    <!--            <option value="51" >Elizabethkingia anophelis</option>-->
+                    <!--            -->
+                    <!--            <option value="52" >Encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="53" >Enterovirus</option>-->
+                    <!--            -->
+                    <!--            <option value="54" >Eosinophilic pneumonia</option>-->
+                    <!--            -->
+                    <!--            <option value="55" >Epidemic typhus</option>-->
+                    <!--            -->
+                    <!--            <option value="56" >Erlichiosis</option>-->
+                    <!--            -->
+                    <!--            <option value="198" >European bat lyssavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="57" >Fascioliasis</option>-->
+                    <!--            -->
+                    <!--            <option value="58" >Filariasis</option>-->
+                    <!--            -->
+                    <!--            <option value="59" >Food poisoning</option>-->
+                    <!--            -->
+                    <!--            <option value="60" >Gastroenteritis</option>-->
+                    <!--            -->
+                    <!--            <option value="61" >Giardiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="62" >Gnathostomiasis </option>-->
+                    <!--            -->
+                    <!--            <option value="212" >Gonorrhoeae</option>-->
+                    <!--            -->
+                    <!--            <option value="63" >Haemolytic-Uremic Syndrome</option>-->
+                    <!--            -->
+                    <!--            <option value="64" >Haemorhagic fever with renal syndrome (HFRS)</option>-->
+                    <!--            -->
+                    <!--            <option value="65" >Hand, foot and mouth disease</option>-->
+                    <!--            -->
+                    <!--            <option value="66" >Hantavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="67" >Hendra virus</option>-->
+                    <!--            -->
+                    <!--            <option value="68" >Henipavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="69" >Hepatitis (unspecified)</option>-->
+                    <!--            -->
+                    <!--            <option value="70" >Hepatitis A</option>-->
+                    <!--            -->
+                    <!--            <option value="71" >Hepatitis B</option>-->
+                    <!--            -->
+                    <!--            <option value="72" >Hepatitis C</option>-->
+                    <!--            -->
+                    <!--            <option value="73" >Hepatitis D</option>-->
+                    <!--            -->
+                    <!--            <option value="74" >Hepatitis E</option>-->
+                    <!--            -->
+                    <!--            <option value="75" >Heterophyiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="76" >Histoplasmosis</option>-->
+                    <!--            -->
+                    <!--            <option value="77" >HIV/AIDS</option>-->
+                    <!--            -->
+                    <!--            <option value="78" >Human Bocavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="79" >Human coxsackievirus B</option>-->
+                    <!--            -->
+                    <!--            <option value="80" >Indian tick typhus</option>-->
+                    <!--            -->
+                    <!--            <option value="81" >Influenza (strain unknown)</option>-->
+                    <!--            -->
+                    <!--            <option value="82" >Influenza A (all)</option>-->
+                    <!--            -->
+                    <!--            <option value="83" >Influenza A (Avian - suspected)</option>-->
+                    <!--            -->
+                    <!--            <option value="226" >Influenza A(H10N3)</option>-->
+                    <!--            -->
+                    <!--            <option value="84" >Influenza A(H10N7)</option>-->
+                    <!--            -->
+                    <!--            <option value="85" >Influenza A(H10N8)</option>-->
+                    <!--            -->
+                    <!--            <option value="223" >Influenza A(H1N1)</option>-->
+                    <!--            -->
+                    <!--            <option value="95" >Influenza A(H1N1)pdm09 - Confirmed</option>-->
+                    <!--            -->
+                    <!--            <option value="96" >Influenza A(H1N1)pdm09 - Suspected</option>-->
+                    <!--            -->
+                    <!--            <option value="222" >Influenza A(H1N2)</option>-->
+                    <!--            -->
+                    <!--            <option value="199" >Influenza A(H3N2)</option>-->
+                    <!--            -->
+                    <!--            <option value="227" >Influenza A(H3N8)</option>-->
+                    <!--            -->
+                    <!--            <option value="86" >Influenza A(H5)</option>-->
+                    <!--            -->
+                    <!--            <option value="87" >Influenza A(H5N1)</option>-->
+                    <!--            -->
+                    <!--            <option value="88" >Influenza A(H5N2)</option>-->
+                    <!--            -->
+                    <!--            <option value="207" >Influenza A(H5N3)</option>-->
+                    <!--            -->
+                    <!--            <option value="225" >Influenza A(H5N4)</option>-->
+                    <!--            -->
+                    <!--            <option value="200" >Influenza A(H5N5)</option>-->
+                    <!--            -->
+                    <!--            <option value="89" >Influenza A(H5N6)</option>-->
+                    <!--            -->
+                    <!--            <option value="197" >Influenza A(H5N8)</option>-->
+                    <!--            -->
+                    <!--            <option value="90" >Influenza A(H6N1)</option>-->
+                    <!--            -->
+                    <!--            <option value="91" >Influenza A(H7)</option>-->
+                    <!--            -->
+                    <!--            <option value="201" >Influenza A(H7N1)</option>-->
+                    <!--            -->
+                    <!--            <option value="202" >Influenza A(H7N3)</option>-->
+                    <!--            -->
+                    <!--            <option value="211" >Influenza A(H7N4)</option>-->
+                    <!--            -->
+                    <!--            <option value="204" >Influenza A(H7N6)</option>-->
+                    <!--            -->
+                    <!--            <option value="209" >Influenza A(H7N7)</option>-->
+                    <!--            -->
+                    <!--            <option value="92" >Influenza A(H7N9)</option>-->
+                    <!--            -->
+                    <!--            <option value="93" >Influenza A(H9)</option>-->
+                    <!--            -->
+                    <!--            <option value="94" >Influenza A(H9N2)</option>-->
+                    <!--            -->
+                    <!--            <option value="97" >Influenza B</option>-->
+                    <!--            -->
+                    <!--            <option value="98" >Japanese encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="99" >Klebsiella pneumoniae</option>-->
+                    <!--            -->
+                    <!--            <option value="100" >Kyasanur Forest disease</option>-->
+                    <!--            -->
+                    <!--            <option value="101" >Lassa fever</option>-->
+                    <!--            -->
+                    <!--            <option value="102" >Legionnaires' disease</option>-->
+                    <!--            -->
+                    <!--            <option value="103" >Leishmaniasis</option>-->
+                    <!--            -->
+                    <!--            <option value="104" >Leishmaniasis - cutaneous</option>-->
+                    <!--            -->
+                    <!--            <option value="105" >Leishmaniasis - visceral (Kala Azar)</option>-->
+                    <!--            -->
+                    <!--            <option value="106" >Leprosy</option>-->
+                    <!--            -->
+                    <!--            <option value="107" >Leptospirosis (Weil's disease)</option>-->
+                    <!--            -->
+                    <!--            <option value="108" >Listeriosis</option>-->
+                    <!--            -->
+                    <!--            <option value="109" >Louse-borne relapsing fever</option>-->
+                    <!--            -->
+                    <!--            <option value="110" >Lyme borreliosis (Lyme disease)</option>-->
+                    <!--            -->
+                    <!--            <option value="111" >Lymphatic filariasis</option>-->
+                    <!--            -->
+                    <!--            <option value="112" >Lymphogranuloma venereum</option>-->
+                    <!--            -->
+                    <!--            <option value="113" >Malaria</option>-->
+                    <!--            -->
+                    <!--            <option value="114" >Marburg virus disease</option>-->
+                    <!--            -->
+                    <!--            <option value="115" >Mayaro virus</option>-->
+                    <!--            -->
+                    <!--            <option value="116" >Measles</option>-->
+                    <!--            -->
+                    <!--            <option value="117" >Melioidosis</option>-->
+                    <!--            -->
+                    <!--            <option value="118" >Meningitis</option>-->
+                    <!--            -->
+                    <!--            <option value="119" >Meningitis (viral)</option>-->
+                    <!--            -->
+                    <!--            <option value="120" >Meningococcal disease</option>-->
+                    <!--            -->
+                    <!--            <option value="121" >Methanol / alcohol poisoning</option>-->
+                    <!--            -->
+                    <!--            <option value="122" >Microcephaly</option>-->
+                    <!--            -->
+                    <!--            <option value="123" >Microsporidia infections</option>-->
+                    <!--            -->
+                    <!--            <option value="124" >Middle East respiratory syndrome coronavirus</option>-->
+                    <!--            -->
+                    <!--            <option value="125" >Mpox</option>-->
+                    <!--            -->
+                    <!--            <option value="126" >Mucormycosis</option>-->
+                    <!--            -->
+                    <!--            <option value="127" >Mumps</option>-->
+                    <!--            -->
+                    <!--            <option value="128" >Murine typhus</option>-->
+                    <!--            -->
+                    <!--            <option value="129" >Murray valley encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="130" >Mycobacterium ulcerans (Buruli ulcer)</option>-->
+                    <!--            -->
+                    <!--            <option value="131" >Myiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="132" >Myocarditis</option>-->
+                    <!--            -->
+                    <!--            <option value="133" >Naegleria fowleri infections</option>-->
+                    <!--            -->
+                    <!--            <option value="205" >Necrotising cellulitis</option>-->
+                    <!--            -->
+                    <!--            <option value="134" >Nipah viral disease</option>-->
+                    <!--            -->
+                    <!--            <option value="135" >Norovirus</option>-->
+                    <!--            -->
+                    <!--            <option value="136" >Onchocerciasis</option>-->
+                    <!--            -->
+                    <!--            <option value="137" >Opisthorchiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="138" >Oropouche virus disease</option>-->
+                    <!--            -->
+                    <!--            <option value="224" >Orthopoxvirus (novel)</option>-->
+                    <!--            -->
+                    <!--            <option value="219" >Outdoor air quality</option>-->
+                    <!--            -->
+                    <!--            <option value="139" >Paramyxoviruses (novel)</option>-->
+                    <!--            -->
+                    <!--            <option value="218" >Parasitic worms (soil-transmitted helminths)</option>-->
+                    <!--            -->
+                    <!--            <option value="208" >Paratyphoid</option>-->
+                    <!--            -->
+                    <!--            <option value="140" >Pertussis</option>-->
+                    <!--            -->
+                    <!--            <option value="141" >Pharyngocongunctival fever</option>-->
+                    <!--            -->
+                    <!--            <option value="142" >Plague</option>-->
+                    <!--            -->
+                    <!--            <option value="241" >Pneumococcal meningitis</option>-->
+                    <!--            -->
+                    <!--            <option value="143" >Pneumonia</option>-->
+                    <!--            -->
+                    <!--            <option value="144" >Polio</option>-->
+                    <!--            -->
+                    <!--            <option value="230" >Powassan virus disease</option>-->
+                    <!--            -->
+                    <!--            <option value="145" >Poxvirus (novel)</option>-->
+                    <!--            -->
+                    <!--            <option value="217" >Pseudomonas aeruginosa</option>-->
+                    <!--            -->
+                    <!--            <option value="146" >Psittacosis</option>-->
+                    <!--            -->
+                    <!--            <option value="147" >Q fever</option>-->
+                    <!--            -->
+                    <!--            <option value="148" >Rabies</option>-->
+                    <!--            -->
+                    <!--            <option value="149" >Red tide toxicity</option>-->
+                    <!--            -->
+                    <!--            <option value="150" >Rickettsiosis</option>-->
+                    <!--            -->
+                    <!--            <option value="151" >Rift Valley fever</option>-->
+                    <!--            -->
+                    <!--            <option value="152" >Rocky mountain spotted fever</option>-->
+                    <!--            -->
+                    <!--            <option value="153" >Ross river virus</option>-->
+                    <!--            -->
+                    <!--            <option value="154" >Rotavirus infection</option>-->
+                    <!--            -->
+                    <!--            <option value="155" >Rubella</option>-->
+                    <!--            -->
+                    <!--            <option value="156" >Salmonellosis</option>-->
+                    <!--            -->
+                    <!--            <option value="157" >Sarcocystosis</option>-->
+                    <!--            -->
+                    <!--            <option value="158" >Scarlet fever</option>-->
+                    <!--            -->
+                    <!--            <option value="159" >Schistosomiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="160" >Scrub typhus (Tsutsugamushi disease)</option>-->
+                    <!--            -->
+                    <!--            <option value="161" >Severe acute respiratory syndrome (SARS)</option>-->
+                    <!--            -->
+                    <!--            <option value="242" >Severe fever with thrombocytopaenia syndrome (SFTS)</option>-->
+                    <!--            -->
+                    <!--            <option value="238" >Sexually transmitted infections</option>-->
+                    <!--            -->
+                    <!--            <option value="162" >Shigellosis</option>-->
+                    <!--            -->
+                    <!--            <option value="163" >Skin infections</option>-->
+                    <!--            -->
+                    <!--            <option value="164" >Spider bite</option>-->
+                    <!--            -->
+                    <!--            <option value="165" >St Louis encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="166" >Staphylococcal infection</option>-->
+                    <!--            -->
+                    <!--            <option value="167" >Streptococcus suis</option>-->
+                    <!--            -->
+                    <!--            <option value="168" >Tetanus</option>-->
+                    <!--            -->
+                    <!--            <option value="172" >Tick paralysis</option>-->
+                    <!--            -->
+                    <!--            <option value="169" >Tick-borne disease (viral)</option>-->
+                    <!--            -->
+                    <!--            <option value="173" >Tick-borne encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="170" >Tick-borne lymphadenopathy</option>-->
+                    <!--            -->
+                    <!--            <option value="171" >Tick-borne relapsing fever</option>-->
+                    <!--            -->
+                    <!--            <option value="174" >Toscana virus</option>-->
+                    <!--            -->
+                    <!--            <option value="175" >Toxic blue-green algae</option>-->
+                    <!--            -->
+                    <!--            <option value="176" >Toxic poisoning</option>-->
+                    <!--            -->
+                    <!--            <option value="177" >Toxoplasmosis</option>-->
+                    <!--            -->
+                    <!--            <option value="178" >Trichinellosis</option>-->
+                    <!--            -->
+                    <!--            <option value="214" >Trypanosomiasis</option>-->
+                    <!--            -->
+                    <!--            <option value="179" >Trypanosomiasis - African (sleeping sickness)</option>-->
+                    <!--            -->
+                    <!--            <option value="180" >Trypanosomiasis - American (Chagas disease)</option>-->
+                    <!--            -->
+                    <!--            <option value="181" >Trypanosomiasis - Other</option>-->
+                    <!--            -->
+                    <!--            <option value="182" >Tuberculosis</option>-->
+                    <!--            -->
+                    <!--            <option value="183" >Tularaemia</option>-->
+                    <!--            -->
+                    <!--            <option value="184" >Typhoid fever</option>-->
+                    <!--            -->
+                    <!--            <option value="185" >Undiagnosed illness</option>-->
+                    <!--            -->
+                    <!--            <option value="229" >Usutu virus</option>-->
+                    <!--            -->
+                    <!--            <option value="186" >Various</option>-->
+                    <!--            -->
+                    <!--            <option value="187" >vCJD</option>-->
+                    <!--            -->
+                    <!--            <option value="188" >Venezuelan haemorrhagic fever</option>-->
+                    <!--            -->
+                    <!--            <option value="189" >Vibrio infections</option>-->
+                    <!--            -->
+                    <!--            <option value="190" >Vibrio parahaemolyticus</option>-->
+                    <!--            -->
+                    <!--            <option value="191" >Viral encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="192" >West Nile virus</option>-->
+                    <!--            -->
+                    <!--            <option value="232" >Western equine encephalitis</option>-->
+                    <!--            -->
+                    <!--            <option value="193" >Wound infections</option>-->
+                    <!--            -->
+                    <!--            <option value="194" >Yellow fever</option>-->
+                    <!--            -->
+                    <!--            <option value="195" >Yersiniosis</option>-->
+                    <!--            -->
+                    <!--            <option value="196" >Zika virus</option>-->
+                    <!--            -->
+                    <!--        </select>-->
+                    <!--        <button type="submit" name="news_sended" onclick="return searchValidate();" class="btn btn-default nws_search w-100">Search</button>-->
+                    <!--    </form>-->
+                    <!-- </div>-->
+                    <!--<hr />-->
+                    <!--<div class="rs-widget index-group">-->
+                    <!--    <h4>Disease Search Filter</h4>-->
+                    <!--          <select class="select-style" id="myDiseaseSelect">-->
+                    <!--               <option value="" disabled selected hidden>Entry Query</option>-->
+                    <!--              -->
+                    <!--               -->
+                    <!--                	-->
+                    <!--               -->
+                    <!--               -->
+                    <!--               -->
+                    
+                    <!---->
+                    <!--                <option value="https://travelhealthpro.org.uk/disease/196/zika-virus">Zika virus</option>-->
+                    <!--                -->
+                                
+                    <!--          </select>-->
+                    <!--          <button class="btn btn-search form-control" onclick="myDiseaseSearch()">Search</button>-->
+                    <!--          <a href="topics.php" class="view-link d-flex justify-content-end mt-2">View full index</a>-->
+                    <!-- </div>-->
+                    <!--<hr>-->
+                  <div class="">
+                      <div class="main-content p-0">
+                         
+            
+                                                                        
+                                                                         <div class="recent_post section-tab-content">
+                           <h4 class="mb-3">Featured Topics</h4>
+                                                                                  <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/113/malaria">Malaria</a></h3>
+                              <p>Malaria is a serious and sometimes fatal disease, transmitted by the bite of an infected mosquito occurring in many tropical regions of the world</p>
+                              <!--<span class="updated-date">Updated: 21 October 2025</span>-->
+                           </div>
+                           <hr>
+                                                                                    <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/116/measles">Measles</a></h3>
+                              <p>Measles is a highly infectious viral illness with the potential for serious and life-threatening complications</p>
+                              <!--<span class="updated-date">Updated: 04 August 2025</span>-->
+                           </div>
+                           <hr>
+                                                                                    <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/125/mpox">Mpox</a></h3>
+                              <p>Mpox is an infectious disease caused by the virus MPXV</p>
+                              <!--<span class="updated-date">Updated: 14 May 2025</span>-->
+                           </div>
+                           <hr>
+                                                                                    <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/138/oropouche-virus-disease">Oropouche virus disease</a></h3>
+                              <p>Oropouche virus disease is an arboviral disease caused by the Oropouche virus (OROV) spread to humans mainly through the bite of an infected midge</p>
+                              <!--<span class="updated-date">Updated: 19 August 2025</span>-->
+                           </div>
+                           <hr>
+                                                                                    <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/140/pertussis">Pertussis</a></h3>
+                              <p>Pertussis, also known as whooping cough is typically spread by the respiratory route when, for example, an infected person coughs or sneezes</p>
+                              <!--<span class="updated-date">Updated: 10 July 2025</span>-->
+                           </div>
+                           <hr>
+                                                                                    <div class="news-card">
+                              <h3><a href="https://travelhealthpro.org.uk/disease/148/rabies">Rabies</a></h3>
+                              <p>Rabies is transmitted to humans usually by a bite or scratch from an infected animal (usually a dog) and almost always fatal once symptoms appear</p>
+                              <!--<span class="updated-date">Updated: 21 July 2025</span>-->
+                           </div>
+                           <hr>
+                               
+                           <div class="index-group d-flex justify-content-end mt-3">
+                              <a href="https://travelhealthpro.org.uk/topics" class="view-link">View all</a>
+                           </div>
+                        </div>
+                        <hr class="d-block d-lg-none">
+                                                  </div>
+
+                                              </div>
+                    
+                </div>               </div>
+             
+               <!--ends sidebar section-->
+            </div>
+         </div>
+      </section>
+      <!-- footer section -->
+ <style>
+#heading {
+    text-transform: uppercase;
+    color: #673AB7;
+    font-weight: normal
+}
+
+#msform {
+    /*text-align: center;*/
+    position: relative;
+    /*margin-top: 20px*/
+}
+
+#msform fieldset {
+    background: white;
+    border: 0 none;
+    /*border-radius: 0.5rem;*/
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    /*padding-bottom: 20px;*/
+    position: relative
+}
+
+.form-card {
+    text-align: left
+}
+
+#msform fieldset:not(:first-of-type) {
+    display: none
+}
+.thankyou_link{ margin-bottom:15px;}
+.thankyou_link a{color:#1370AE;font-size:16px;}
+#msform button,
+#msform textarea {
+    padding: 8px 15px 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 0px;
+    /*margin-bottom: 25px;*/
+    /*margin-top: 2px;*/
+    width: 100%;
+    box-sizing: border-box;
+    /*font-family: montserrat;*/
+    color: #2C3E50;
+    background-color:#1370AE;
+    font-size: 16px;
+    letter-spacing: 1px
+}
+
+#msform button:focus,
+#msform textarea:focus {
+    -moz-box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    border: 1px solid #1370AE;
+    outline-width: 0
+}
+.icon i {
+    font-size: 60px;
+    color: #1370AE;
+    border: none;
+    background: white;
+    border-radius: 35px;
+    padding: 0px 16px 0px 20px;
+    margin-left: 70px;
+    align-content: center;
+    /* justify-content: center; */
+    display: flex;
+    /* margin-right: 20px; */
+    float: right;
+}
+.lefticon i{
+    font-size: 60px;
+    color: #F5F5F5;
+    border: none;
+    background: darkgrey;
+    border-radius: 35px;
+    padding: 0px 20px 0px 16px;
+    margin-left: 8px;  
+    margin-right: 45px;
+    float: left;
+}
+.fa-angle-left:before {
+    content: "\f104";
+}
+#msform .action-button {
+   /*width: 275px;*/
+    /*background: #1370AE;*/
+    font-weight: bold;
+    color: white;
+    border: 0 none;
+    border-radius: 0px;
+    cursor: pointer;
+    /*padding: 10px 5px;*/
+    /*margin: 10px 0px 0px 5px;*/
+    float: right;
+    height: 100px;
+    font-size: 25px;
+}
+
+#msform .action-button:hover,
+#msform .action-button:focus {
+    background-color: white;
+    color: #1370AE;
+    border:1px solid #1370AE;
+}
+
+#msform .action-button-previous {
+    /*width: 100px;*/
+    /*background: #616161;*/
+    font-weight: bold;
+    color: white;
+    border: 0 none;
+    border-radius: 0px;
+    cursor: pointer;
+
+    /*padding: 10px 5px;*/
+    /*margin: 10px 5px 10px 0px;*/
+    float: left;
+    height: 100px;
+    font-size: 25px;
+}
+
+#msform .action-button-previous:hover,
+#msform .action-button-previous:focus {
+    background-color: #000000
+}
+
+.card {
+    z-index: 0;
+    border: none;
+    position: relative
+}
+
+.fs-title {
+    font-size: 25px;
+    color: #1370AE;
+    margin-bottom: 15px;
+    font-weight: normal;
+    text-align: left
+}
+.success_message{
+    font-size:25px;
+}
+.cornflowerblue-text {
+    color:#1370AE;
+    font-weight: normal
+}
+
+.steps {
+    font-size: 25px;
+    color: gray;
+    margin-bottom: 10px;
+    font-weight: normal;
+    text-align: right
+}
+#msform input{
+    margin: 0 20px;
+    width: 90%;
+    padding: 10px;
+    font-size: 18px;
+}
+.fieldlabels {
+    color: gray;
+    text-align: left;
+    padding: 0 20px;
+    font-size: 20px;
+}
+
+#progressbar {
+    margin-bottom: 30px;
+    overflow: hidden;
+    color: lightgrey
+}
+
+#progressbar .active {
+    color: #673AB7
+}
+
+#progressbar li {
+    list-style-type: none;
+    font-size: 15px;
+    width: 25%;
+    float: left;
+    position: relative;
+    font-weight: 400
+}
+
+#progressbar #account:before {
+    /*font-family: FontAwesome;*/
+    content: "\f13e"
+}
+
+#progressbar #personal:before {
+    /*font-family: FontAwesome;*/
+    content: "\f007"
+}
+
+#progressbar #payment:before {
+    /*font-family: FontAwesome;*/
+    content: "\f030"
+}
+
+#progressbar #confirm:before {
+    /*font-family: FontAwesome;*/
+    content: "\f00c"
+}
+
+#progressbar li:before {
+    width: 50px;
+    height: 50px;
+    line-height: 45px;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+    background: lightgray;
+    border-radius: 50%;
+    margin: 0 auto 10px auto;
+    padding: 2px
+}
+
+#progressbar li:after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: lightgray;
+    position: absolute;
+    left: 0;
+    top: 25px;
+    z-index: -1
+}
+@media (max-width:768px){
+#exampleModalLabel img{
+  width:110px;
+  height:auto;
+} 
+}
+#exampleModalLabel{
+    background: white;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+button.close_btn {
+    border: none;
+    background: white;
+    font-size: 27px;
+}
+#progressbar li.active:before,
+#progressbar li.active:after {
+    background: #673AB7
+}
+.modal{    background-color: rgba(0,0,0,0.4);}
+.progress {
+    height: 15px;
+}
+
+.progress-bar {
+    background-color: darkgrey;
+}
+
+.fit-image {
+    width: 100%;
+    object-fit: cover
+}
+.modal-box{
+    margin: 1.75rem 25rem;
+}
+.modal-body
+#header-image{
+    width: auto;
+    height: 50px;
+}
+.head-title{
+       padding: 0px 100px;
+       font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.head-title span
+{
+    color: #1370AE;
+}
+.title-header
+{
+ padding: 1.5rem;
+ border-bottom: none;
+    
+}
+.progress.status{
+     border-radius:0px;
+    padding: 0;
+    background-color: #C8C8C8;
+}
+.status-bar{
+   background-color: #1370AE;
+}
+.question p{
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding: 0px 25px;
+}
+#msform fieldset b{
+    font-weight: 700;
+}
+#msform .next-button    {
+    /*background-color: #1370AE!important;*/
+    font-size: 20px;
+    color: white;
+    padding: 0px 0px 0px 100px;
+    margin: 0px;
+    float: right;
+    display: flex;
+    align-items: center;
+}
+#msform .back-button    {
+    background-color: #1a1a1a!important;
+    font-size: 20px;
+    color: white;
+    padding: 0px 100px 0px 0px;
+    margin: 0px;
+    float: left;
+    display:flex;
+    text-align:center;
+    align-items:center;
+}
+#msform fieldset {
+    background-color:#F5F5F5;
+    padding:1rem;
+} 
+.box-body{
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+    padding-right: 0px;
+    padding-left: 0px; 
+    background-color:#F5F5F5;
+    font-family:  Titillium Web;
+} 
+.answer{
+    padding: 0px 25px;
+}
+.answer p{
+    font-size: 25px;
+    border: 1px solid grey;
+    padding: 20px;
+    background-color: white;
+    cursor: pointer;
+}
+.answer p:hover,.answer p:focus{
+    background-color: #1370AE;
+    color: white;
+}
+
+/*.answer span{
+    color: grey;
+    font-weight: 700;
+}*/
+.radio1:hover,.radio1:focus,.radio2:hover,.radio2:focus,.radio3:hover,.radio3:focus,.radio4:hover,.radio4:focus{
+    background-color: #1370AE;
+    color: white;
+}
+
+.radio-group1,.radio-group2,.radio-group3,.radio-group4{
+    position: relative;
+    color: grey;
+
+}
+.done_btn {
+    /*color: white!important;*/
+    /*width: auto!important;*/
+    /*padding: 15px 20px!important;*/
+    /*margin: 20px!important;*/
+    /*font-size: 20px!important;*/
+    /*background: #1370AE;*/
+    /*border: none;*/
+    color: white!important;
+    width: auto!important;
+    padding: 10px!important;
+    margin: 0px !important;
+    font-size: 20px!important;
+    background: #1370AE;
+    border: none;
+    text-decoration : none;
+}
+.radio1,.radio2,.radio3,.radio4{
+    font-size: 20px;
+    border: 1px solid grey;
+    padding: 10px 20px;
+    background-color: white;
+    cursor: pointer;
+    display:inline-block;
+    width:92%;
+    /*height: 15px;*/
+    /*border-radius: 100%;*/
+    /*background-color:lightblue;*/
+    /*border: 2px solid lightblue;*/
+    cursor:pointer;
+    margin: 10px 25px; 
+}
+
+.radio1.selected1,.radio2.selected2,.radio3.selected3,.radio4.selected4{
+    background-color: #1370AE !important;
+    color: white;
+}
+.info-title{
+    padding: 0px 20px;  
+        font-size: 24px;
+}
+.show{
+    display:block!important;
+}
+.text-center{
+    text-align: center;
+}
+.justify-content-center{
+justify-content: center;
+}
+#tick{
+    width:100px;
+    height:100px;
+}
+textarea#embed_copy {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    /*margin: 10px 0px;*/
+}
+.get-code-model-body{
+    padding:0rem 1rem!important;
+}
+.btn-primary{
+    padding: 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    font-size: 18px;
+}
+button#get-btn {
+    width: 300px;
+    font-size: 12px;
+    height: auto;
+}
+#get-btn{
+    padding:10px;
+    font-weight:700;
+}
+.survey_modal .modal-open{overflow:hidden}
+.survey_modal .modal-open .modal{overflow-x:hidden;overflow-y:auto}
+.survey_modal .modal{position:fixed;top:0;left:0;z-index:1050;display:none;width:100%;height:100%;overflow:hidden;outline:0}
+.survey_modal .modal-dialog{position:relative;width:auto;margin:.5rem;pointer-events:none}
+.survey_modal .modal.fade .modal-dialog{transition:-webkit-transform .3s ease-out;transition:transform .3s ease-out;transition:transform .3s ease-out,-webkit-transform .3s ease-out;-webkit-transform:translate(0,-50px);transform:translate(0,-50px)}
+@media (prefers-reduced-motion:reduce){
+.survey_modal .modal.fade .modal-dialog{transition:none}}
+    .survey_modal .modal.show .modal-dialog{-webkit-transform:none;transform:none}
+.survey_modal .modal.modal-static .modal-dialog{-webkit-transform:scale(1.02);transform:scale(1.02)}
+.survey_modal .modal-dialog-scrollable{display:-ms-flexbox;display:flex;max-height:calc(100% - 1rem)}
+.survey_modal .modal-dialog-scrollable .modal-content{max-height:calc(100vh - 1rem);overflow:hidden}
+.survey_modal .modal-dialog-scrollable .modal-footer,.modal-dialog-scrollable .survey_modal .modal-header{-ms-flex-negative:0;flex-shrink:0}
+    .survey_modal .modal-dialog-scrollable .modal-body{overflow-y:auto}
+    .survey_modal .modal-dialog-centered{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:calc(100% - 1rem)}
+.survey_modal .modal-dialog-centered::before{display:block;height:calc(100vh - 1rem);height:-webkit-min-content;height:-moz-min-content;height:min-content;content:""}
+    .survey_modal .modal-dialog-centered.modal-dialog-scrollable{-ms-flex-direction:column;flex-direction:column;-ms-flex-pack:center;justify-content:center;height:100%}
+.survey_modal .modal-dialog-centered.modal-dialog-scrollable .modal-content{max-height:none}
+.survey_modal .modal-dialog-centered.modal-dialog-scrollable::before{content:none}
+.survey_modal .modal-content{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;width:950%;pointer-events:auto;background-color:#fff;background-clip:padding-box;border:1px solid rgba(0,0,0,.2);border-radius:.3rem;outline:0}
+    .survey_modal .modal-backdrop{position:fixed;top:0;left:0;z-index:1040;width:100vw;height:100vh;background-color:#000}
+    .survey_modal .modal-backdrop.fade{opacity:0}
+    .survey_modal .modal-backdrop.show{opacity:.5}
+    .survey_modal .modal-header{display:-ms-flexbox;display:flex;-ms-flex-align:start;align-items:flex-start;-ms-flex-pack:justify;justify-content:space-between;padding:1rem 1rem;border-bottom:1px solid #dee2e6;border-top-left-radius:calc(.3rem - 1px);border-top-right-radius:calc(.3rem - 1px)}
+    .survey_modal .modal-header .close{
+
+        padding:0.5rem;
+        font-size: 50px;
+        color: grey;
+        background-color: white;
+        border:none;
+        /*margin:-1rem -1rem -1rem auto*/
+    }
+    .survey_modal .modal-title{margin-bottom:0;line-height:1.5}
+    .survey_modal .modal-body{position:relative;-ms-flex:1 1 auto;flex:1 1 auto;padding:0rem;
+    }
+.survey_modal .modal-footer{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;-ms-flex-pack:end;justify-content:flex-end;padding:.75rem;border-top:1px solid #dee2e6;border-bottom-right-radius:calc(.3rem - 1px);border-bottom-left-radius:calc(.3rem - 1px)}
+    .survey_modal .modal-footer>*{margin:.25rem}
+    .survey_modal.modal-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}
+    @media (min-width:576px){
+        .survey_modal .modal-dialog{
+            /*max-width:500px;*/
+        margin:1.75rem auto}
+        .survey_modal .modal-dialog-scrollable{max-height:calc(100% - 3.5rem)}
+        .survey_modal .modal-dialog-scrollable .modal-content{max-height:calc(100vh - 3.5rem)}
+        .survey_modal .modal-dialog-centered{min-height:calc(100% - 3.5rem)}
+        .survey_modal .modal-dialog-centered::before{height:calc(100vh - 3.5rem);height:-webkit-min-content;height:-moz-min-content;height:min-content}
+        .survey_modal .modal-sm{max-width:300px}}@media (min-width:992px){
+           .survey_modal .modal-lg,.modal-xl{max-width:600px}}@media (min-width:1200px){
+               .survey_modal .modal-xl{max-width:1140px}}
+
+.col-lgs-6, .col-mds-6,.col-sms-6{
+        position: relative;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    @media (min-width: 992px)
+    {.col-lgs-6 {
+        /*-ms-flex: 0 0 50%;*/
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    }
+    @media (min-width: 768px)
+    {.col-mds-6 {
+        /*-ms-flex: 0 0 50%;*/
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    }
+    @media (min-width: 576px)
+    {.col-sms-6 {
+        /*-ms-flex: 0 0 50%;*/
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    }
+    
+    /*label.error{display:none !important;}*/
+    input.error{border:1px solid red;}
+    @media(max-width:768px){
+ .head-title{
+       padding: 0px 50px;
+       font-size: 21px;
+       line-height: 21px;
+}
+.survey_modal .modal-content{
+    width:100% !important;
+    top:-75px;
+}
+.question p {
+    font-size: 16px;
+    padding:0 15px;
+    margin-bottom: 0;
+}
+.radio1, .radio2, .radio3, .radio4{
+    font-size: 16px;padding: 10px 20px;    margin: 10px 15px;
+}
+#msform .action-button,#msform .action-button-previous{height:65px;font-size:16px;}
+.lefticon i,.icon i {
+    font-size: 45px;
+   border-radius: 25px;
+      margin-right: 34px;
+}
+.icon i {
+    margin-left: 26px;
+    padding: 0px 15px 0px 15px;
+ }
+ .info-title{font-size:18px;padding: 0px 15px;margin:0;}
+.lefticon i{ 
+    margin-left: 10px;
+    padding: 0px 15px 0px 15px;
+ }
+ .success_message {
+    font-size: 18px;margin:0;
+}
+#msform input {
+    margin: 0 15px;
+    width: 92%;
+    padding: 5px;
+    font-size: 16px;
+}
+#tick {
+    width: 65px;
+    height: 65px;
+}
+.done_btn{ 
+    padding: 10px!important;
+    margin: auto !important;
+    font-size: 16px!important;
+    white-space: nowrap;
+    
+}
+#msform .next-button{
+        padding: 0px 0px 0px 40px;
+}
+#msform button, #msform textarea{width:50%;}
+.fs-title{margin-bottom: 5px;}
+}
+.press-link {
+    color:black !important;
+    text-decoration:none !important;
+}
+</style>
+        <div class="container">
+                                     <!--<button type="button" class="btn btn-primary " data-toggle="modal" data-target="#question">Question Modal</button>-->
+                         <div class="modal-open survey_modal">
+                    <div class="modal fade question_modal" id="question">
+           <div class="modal-dialog modal-lg modal-dialog-centered modal-box" role="document">
+             <div class="modal-content">
+                 <div class="modal-header title-header">
+                     <h5 class="modal-title" id="exampleModalLabel"><img src="https://travelhealthpro.org.uk//image/Travel-Health-Pro.png" alt="THP" id="header-image"><span class="head-title">FEEDBACK <span> SURVEY</span></span></h5> <button type="button" class="close_btn" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">×</span> </button>
+                 </div>
+                  <div class="progress status">
+                        <div class="progress-bar status-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
+                    </div>
+                 <div class="modal-body ">
+                    <form name="form1" id="msform">
+                                            <!--<fieldset>-->
+                    <!--    <div class="form-card">-->
+                        <!--<form id="info_form">-->
+                            <!-- <div class="row"> -->
+                                <!-- <div class="col-12"> -->
+                    <!--                 <h2 class="info-title">Personal Information:</h2>-->
+                                     <!--<label class="fieldlabels">First Name: *</label>-->
+                    <!--                 <br/>-->
+                    <!--                  <input type="text" name="fname" id="fname" placeholder="First Name" onkeypress="return /[a-z]/i.test(event.key)" maxlength="50" /><br/>-->
+                                       <!--<label class="fieldlabels">Last Name: *</label> -->
+                    <!--                   <br/>-->
+                    <!--                   <input type="text" name="lname" id="lname" placeholder="Last Name" onkeypress="return /[a-z]/i.test(event.key)" maxlength="20" /><br/>-->
+                                        <!--<label class="fieldlabels">Contact No.: *</label>-->
+                    <!--                    <br/>-->
+                    <!--                     <input type="text" name="phone" id="phone" placeholder="Contact No." pattern="\d{10}" onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode &gt;= 48 && event.charCode &lt;= 57" maxlength="10" /> <br/>-->
+                                        <!--<label class="fieldlabels">Email: *</label>-->
+                    <!--                    <br/>-->
+                    <!--                    <input type="email" name="email" id="email" placeholder="Email Id"  /><br/>-->
+                                <!-- </div> -->
+                            <!-- </div>  -->
+                    <!--    </div> <br/>-->
+                        <!--<input type="submit" name="save" id="saves" class="col-lgs-6 col-mds-6 col-sms-6 saves next-button next action-button"  value="SUBMIT">-->
+                    <!--    <button type="button" name="saves" id="saves" class="col-lgs-6 col-mds-6 col-sms-6 saves next-button next action-button" >SUBMIT</button>-->
+                        <!-- <span class="icon"><i class="fa fa-angle-right"></i></span> -->
+                    <!--</button>-->
+                    <!--    <button type="button" name="previous" class="col-lgs-6 col-mds-6 col-sms-6 previous action-button-previous back-button " value="BACK" /><span class="lefticon"><i class="fa fa-angle-left"></i></span>BACK</button>-->
+                        <!--</form>-->
+                    <!--</fieldset>-->
+                 
+                  <fieldset class="pb-5">
+                        <div class="form-card">
+                            <h2 class="text-center success_message"><strong>SUCCESSFULLY SUBMITTED !</strong></h2> <br>
+                            <div class="justify-content-center"><center>
+                                    <img src="https://travelhealthpro.org.uk/image/ticks.svg" class="fit-image" id="tick"> 
+                                    </center>
+                            </div> <br>
+                            <center>
+                                <input type="hidden" name="survey_thankyou_link" id="survey_thankyou_link" value="https://travelhealthpro.org.uk/">
+                            <!--<input type="submit" name="save" id="saves" class="done_btn" value='Thank you! Return to homepage'> </center>-->
+                            <a href="https://travelhealthpro.org.uk/" name="save" class="done_btn">Thank you! Return to homepage</a>
+                            </center>
+                        </div>
+                    </fieldset>
+                    </form>
+                 </div>
+             </div>
+         </div>
+    </div>
+    <!-- End Question Answer Modal -->
+   
+    </div>
+        </div>
+        <section class="partners">
+            <div class="container">
+                <div class="partners-list">
+                    <a href="https://travelhealthpro.org.uk/index.php" aria-label="Go to the travelhealthpro.org.uk Homepage">
+                        <img src="https://travelhealthpro.org.uk/img/THP-logo-blue-white.svg" alt="Travel Health Pro Logo">
+                    </a> 
+                    <!--<a href="https://www.gov.uk/government/organisations/public-health-england" target="_blank"-->
+                    <!--    class="partner-link">-->
+                    <!--    Public Health England </a>-->
+                    <!--<a href="http://www.thehtd.org/" target="_blank" class="partner-link">-->
+                    <!--    Hospital for Tropical Diseases</a>-->
+                    <!--<a href="http://www.lstmliverpool.ac.uk/" target="_blank" class="partner-link">-->
+                    <!--    Liverpool School of Tropical Medicine</a>-->
+                    <!--<a href="http://www.lshtm.ac.uk/" target="_blank" class="partner-link">-->
+                    <!--    London School of Hygiene and Tropical Medicine</a>-->
+                    <!--<a href="https://www.uclh.nhs.uk/Pages/home.aspx" target="_blank" class="partner-link">-->
+                    <!--    University College London Hospitals NHS Foundation Trust</a>-->
+                    <p><a href="https://www.gov.uk/government/organisations/uk-health-security-agency" target="_blank">UK Health Security Agency</a></p><p><a href="https://www.uclh.nhs.uk/our-services/our-hospitals/Hospital-of-Tropical-Diseases" target="_blank">Hospital for Tropical Diseases</a></p><p><a href="https://www.lstmed.ac.uk/" target="_blank">Liverpool School of Tropical Medicine</a></p><p><a href="https://www.lshtm.ac.uk/" target="_blank">London School of Hygiene and Tropical Medicine</a></p><p><a href="https://www.uclh.nhs.uk/" target="_blank">University College London Hospitals NHS Foundation Trust</a></p>                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-md-2 col-6">
+                        <div class="footer-links">
+                            <h3>About</h3>
+                            <ul style="box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; color: #212529; font-family: 'Titillium Web', sans-serif; font-size: 14px; background-color: #eeeeee;">
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/about">About Us</a></li>
+</ul>
+<ul style="box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; color: #212529; font-family: 'Titillium Web', sans-serif; font-size: 14px; background-color: #eeeeee;">
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/contact">Contact Us</a></li>
+</ul>                            
+                            
+                           
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <div class="footer-links">
+                            <h3>Content</h3>
+                            <ul style="box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; color: #212529; font-family: 'Titillium Web', sans-serif; font-size: 14px; background-color: #eeeeee;">
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/countries">Country Information</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/latest-news">Latest News</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/outbreaks">Outbreak Surveillance</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/topics">Topics in Brief</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/factsheets">Factsheets and Resources</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/world-overview">World Overview</a></li>
+<li></li>
+</ul>                        </div>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <div class="footer-links">
+                            <h3>Disease</h3>
+                            <ul style="box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; color: #212529; font-family: 'Titillium Web', sans-serif; font-size: 14px; background-color: #eeeeee;">
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/221/covid-19">COVID-19</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/194/yellow-fever">Yellow fever</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/42/dengue">Dengue</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/32/cholera">Cholera</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/113/malaria">Malaria</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/disease/196/zika-virus">Zika virus</a></li>
+</ul>                        </div>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <div class="footer-links">
+                            <h3>Quick links</h3>
+                            <ul style="box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; color: #212529; font-family: 'Titillium Web', sans-serif; font-size: 14px; background-color: #eeeeee;">
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/fact-list.php?list=3">Clinic resources</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://nathnacyfzone.org.uk/search-centres">Yellow Fever Vaccination Centre search (YFVC)</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/factsheet/24/educational-events">Educational events</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://nathnacyfzone.org.uk/managing-your-yfvc#ICVP_and_Stamp" target="_blank">ICVP (Certificates)</a></li>
+<li style="box-sizing: border-box; list-style: none; margin: 15px 0px; padding: 0px;"><a style="box-sizing: border-box; color: #010202; text-decoration-line: none; padding: 0px;" href="https://travelhealthpro.org.uk/factsheet/33/useful-sites">Useful sites</a></li>
+</ul>                        </div>
+                    </div>
+                    <div class="col-md-4 col-12">
+                        <div class="footer-links">
+                            <!--<a href="javascript:;" class="btn get-thp-link" data-bs-toggle="modal" data-bs-target="#verifiedCenter">Get TravelHealthPro on your site</a>-->
+                            <a href="https://travelhealthpro.org.uk/widget.php" class="btn get-thp-link" aria-label="Get TravelHealthPro on your site">Get TravelHealthPro on your site</a>
+                            <div class="search-box">
+                                <form method="get" id="searchform" action="https://travelhealthpro.org.uk/search.php">
+                                    <input type="text" placeholder="Search TravelHealthPro" aria-label="Search TravelHealthPro" value="" name="s" id="s">
+                                    <button type="submit" id="searchsubmit" name="ge_srch" class="btn-search" aria-label="Search TravelHealthPro website"></button>
+                                </form>
+                            </div>
+                        </div>  
+                    </div>
+                      <!-- modal -->
+                <div class="modal fade" id="verifiedCenter" tabindex="-1" aria-labelledby="verifiedCenterLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                      <div class="modal-content">
+                          <!-- <span class="close" data-bs-dismiss="modal" aria-label="Close">×</span> -->
+                           <button type="button" class="close share_btn_close btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="modal-header get-code-model-header text-center">
+                          <div class="verified-centre text-center">
+                              <figure>
+                              </figure>
+                              <h3 class="text-center">Get Widget To Your Website</h3>
+                          </div>
+                        </div>
+                        <div class="modal-body get-code-model-body py-0">
+                          <p>You can copy and paste the below embed code and add it to your website.</p>
+                          <textarea id="embed_copy">&lt;iframe src="https://travelhealthpro.org.uk/web-widget.php" style="height:500px;width:500px" title=""&gt;&lt;/iframe&gt;</textarea>
+                        </div>
+                        <div class="modal-footer get-code-model-footer">
+                            <div class="modal-footer-buttons">
+                              <button type="button" class="btn primary-button" onclick="copyClipboard()">Copy embed code</button>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- modal -->
+                </div>
+                <div class="footer-bottom">
+                 <p class="copy-right">
+                    <a href="https://travelhealthpro.org.uk/about.php" aria-label="Learn more about Crown Copyright">© Crown Copyright</a> <a href="https://travelhealthpro.org.uk/disclaimer.php" aria-label="Read the Disclaimer"><span></span>Disclaimer</a> 
+                    <a href="https://travelhealthpro.org.uk/privacy-policy.php" aria-label="View our Privacy Policy"><span></span> Privacy Policy</a>
+                    <a href="https://travelhealthpro.org.uk/accessibility" aria-label="View our Accessibility Statement"><span></span> Accessibility Statement</a></p>
+                    <div class="sw-links">
+                        <a href="https://www.facebook.com/Nathnac" target="_blank" aria-label="FaceBook link"><img src="https://travelhealthpro.org.uk/img/icon-fb.svg" alt=""></a>
+                        <a href="https://x.com/nathnac" target="_blank" aria-label="Twitter link">
+                            <svg width="20" height="20" viewBox="0 0 49 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M29.454 20.7482L47.3231 0H43.0886L27.5729 18.0153L15.1806 0H0.887451L19.6271 27.2424L0.887451 49H5.12209L21.5071 29.9752L34.5943 49H48.8875L29.4529 20.7482H29.454ZM23.654 27.4824L21.7553 24.7697L6.64789 3.18421H13.1521L25.3439 20.6044L27.2427 23.3171L43.0906 45.9606H36.5865L23.654 27.4834V27.4824Z" fill="black"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/nathnacuk" target="_blank" aria-label="Instagram link"><img src="https://travelhealthpro.org.uk/img/icon-instagram.svg" alt=""></a>
+                        <a href="https://www.linkedin.com/company/national-travel-health-network-and-centre" target="_blank" aria-label="LinkedIn link"><img src="https://travelhealthpro.org.uk/img/icon-linkedIn.svg" alt=""></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+       
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>-->
+    <script src="https://travelhealthpro.org.uk/js/popper.min.js" type="text/javascript"></script>
+    <script src="https://travelhealthpro.org.uk/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+    <script src="https://travelhealthpro.org.uk/js/slick.min.js" type="text/javascript"></script>
+    <script src="https://travelhealthpro.org.uk/js/common.js?v=907" type="text/javascript"></script>
+    <script type="text/javascript" src="https://travelhealthpro.org.uk/js/jquery.cookiebar.js"></script> 
+     <!--<script src="https://travelhealthpro.org.uk/js/jquery.validate.min.js"></script>-->
+     
+    <!--<script  defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAQXHDp2nk55e9uBWCIBHeVYOW-b12Dujc&libraries=places"></script>-->
+     <!--<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCCX5ATguCG3SGor8kT2X4oqjh_G61zd-M&libraries=places"></script>-->
+     <!--<script  defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAQXHDp2nk55e9uBWCIBHeVYOW-b12Dujc&libraries=places"></script>-->
+     <script async="" type="text/javascript" src="https://maps.googleapis.com/maps/api/js?sensor=false&amp;key=AIzaSyAQXHDp2nk55e9uBWCIBHeVYOW-b12Dujc">
+  </script>
+<!-- <script>-->
+<!--        $(document).ready(function(){-->
+<!--            $('#msform').validate({-->
+<!--                ignore: [],-->
+<!--                rules: {-->
+<!--                    fname: {-->
+<!--                        required: true,-->
+<!--                        noSpace:true -->
+<!--                    },-->
+<!--                    lname: {-->
+<!--                        required: true,-->
+<!--                        noSpace:true -->
+<!--                    },-->
+<!--                    email: {-->
+<!--                        required: true,-->
+<!--                        email: true,-->
+<!--                        noSpace:true-->
+<!--                    },-->
+<!--                     phone:{-->
+<!--                             required:true-->
+<!--                      }-->
+<!--                },-->
+<!--                messages: {-->
+<!--                    fname: {-->
+<!--                        required: "Please enter the name"-->
+<!--                    },-->
+<!--                    lname: {-->
+<!--                        required: "Please enter the name"-->
+<!--                    },-->
+<!--                    email: {-->
+<!--                        required: "Please enter an email",-->
+<!--                        email: "Please enter the vaild email address"-->
+<!--                    },-->
+<!--                      phone: {-->
+<!--                      required: "Please enter the mobile number"-->
+<!--                     }-->
+<!--                },-->
+<!--                submitHandler: function(form) {-->
+<!--                    form.submit();-->
+<!--                }-->
+<!--            });-->
+<!--        });-->
+<!--</script>-->
+<script>
+
+
+$(document).ready(function() {
+    $('.saves').on('click', function() {
+
+       
+        // var fname = $('#fname').val();
+        // console.log(fname);
+        // var lname = $('#lname').val();
+        // console.log(lname);
+        // var phone = $('#phone').val();
+        // console.log(phone);
+        // var email = $('#email').val();
+        // console.log(email);
+        
+        var fname = '';
+        var lname = '';
+        var phone = '';
+        var email = '';
+        
+                var survey_action = 'survey';
+        // if(fname!="" && lname!="" && phone!="" && email!=""){
+            // $(".saves").attr("disabled",false);
+            $.ajax({
+                url: "https://travelhealthpro.org.uk/includes/survey.php",
+                type: "POST",
+                data: {
+                                        fname:fname,
+                    lname:lname,
+                    phone:phone,
+                    email:email,
+                    survey_action:survey_action          
+                },
+                cache: false,
+                success: function(data){
+                    // alert(data);
+                    // var survey_url = $('#survey_thankyou_link').val();
+                    // console.log(survey_url);
+                    // window.location.href = survey_url;
+                    //  $("#question").removeClass('show');
+                    // alert("Successfully Submitted"+data);
+                }
+            });
+        // }
+        // else{
+        //     alert('Please fill all the field !');
+        // }
+    });
+});
+</script>
+ <script type="text/javascript">
+$(document).ready(function(){
+  $(document).on('click','.show_more',function(){
+    var ID = $(this).attr('id');
+    $('.show_more').hide();
+    $('.loding').show();
+    $.ajax({
+      type:'POST',
+      url:'ajax_more.php',
+      data:'id='+ID,
+      success:function(html){
+$('.show_more_main').hide();
+        $('#show_more_main'+ID).remove();
+        $('.main-bar-test').hide();
+        $('.outbreaks-info').append(html);
+      }
+    });
+    
+  });
+});
+function copyClipboard() {
+  /* Get the text field */
+  var copyText = document.getElementById("embed_copy");
+
+  /* Select the text field */
+  copyText.select();
+  copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+  /* Copy the text inside the text field */
+  document.execCommand("copy");
+
+  /* Alert the copied text */
+ // alert("Copied the text: " + copyText.value);
+}
+</script>
+  
+    
+    <script>
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl)
+})
+ </script>
+    
+    <script type="text/javascript">
+/** http://stackoverflow.com/a/15120409/477958 **/
+
+$( "#featured-tab" ).click(function() {
+$(".link_add").attr("href", "latest-news");
+});
+$( "#latest-tab" ).click(function() {
+$(".link_add").attr("href", "outbreaks");
+});
+
+
+</script>
+<script>
+$(document).ready(function(e) {
+    $("#malaria-tab").click(function(){
+//   var loc = 'Malaria'
+   	// console.log('loc');
+//   var newValue = loc.replace('#', '');
+   var newValue = 'Malaria';
+
+		if(newValue!=''){
+	$('li.'+newValue).prev('li').css('display', 'block');
+	$('li.'+newValue).next('li').css('display', 'block');
+		}else{
+var item1 = $( ".tabsection-7 li" )[ 1 ];
+$( ".tabsection-7" ).find( item1 ).css( 'display', 'block' );	
+		}
+	 //initMap2();
+	//initSmallmap();
+	 initMap2();
+});
+});
+function subi(contents){
+    console.log('URL');
+	$('.tabsection-7 li.tab-head').hide();
+	$('li.'+contents).prev('li').css('display', 'block');
+	$('li.'+contents).next('li').css('display', 'block');
+	}
+ 
+</script>
+
+<script>
+$("select").on("change", function() {
+
+    $("#button-submit").click();
+
+});
+$('.sev-icon a').click(function(){
+
+  var val1 = $(this).children('input').val();
+});
+
+  $('.close').click(function(){
+
+    
+
+    $('.overview-news').fadeOut('slow');
+
+    
+
+    });
+function initialize() {
+}
+</script>
+
+<script>
+
+      var map, interactivemap;
+      var contentString;
+
+
+	  
+function init() {
+          //google.maps.event.addDomListener(window, 'load', initialize);
+
+      //    var ctaLayer = new google.maps.KmlLayer(interactiveurl5,{
+      //      testimonial = document.getElementById('caption_content');
+      //      testimonial.innerHTML = content;
+      // }
+        map = new google.maps.Map(document.getElementById('map2'), {
+          center: new google.maps.LatLng(, ),
+          zoom: 3,
+          zoomControl: true,
+          streetViewControl: false,
+          mapTypeId: 'terrain',
+        });
+	  var mapDiv = document.getElementById('map2');
+       google.maps.event.addDomListener(mapDiv, 'click', function() {
+        //   window.alert('');
+        });
+        
+   /*     var ctaLayer = new google.maps.KmlLayer(interactiveurl4, {
+          url: interactiveurl4,
+          map: map
+        });  */    
+
+  
+
+var searchBox = new google.maps.places.SearchBox(document.getElementById('pac_input'));
+map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('pac_input'));
+google.maps.event.addListener(searchBox, 'places_changed', function() {
+  searchBox.set('map', null);
+
+
+  var places = searchBox.getPlaces();
+
+  var bounds = new google.maps.LatLngBounds();
+  var i, place;
+  for (i = 0; place = places[i]; i++) {
+    (function(place) {
+      var marker = new google.maps.Marker({
+
+        position: place.geometry.location
+      });
+      marker.bindTo('map', searchBox, 'map');
+      google.maps.event.addListener(marker, 'map_changed', function() {
+        if (!this.getMap()) {
+          this.unbindAll();
+        }
+      });
+      bounds.extend(place.geometry.location);
+
+
+    }(place));
+
+  }
+  map.fitBounds(bounds);
+  searchBox.set('map', map);
+  map.setZoom(Math.min(map.getZoom(),12));
+
+});
+}
+google.maps.event.addDomListener(window, 'load', init);
+</script>
+<script async="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCCX5ATguCG3SGor8kT2X4oqjh_G61zd-M&amp;sensor=false&amp;libraries=places"></script>
+<script>
+
+function openCity(evt, cityName) {
+    var i, tabcontent, tablinks, maptabcontent;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    maptabcontent = document.getElementsByClassName("maptabcontent");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+        maptabcontent[i].className = maptabcontent[i].className.replace(" in active show", "");
+    }
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+    document.getElementById(cityName).className += " in active show";
+}
+// document.getElementById("defaultOpen").click();
+</script>
+
+<script type="text/javascript">
+      $(".myselect").select2();
+</script>
+  <script type="text/javascript">
+    $(document).ready(function(){
+        $( ".test_btn" ).click(function() {
+        $('#question').removeClass('fade');
+        $('.question_modal').css('display','block');
+        });
+        
+        $('.close_btn').click(function(){
+            $('#question').addClass('fade');
+        $('.question_modal').css('display','none');
+        })
+           $('.done_btn').click(function(){
+            $('#question').addClass('fade');
+        $('.modal').css('display','none');
+        })
+    });
+</script>
+
+<script>
+    $(document).ready(function(){
+        $(".next").attr("disabled", true);
+        //  $(".saves").attr("disabled", true);
+    $('.radio-group1 .radio1').click(function(){
+    $(this).parent().find('.radio1').removeClass('selected1');
+    $(this).addClass('selected1');
+    var val = $(this).attr('data-value');
+
+           $("#next1").attr("disabled", false);
+
+    $(this).parent().find('input').val(val);
+});
+    $('.radio-group2 .radio2').click(function(){
+    $(this).parent().find('.radio2').removeClass('selected2');
+    $(this).addClass('selected2');
+    var val = $(this).attr('data-value');
+    //alert(val);
+      $("#next2").attr("disabled", false);
+    $(this).parent().find('input').val(val);
+});
+   $('.radio-group3 .radio3').click(function(){
+    $(this).parent().find('.radio3').removeClass('selected3');
+    $(this).addClass('selected3');
+    var val = $(this).attr('data-value');
+    //alert(val);
+      $("#next3").attr("disabled", false);
+    $(this).parent().find('input').val(val);
+});
+$('.radio-group4 .radio4').click(function(){
+    $(this).parent().find('.radio4').removeClass('selected4');
+    $(this).addClass('selected4');
+    var val = $(this).attr('data-value');
+    //alert(val);
+      $(".next").attr("disabled", false);   
+    //   $(".saves").attr("disabled", true);
+     $(this).parent().find('input').val(val);
+}); 
+}); 
+</script>
+<script type="text/javascript">
+
+     $(document).ready(function(){
+
+var current_fs, next_fs, previous_fs; //fieldsets
+var opacity;
+var current = 1;
+var steps = $("fieldset").length;
+ 
+//   console.log(steps);
+//   alert(steps);
+setProgressBar(current);
+
+$(".next").click(function(){
+
+current_fs = $(this).parent();
+next_fs = $(this).parent().next();
+
+//Add Class Active
+$("#progressbar li").eq($("fieldset").index(next_fs)).addClass("active");
+
+//show the next fieldset
+next_fs.show();
+//hide the current fieldset with style
+current_fs.animate({opacity: 0}, {
+step: function(now) {
+// for making fielset appear animation
+opacity = 1 - now;
+// console.log(opacity);
+
+current_fs.css({
+'display': 'none',
+'position': 'relative'
+});
+next_fs.css({'opacity': opacity});
+},
+duration: 500
+});
+
+setProgressBar(++current);
+// console.log(current);
+});
+
+$(".previous").click(function(){
+
+current_fs = $(this).parent();
+previous_fs = $(this).parent().prev();
+
+//Remove class active
+$("#progressbar li").eq($("fieldset").index(current_fs)).removeClass("active");
+
+//show the previous fieldset
+previous_fs.show();
+
+//hide the current fieldset with style
+current_fs.animate({opacity: 0}, {
+step: function(now) {
+// for making fielset appear animation
+opacity = 1 - now;
+
+current_fs.css({
+'display': 'none',
+'position': 'relative'
+});
+previous_fs.css({'opacity': opacity});
+},
+duration: 500
+});
+setProgressBar(--current);
+});
+
+function setProgressBar(curStep){
+var percent = parseFloat(100 / steps) * curStep;
+percent = percent.toFixed();
+$(".progress-bar")
+.css("width",percent+"%")
+}
+
+$(".submit").click(function(){
+return true ;
+})
+
+});
+   
+// $("#saves").attr("disabled",true);
+// var toValidate = $('#fname, #lname, #phone, #email'),
+//     valid = false;
+//     valids = false;
+// toValidate.keyup(function () {
+//     if ($(this).val().length > 0) {
+//         $(this).data('valid', true);
+//     } else {
+//         $(this).data('valid', false);
+//     }
+//     $i=0;
+//     toValidate.each(function () {
+//         if ($(this).data('valid') == true) {
+//             if($i == 3){
+//                 var email = $('#email').val();
+//                     var re = /\S+@\S+\.\S+/;
+//                     var res = re.test(email);
+//                 if(res){
+//                     valids = true;
+//                 }else{
+//                     valids = false;
+//                 }
+//             }
+//             else{
+//                 valid = true;
+//             }
+//         } else {
+//             valid = false;
+//         }
+//         $i++;
+//     });
+//     if (valid === true && valids === true) {
+//         $("#saves").prop('disabled', false);
+//     } else {
+//         $("#saves").prop('disabled', true);
+//     }
+// });
+
+
+</script>
+<script type="text/javascript">
+			$(document).ready(function(){
+				$.cookieBar({
+				});
+			});
+		</script> 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.google.com/recaptcha/api.js" async="" defer=""></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get all QR code elements dynamically by class or attribute
+        const qrCodeElements = document.querySelectorAll('[id^="qrcode-"]');
+        
+        qrCodeElements.forEach(function(qrElement) {
+            const qrId = qrElement.id.replace("qrcode-", "");
+            const qrUrl = document.querySelector('.urls-' + qrId).value;
+            
+            new QRCode(qrElement, {
+                text: qrUrl,
+                width: 150,
+                height: 150,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            console.log("Generated QR code for ID:", qrId, "URL:", qrUrl); 
+        });
+    });
+    
+    
+    // 
+    
+     function validateForm(event) {
+        event.preventDefault();
+
+        const recaptchaResponse = grecaptcha.getResponse();
+        if (recaptchaResponse.length === 0) {
+            alert("Please complete the reCAPTCHA.");
+            return false;
+        }
+
+        const formWrapper = event.target.closest("div");
+        formWrapper.style.display = "none";
+
+        document.querySelector(".post_mail").style.display = "block";
+
+        return false;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // const form = document.querySelector("form");
+        const form = document.getElementById("sharePostForm");
+        form.addEventListener("submit", validateForm);
+    });
+    
+    // 
+</script>
+
+
+ <div id="fb-root" class=" fb_reset"><div style="position: absolute; top: -10000px; width: 0px; height: 0px;"><div></div></div></div><div style="background-color: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 3px; position: absolute; transition: visibility 0s linear 0.3s, opacity 0.3s linear; opacity: 0; visibility: hidden; z-index: 2000000000; left: 0px; top: -10000px;"><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.05;"></div><div style="border: 11px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -11px; z-index: 2000000000;" class="g-recaptcha-bubble-arrow"></div><div style="border: 10px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -10px; z-index: 2000000000;" class="g-recaptcha-bubble-arrow"></div><div style="z-index: 2000000000; position: relative;"><iframe title="recaptcha challenge expires in two minutes" style="width: 100%; height: 100%;" name="c-gcplxrep4xhg" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/bframe?hl=en&amp;v=KmpMK968ITgSdSG_2lbUmd1o&amp;k=6LePoBorAAAAAH7YxCCtPQTqOQFjjay5-tEIvloA&amp;bft=0dAFcWeA7kviS9qgpym_8YahIuLgBaEceYAAaK-bL4zG8oZcBar4UTxpb4rvaY131rk-7LlLbEBTgycSnVHMir0YgCkCcsyuv4Cw"></iframe></div></div></body></html>

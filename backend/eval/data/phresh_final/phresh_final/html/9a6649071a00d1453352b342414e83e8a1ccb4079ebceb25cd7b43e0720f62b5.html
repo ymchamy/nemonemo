@@ -1,0 +1,1690 @@
+<html lang="en" style="display: block;" data-mui-color-scheme="light"><head><style type="text/css">@charset "UTF-8";[ng\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide:not(.ng-hide-animate){display:none !important;}ng\:form{display:block;}</style>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+    <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="expires" content="0">
+	<meta content-security-policy="unsafe-hashes">
+	
+    <title>ECSI - Sign In or Register</title>
+
+    <link rel="stylesheet" id="ckediterPlaceholder">
+
+    <link rel="stylesheet" href="css/owl/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl/owl.theme.default.css">
+	
+	<link rel="stylesheet" href="css/bower_components/select2.css">
+	<link rel="stylesheet" href="css/bower_components/bootstrap.min.css">
+	<link rel="stylesheet" href="css/bower_components/intlTelInput.min.css">
+	<link rel="stylesheet" href="css/bower_components/xeditable.css">
+	<link rel="stylesheet" href="css/bower_components/jquery-ui.css">
+	<link rel="stylesheet" href="css/bower_components/font-awesome.min.css">
+	<link rel="stylesheet" href="css/bower_components/flexslider.css">
+	<link rel="stylesheet" href="css/bower_components/jquery.mCustomScrollbar.min.css">
+	<link rel="stylesheet" href="css/bower_components/dx.common.css">
+	<link rel="stylesheet" href="css/bower_components/dx.light.css">
+	
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-responsive.css">
+    <link rel="stylesheet" href="style-gp.css">
+	
+	<script type="text/javascript" async="" charset="utf-8" src="https://www.gstatic.com/recaptcha/releases/-PgDGgfmUF0ySmnjMTJjzqak/recaptcha__en.js" crossorigin="anonymous" integrity="sha384-H0mK+IQhANprBblOQEFWq1PDr55lbDWwZEd/GMAA78NROK5AjZuV3DFPdQEXCj2o"></script><script async="" src="https://livechat-static-de-na1.niceincontact.com/4/chat.js?489386"></script><script> 
+		// <!-- prevent clickjacking -->
+		document.documentElement.style.display = 'none';
+		if (self == top) { document.documentElement.style.display = 'block'; } else { top.location = self.location; } 
+	</script>	
+    <link rel="shortcut icon" href="images/favicon.ico">    <!-- favicons for the site  -->
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png">    
+<script async="" charset="utf-8" src="https://web-modules-de-na1.niceincontact.com/loader/1/loader.js?29363156"></script><script src="https://web-modules-de-na1.niceincontact.com/chat/chat-window.js?29363157" charset="utf-8" async=""></script><!-- ngRepeat: stylesheet in stylesheets | orderBy: 'weight' track by $index --><script type="text/plain" async="" src="//www.googletagmanager.com/gtag/js?id=G-W2J29W42EH" class="optanon-category-C0002 "></script><style id="be-chat-stylesheets">
+#be-chat-container {
+    all: unset;
+    position: fixed;
+    width: 0;
+    height: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 2147483646;
+  }
+#be-chat-container * {
+  all: initial;
+  box-sizing: border-box;
+}
+#be-frame,
+  #be-proactivechat-frame{
+    z-index: 2147483000 !important;
+    bottom: 0;
+    right: 0;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    position: fixed !important;
+  }
+#be-frame > iframe,
+#be-proactivechat-frame > iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+#be-frame.be-frame-hidden {
+  display: none !important;
+}
+#be-frame.be-frame-minimized {
+  width: 188px;
+  text-align: right;
+  height: 74px;
+  overflow: hidden;
+}
+#be-frame.be-frame-popup {
+  width: 280px;
+  min-width: 180px;
+  height: 294px;
+}
+#be-frame.be-frame-popup.be-frame-bubble {
+  width: 280px;
+  height: 336px;
+}
+#be-frame.be-frame-bubble {
+  width: 86px;
+  height: 116px;
+}
+#be-frame.be-frame-default {
+    width: 280px;
+    height: 430px;
+    border-radius: 4px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.5s;
+    overflow: hidden;
+    
+  }
+#be-frame.be-frame-fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  margin: 0;
+  left: 0;
+  margin-top: 20px;
+  background: #fff;
+}
+#be-frame.be-frame-fullscreen .be-frame-default {
+  border-radius: 0;
+}
+#be-frame.be-frame-mobile {
+  width: 100%;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 0;
+  margin: 0;
+}
+#be-frame.be-frame-mobile.be-frame-left {
+  left: 0;
+}
+#be-frame.be-frame-max-height {
+  height: 100%;
+}
+</style></head>
+
+<body ng-controller="AppCtrl" ng-class="{receipt: checkBg()}" class="ng-scope">
+
+    <!--[if lt IE 9]>
+       <div class="container">
+           <p>You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>
+           <meta HTTP-EQUIV="REFRESH" content="0; url='upgrade.html">
+        </div>
+    <![endif]-->
+
+    <div id="browserUpdate" class="container"></div>
+
+    <div class="container page-bg page-bg-print">
+        <div class="row">
+            <!-- uiView:  --><div ui-view="" class="app ng-scope" id="app" autoscroll="true"><!-- uiView:  --><div ui-view="" class="ng-scope"><!-- Body -->
+<!-- ngInclude:  --><div ng-app="" ng-include="" src="'partials/tpl_top_navigation.html'" class="ng-scope"><div ng-controller="HeaderCtrl as header" class="ng-scope">
+    <div id="contentSkip" role="navigation" aria-label="Jump to Main Content">
+        <a role="button" class="" title="Skip to content button" tabindex="0">Skip to content</a>
+    </div>
+    
+    <div id="site-notification" class="" role="alert">
+        <i class="fa fa-exclamation-triangle"></i>
+        <span id="ecsi-message" ng-bind-html="headerMessage" class="ng-binding"><p>Due to scheduled system maintenance, ECSI will be unavailable Sunday November 16th from 4:00 AM to 6:00 PM EST. &nbsp;Thank you for your patience.</p>
+</span>
+    </div>
+    
+    <!-- Desktop and Tablet Header-->
+    <header class="header-section header-desktop">
+        <!-- ngIf: !$root.isCustom --><div class="header-phone-number ng-binding ng-scope" ng-if="!$root.isCustom">Toll-Free +1 (888) 549-3274</div><!-- end ngIf: !$root.isCustom -->
+        <div class="header-infobar">
+            <div class="header-infobar-left">
+                <a ng-click="clickLogoOrHome()" ng-class="{'custom-institution-logo': $root.isCustom}" role="link" title="Institution Logo" tabindex="0">
+                    <img ng-src="images/re-brand/ecsi-logo-white-medium.png" alt="Institution Logo" src="images/re-brand/ecsi-logo-white-medium.png">
+                </a>
+            </div>
+            <div class="header-infobar-right">
+                <!-- ngIf: !$root.isLoggedIn --><ul class="header-account ng-scope" ng-if="!$root.isLoggedIn">
+                    <li>
+                        <a ng-href="index.main.html#/access/signIn" title="Sign in" class="white-link" href="index.main.html#/access/signIn">Sign In</a>
+                    </li>
+                    <li>
+                        <a ng-href="index.main.html#/access/signIn" title="Register" class="white-link" href="index.main.html#/access/signIn">Register</a>
+                    </li>
+                </ul><!-- end ngIf: !$root.isLoggedIn -->
+                
+                <!-- ngIf: $root.isLoggedIn -->
+            </div>
+        </div>
+    
+        <!-- ngIf: (!$root.isLoggedIn && $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn && $root.institutionObject.institutionCustomSettings.loggedInNavBar) --><div class="header-nav ng-scope" ng-if="(!$root.isLoggedIn &amp;&amp; $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn &amp;&amp; $root.institutionObject.institutionCustomSettings.loggedInNavBar)" role="navigation" aria-label="Main Navigation">
+            <div class="header-nav-item">
+                <a ng-click="clickLogoOrHome()" title="Home" ng-class="{active: state.includes('app.home')}" role="link" tabindex="0">Home</a>
+            </div>
+            <!-- ngIf: $root.isLoggedIn -->
+            <!-- ngIf: !$root.isLoggedIn --><div class="header-nav-item ng-scope" ng-if="!$root.isLoggedIn">
+                <a href="index.main.html#/access/signIn" title="Find Your Tax Document" ng-class="{active: state.includes('access.lookup')}">Find Your Tax Document</a>
+            </div><!-- end ngIf: !$root.isLoggedIn -->				
+            <div class="header-nav-item">
+                <a href="index.main.html#/access/downloadFormPages" title="Download Forms" ng-class="{active: state.includes('access.downloadFormPages')}">Download Forms</a>
+            </div>
+            <div class="header-nav-item">
+                <a href="index.main.html#/access/helpCenterHome" title="Help Center" ng-class="{active: state.includes('access.helpCenterHome')}">Help Center</a>
+            </div>
+            <div class="header-nav-item">
+                <a ng-click="header.goToContactUs()" title="Contact Us" ng-class="{active: state.includes('contactus')}" role="link" tabindex="0">Contact Us</a>
+            </div>
+        </div><!-- end ngIf: (!$root.isLoggedIn && $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn && $root.institutionObject.institutionCustomSettings.loggedInNavBar) -->
+    </header>
+    
+    <!-- Mobile Header-->
+    <header class="header-section header-mobile">
+        <!-- ngIf: !$root.isCustom --><div class="header-phone-number ng-binding ng-scope" ng-if="!$root.isCustom">Toll-Free +1 (888) 549-3274</div><!-- end ngIf: !$root.isCustom -->
+        <div class="header-infobar header-infobar-mobile">
+            <div class="header-infobar-left header-infobar-mobile-left">
+                <a ng-click="clickLogoOrHome()" role="link" title="Institution Logo" tabindex="0">
+                    <img ng-src="images/re-brand/ecsi-logo-white-medium.png" alt="Institution Logo" src="images/re-brand/ecsi-logo-white-medium.png">
+                </a>
+            </div>
+            <div class="header-infobar-right">
+                <button type="button" data-toggle="collapse" title="Click to expand or collapse" class="header-nav-collapse-button" ng-click="ECollapsed=!ECollapsed" style="font-size:25px;" tabindex="0">
+                    <!-- ngIf: ECollapsed --><i ng-if="ECollapsed" class="glyphicon glyphicon-menu-hamburger ng-scope"></i><!-- end ngIf: ECollapsed -->
+                    <!-- ngIf: !ECollapsed -->
+                </button>
+            </div>
+        </div>
+    
+        <div class="panel-collapse collapse programe-overview" collapse="ECollapsed" ng-init="ECollapsed=true" style="height: 0px;">
+            <!-- ngIf: !$root.isLoggedIn --><ul class="header-account header-account-mobile ng-scope" ng-if="!$root.isLoggedIn">
+                <li>
+                    <a ng-href="index.main.html#/access/signIn" title="Sign in" class="white-link" href="index.main.html#/access/signIn">Sign In</a>
+                </li>
+                <li>
+                    <a ng-href="index.main.html#/access/signIn" title="Register" class="white-link" href="index.main.html#/access/signIn">Register</a>
+                </li>
+            </ul><!-- end ngIf: !$root.isLoggedIn -->
+
+            <!-- ngIf: $root.isLoggedIn -->
+
+            <!-- ngIf: (!$root.isLoggedIn && $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn && $root.institutionObject.institutionCustomSettings.loggedInNavBar) --><div class="header-nav ng-scope" ng-if="(!$root.isLoggedIn &amp;&amp; $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn &amp;&amp; $root.institutionObject.institutionCustomSettings.loggedInNavBar)">
+                <div class="header-nav-item header-nav-item-mobile">
+                    <a ng-click="clickLogoOrHome()" title="Home" ng-class="{active: state.includes('app.home')}" role="link" tabindex="0">Home</a>
+                </div>
+                <!-- ngIf: $root.isLoggedIn -->
+                <!-- ngIf: !$root.isLoggedIn --><div class="header-nav-item header-nav-item-mobile ng-scope" ng-if="!$root.isLoggedIn">
+                    <a href="index.main.html#/access/signIn" title="Find Your Tax Document" ng-class="{active: state.includes('access.lookup')}">Find Your Tax Document</a>
+                </div><!-- end ngIf: !$root.isLoggedIn -->    
+                <div class="header-nav-item header-nav-item-mobile">
+                    <a href="index.main.html#/access/downloadFormPages" title="Download Forms" ng-class="{active: state.includes('access.downloadFormPages')}">Download Forms</a>
+                </div>
+                <div class="header-nav-item header-nav-item-mobile">
+                    <a href="index.main.html#/access/helpCenterHome" title="Help Center" ng-class="{active: state.includes('access.helpCenterHome')}">Help Center</a>
+                </div>
+                <div class="header-nav-item header-nav-item-mobile">
+                    <a ng-click="header.goToContactUs()" title="Contact Us" ng-class="{active: state.includes('contactus')}" role="link" tabindex="0">Contact Us</a>
+                </div>
+            </div><!-- end ngIf: (!$root.isLoggedIn && $root.institutionObject.institutionCustomSettings.annonymousNavBar) || ($root.isLoggedIn && $root.institutionObject.institutionCustomSettings.loggedInNavBar) -->
+        </div>
+    </header>
+    
+    <div id="navSkip"></div>
+
+    <div class="alert-message alert-message-error ng-hide" id="forbiddenMsg" ng-show="$root.forbidden_msg" role="alert" aria-hidden="true">Permission Denied!</div>
+</div>
+
+<script type="text/javascript" class="ng-scope">
+    // adds a focus border to the actual chat button when user focus's hidden chat button   
+    $("#main_navigation .nav-container").delegate("*", "focus blur", function () {
+        var elem = $(this);
+        setTimeout(function () {
+            elem.toggleClass("focused", elem.is(":focus"));
+            if ($('.dropdown-toggle, .dropdown-menu li a').hasClass('focused')) {
+                $('.dropdown-menu').stop(true).fadeIn("fast");
+                $('.dropdown-toggle').attr('aria-expanded', 'true');
+                $('.dropdown').addClass('open');
+                $('b').toggleClass("caret caret-up");
+            } else {
+                //$('.dropdown-toggle').click();
+                $('.dropdown-menu').stop(false).fadeOut("fast");
+                $('.dropdown-toggle').attr('aria-expanded', 'false');
+                $('.dropdown').removeClass('open');
+                $('b').toggleClass("caret caret-up");
+            }
+        }, 0);
+    });
+
+    //functionality for 'skip navigation button' for tab keyboard only users
+    $("#contentSkip").delegate("*", "focus blur", function () {
+        var elem = $(this);
+        setTimeout(function () {
+            elem.toggleClass("focused", elem.is(":focus"));
+            if ($(elem).hasClass('focused')) {
+                $('#contentSkip').addClass('openedUp');
+            } else {
+                $('#contentSkip').removeClass('openedUp');
+            }
+        }, 0);
+    });
+    $("#contentSkip a").keyup(function (e) {
+        if (e.keyCode === 13) {
+            e.preventDefault();
+            $("#navSkip").attr('tabindex', '0').focus();
+            $("#navSkip").removeAttr("tabindex").delay(100);
+        }
+    });
+
+    $(function () {
+        $(".dropdown").hover(
+            function () {
+                $('.dropdown-menu', this).stop(true, true).fadeIn("fast");
+                $(this).toggleClass('open');
+                $('b', this).toggleClass("caret caret-up");
+            },
+            function () {
+                $('.dropdown-menu', this).stop(true, true).fadeOut("fast");
+                $(this).toggleClass('open');
+                $('b', this).toggleClass("caret caret-up");
+            }
+        );
+    });
+
+</script></div>
+<!-- Banner -->
+
+<!-- ngIf: $root.institutionObject --><top-banner banner-info="{'showText': true, 'title': 'Sign In or Register'}" ng-if="$root.institutionObject" role="complementary" class="ng-scope ng-isolate-scope"><!-- ngIf: showText --><div id="banner" class="top-banner-wrapper ng-scope" ng-if="showText">
+    <h1 class="top-banner-title ng-binding" ng-bind-html="title">Sign In or Register</h1>
+    <!-- ngIf: subTitle -->
+</div><!-- end ngIf: showText --></top-banner><!-- end ngIf: $root.institutionObject -->
+
+<!-- Banner End-->
+
+<!-- ngIf: $root.isSessionExpire -->
+
+<!-- ngIf: user.showSuccessMsg -->
+
+<div class="container ng-scope" role="main">
+
+    <div ng-show="user.isForbearanceDate" aria-hidden="true" class="ng-hide">
+        <div class="tag-line col-lg-10 col-md-10 col-sm-10 col-xs-11 col-centered disaster-alert-no-pB">
+            <div class="disaster-alert">
+                <p><b>To those individuals located in a federally declared disaster area,</b><br>We know there are challenges ahead that may affect your ability to make your Federal Perkins student loan payments. A <b>forbearance</b> can help, by temporarily postponing your loan payments <b>for up to 90 days.</b></p>
+                <p>If your loan is in repayment and you are unable to make payments due to the federal disaster, you may be eligible. <b>To find out more information, please contact our Customer Service Team via the Live Chat or call us at 888.549.3274.</b></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tag-line col-lg-5 col-md-6 col-sm-8 col-xs-11 col-centered">
+        <!-- ngIf: !$root.isCustom --><p ng-if="!$root.isCustom" class="ng-scope">Sign in or create a profile to view all of your ECSI accounts together.</p><!-- end ngIf: !$root.isCustom -->
+    </div>
+
+    <div class="col-lg-2 col-md-1"></div>
+    <div class="col-lg-8 col-md-10 col-sm-12 middle">
+        <div class="row middle-container">
+            <div class="col-md-6 col-sm-6 middle-elements no-padding-left signin-form">
+                <form name="signInForm" class="ng-pristine ng-invalid ng-invalid-required ng-invalid-recaptcha">
+                    <fieldset style="border:0px solid #ffffff;" aria-labelledby="studentSignIn">
+						<legend class="visuallyhidden">Sign In To an existing profile</legend>
+					    
+                        <div class="row middle-controls">
+                            <h2 class="middle-heading" id="studentSignIn">Sign In</h2>
+                            <h3 style="text-align:center;">To an existing profile</h3>
+                        </div>
+                        <div class="form-group">
+                            <span class="visuallyhidden" id="fauxSignInUserName">Sign In Username</span>
+                            <label class="wrap-label ng-isolate-scope" for="signInUserName" watch-input-focus="" style="display:none;">Username</label>
+                            <input id="signInUserName" class="form-control wrap-input ng-pristine ng-untouched ng-invalid ng-invalid-required" ng-model="user.signInUserName" name="userName" required="" type="text" placeholder="Username" autofocus="" aria-labelledby="fauxSignInUserName" tabindex="0" aria-required="true" aria-invalid="true">
+                            <div class="mT10 text-right"><a class="blue-link" ui-sref="access.forgotUsername" href="#/access/forgotUsername">Forgot Username?</a></div>
+                            <span class="error ng-hide" ng-show="signInForm.userName.$dirty &amp;&amp; signInForm.userName.$error.required" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                The user name is required.
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <span class="visuallyhidden" id="fauxSignInPassword">Sign In Password</span>
+                            <label class="wrap-label ng-isolate-scope" for="signInPassword" watch-input-focus="" style="display:none;">Password</label>
+                            <input id="signInPassword" class="form-control wrap-input ng-pristine ng-untouched ng-invalid ng-invalid-required" ng-model="user.signInPassword" name="password" required="" type="password" autocomplete="off" placeholder="Password" aria-labelledby="fauxSignInPassword" tabindex="0" aria-required="true" aria-invalid="true">
+                            <div class="mT10 text-right"><a class="blue-link" ui-sref="access.forgotPassword" href="#/access/forgotPassword/0">Forgot Password?</a></div>
+                            <span class="error ng-hide" ng-show="signInForm.password.$dirty &amp;&amp; signInForm.password.$error.required" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                The password is required.
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <span class="error ng-binding ng-hide" ng-show="authError" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <!-- ngIf: user.loginCaptcha.showRecaptcha --><div ng-if="user.loginCaptcha.showRecaptcha" on-create="user.loginCaptcha.setWidgetId(widgetId)" on-success="user.loginCaptcha.setResponse(response)" on-expire="user.loginCaptcha.expiration()" ng-init="user.loginCaptcha.response=null" vc-recaptcha="" key="user.loginCaptcha.publicKey" title="Captcha" aria-label="Captcha" role="button" class="ng-scope ng-isolate-scope"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" width="304" height="78" role="presentation" name="a-h0y9cx9dht8c" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LfexgoUAAAAAFY3d6UB27gv1Dq0vqI33z0kgQdz&amp;co=aHR0cHM6Ly9oZWFydGxhbmQuZWNzaS5uZXQ6NDQz&amp;hl=en&amp;v=-PgDGgfmUF0ySmnjMTJjzqak&amp;size=normal&amp;anchor-ms=20000&amp;execute-ms=15000&amp;cb=ny6uimtxmhuz"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div></div><!-- end ngIf: user.loginCaptcha.showRecaptcha -->
+                        </div>
+                        <div class="form-group ng-hide" ng-show="user.loginCaptcha.errorMsg" aria-hidden="true">
+                            <p class="red" role="alert" aria-live="assertive" tabindex="0">
+                                Invalid Captcha.
+                            </p>
+                        </div>
+                    </fieldset>
+                </form>
+                <a class="button button-secondary middle-button" title="Cancel" href="index.html">Cancel</a>
+                <button id="signInFormSubmit" class="button button-primary middle-button ng-hide" title="Continue" ng-show="!signInForm.$invalid" ng-disabled="signInForm.$invalid" ng-click="user.signIn(user.signInUserName,user.signInPassword)" tabindex="0" aria-hidden="true" aria-disabled="true" disabled="disabled">Continue</button>
+            </div>
+
+            <div class="col-md-6 col-sm-6 m-separator separator middle-elements no-padding-right signin-form">
+                <form name="registerForm" autocomplete="off" id="registerForm" class="ng-pristine ng-invalid ng-invalid-required ng-valid-minlength ng-valid-maxlength ng-valid-pattern ng-valid-validator ng-invalid-recaptcha">
+                    <fieldset style="border:0px solid #ffffff;" aria-labelledby="studentSignUp">
+						<legend class="visuallyhidden">Student Registeration and create a new profile</legend>
+                        <div class="row middle-controls">
+                            <h2 class="middle-heading" id="studentSignUp">Register</h2>
+                            <h3 style="text-align:center;">And create a new profile</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="visuallyhidden" id="fauxRegisterUn">Register Username</span>
+                            <label class="wrap-label ng-isolate-scope" for="inputUsername" watch-input-focus="" style="display:none;">Username</label>
+                            <input name="userName" id="inputUsername" class="form-control wrap-input ng-pristine ng-untouched ng-invalid ng-invalid-required ng-valid-minlength ng-valid-maxlength" type="text" ng-model="user.signUpUserName" ng-change="validateUserNameFormat(user.signUpUserName)" ng-minlength="6" ng-maxlength="50" hl-unique-username="" placeholder="Username" required="" aria-labelledby="fauxRegisterUn" tabindex="0" aria-required="true" aria-invalid="true">
+
+                        </div>
+                        <div class="error ng-hide" ng-show="isUserNameDigit" aria-hidden="true">
+                            <p>
+                                <span class="error" role="alert" aria-live="assertive" tabindex="0">
+                                    Username must begin with a letter.
+                                </span>
+                            </p>
+                        </div>
+                        <div class="error ng-hide" ng-show="isValidUserName" aria-hidden="true">
+                            <p>
+                                <span class="error" role="alert" aria-live="assertive" tabindex="0">
+                                    A blank space and/or special characters cannot be used in the Username.
+                                </span>
+                            </p>
+                        </div>
+                        <div class="error ng-hide" ng-show="registerForm.userName.$dirty &amp;&amp; registerForm.userName.$invalid" aria-hidden="true">
+
+                            <p>
+                                <span class="error" ng-show="registerForm.userName.$error.required" role="alert" aria-live="assertive" tabindex="0" aria-hidden="false">
+                                    Username is required.
+                                </span>
+                            </p>
+
+                            <p>
+                                <span class="error ng-hide" ng-show="registerForm.userName.$dirty &amp;&amp; (registerForm.userName.$error.minlength || registerForm.userName.$error.maxlength)" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                    Username is required to be between 6 and 50 characters in length.
+                                </span>
+                            </p>
+
+                            <p>
+                                <span class="error ng-hide" ng-show="registerForm.userName.$dirty &amp;&amp; registerForm.userName.$error.hlUniqueUserName" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                    username and/or password not valid.
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="wrap-label ng-isolate-scope" for="inputPassword" watch-input-focus="" style="display:none;">Password</label>
+                            <input name="password" ng-cut="$event.preventDefault()" ng-copy="$event.preventDefault()" ng-paste="$event.preventDefault()" id="inputPassword" class="form-control wrap-input ng-pristine ng-untouched ng-invalid ng-invalid-required ng-valid-pattern" type="password" ng-model="user.signUpPassword" ng-change="validatePassword()" ng-pattern="/^.*(?=.{12,})(?=.*[a-z])(?=.*[A-Z])(?=.*[\d\W]).*$/" ng-model-options="{allowInvalid: true}" placeholder="Password" required="" aria-labelledby="fauxRegisterPW" tabindex="0" aria-required="true" aria-invalid="true">
+                            <span class="visuallyhidden" id="fauxRegisterPW">Register Password</span>
+                        </div>
+
+                        <div class="error ng-hide" ng-show="registerForm.password.$dirty &amp;&amp; registerForm.password.$invalid" aria-hidden="true">
+                            <p>
+                                <span class="error" ng-show="registerForm.password.$error.required" role="alert" aria-live="assertive" tabindex="0" aria-hidden="false">
+                                    The password is required.
+                                </span>
+                            </p>
+
+                            <p>
+                                <span class="error ng-hide" ng-show="registerForm.password.$error.pattern &amp;&amp; !isAndSpecialCharFlag" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                    The password must be at least 12 characters long, contain 1 uppercase character and 1 digit or special character.
+                                </span>
+                            </p>
+
+                        </div>
+
+                        <span class="error ng-binding ng-hide" ng-show="isAndSpecialCharFlag" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                            
+                        </span>
+
+                        <div class="form-group">
+                            <label class="wrap-label ng-isolate-scope" for="inputConfirmPassword" watch-input-focus="" style="display:none;">Confirm Password</label>
+                            <input name="confirmPassword" id="inputConfirmPassword" class="form-control wrap-input ng-pristine ng-untouched ng-valid ng-valid-validator" type="password" ng-model="user.signUpPasswordConfirm" ui-validate=" '$value==user.signUpPassword' " ui-validate-watch=" 'user.signUpPassword' " placeholder="Confirm Password" aria-labelledby="fauxRegisterConfirmPW" tabindex="0" aria-invalid="false">
+                            <span class="visuallyhidden" id="fauxRegisterConfirmPW">Register Confirm Password</span>
+                        </div>
+
+                        <div class="error ng-hide" ng-show="registerForm.confirmPassword.$dirty &amp;&amp; registerForm.confirmPassword.$invalid" aria-hidden="true">
+                            <p>
+                                <span class="error ng-hide" ng-show="registerForm.confirmPassword.$error.validator" role="alert" aria-live="assertive" tabindex="0" aria-hidden="true">
+                                    The passwords do not match.
+                                </span>
+                            </p>
+
+                        </div>
+                        <div class="form-group">
+                            <!-- ngIf: user.loginCaptcha.showRecaptcha --><div ng-if="user.loginCaptcha.showRecaptcha" on-create="createCallback(widgetId)" on-success="checkCaptcha(response)" title="Captcha" aria-label="Captcha" role="button" vc-recaptcha="" key="user.publicKey" class="ng-scope ng-isolate-scope"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" width="304" height="78" role="presentation" name="a-bbd69ck47bs" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LfexgoUAAAAAFY3d6UB27gv1Dq0vqI33z0kgQdz&amp;co=aHR0cHM6Ly9oZWFydGxhbmQuZWNzaS5uZXQ6NDQz&amp;hl=en&amp;v=-PgDGgfmUF0ySmnjMTJjzqak&amp;size=normal&amp;anchor-ms=20000&amp;execute-ms=15000&amp;cb=rfiimr57b6v0"></iframe></div><textarea id="g-recaptcha-response-1" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div></div><!-- end ngIf: user.loginCaptcha.showRecaptcha -->
+                        </div>
+                        <div class="form-group ng-hide" ng-show="user.reCaptchaErrorMessage" aria-hidden="true">
+                            <p class="red" role="alert" aria-live="assertive" tabindex="0">
+                                Invalid Captcha.
+                            </p>
+                        </div>
+                    </fieldset>
+                </form>
+                <a class="button button-secondary middle-button" title="Cancel" href="index.html">Cancel</a>
+                <button id="registerFormSubmit" class="button button-primary middle-button ng-hide" title="Continue" ng-show="!registerForm.$invalid &amp;&amp; !isValidUserName &amp;&amp; !isUserNameDigit &amp;&amp; !isAndSpecialCharFlag" ng-disabled="registerForm.$invalid || isValidUserName || isUserNameDigit" ng-click="user.signUp(user.signUpUserName, user.signUpPassword)" tabindex="0" aria-hidden="true" aria-disabled="true" disabled="disabled">Continue</button> 
+            </div>
+        </div>
+
+    </div>
+    <div class="col-lg-2 col-md-1"></div>
+
+    <div class="extra-space">&nbsp;</div>
+</div>
+<!-- Body End -->
+
+<!-- ngInclude:  --><div ng-app="" ng-include="" src="'partials/tpl_footer.html'" class="ng-scope"><footer id="footer" ng-class="($root.isCustom) ? 'snhu-footer' : ''" ng-controller="FooterCtrl" class="ng-scope">
+    <div ng-bind-html="convertStringToHTML()" class="ng-binding"><div class="footer-copyrights container">
+	<div class="col-xs-12 footer-inner-container">
+		<p class="new-footer-design">
+			<img src="images/re-brand/ecsi-logo-white-medium.png" alt="ECSI Logo" title="ECSI Logo"><br>
+			<a href="https://www.ecsi.net/terms_of_use.html" target="_blank" title="Terms of Use">Terms of Use</a>
+			 - <a href="https://www.ecsi.net/privacy_notice.html" target="_blank" title="Privacy Statement">Privacy Statement</a>
+			 - <a href="/accessibility.html" target="_blank" title="Accessibility Statement">Accessibility Statement</a>
+			 - <a href="index.main.html#/access/sitemap" title="Site Map">Site Map</a>
+		</p>
+		<p class="new-footer-design" style="display: flex;">
+			<span style="padding-right: 4px;">©</span>
+			<span>2025 Educational Computer Systems, Inc. All rights reserved.</span>
+		</p>
+		<p>
+			Educational Computer Systems, Inc., NMLS ID 1489841, NMLS Consumer Access:
+			<a class="footer-link" href="https://nmlsconsumeraccess.org/">https://nmlsconsumeraccess.org/</a>
+		</p>
+	</div>
+</div>
+</div>  
+    <!--div ng-if="!$root.isCustom" id="behindChatBtnID" class="behindChatBtn">
+        <button class="button" role="button" title="Open Live Chat" tabindex="0" id="hiddenChatOpener" ng-class="{ focused: focus}" ng-focus="focusfn()" ng-blur="blurfn()" ng-click="chatClick()">Open Live Chat</button>
+    </div-->
+</footer>
+
+<script type="text/javascript" class="ng-scope">
+    $(function () {
+        $("#productsBar").click(function () {
+            if ($("#plusProducts").attr("style").indexOf("none") >= 0) {
+                $("#plusProducts").attr("style", "display:block");
+                $("#minusProducts").attr("style", "display:none");
+            }
+            else {
+                $("#plusProducts").attr("style", "display:none");
+                $("#minusProducts").attr("style", "display:block");
+            }
+        });
+
+        $("#helpCenterBar").click(function () {
+            if ($("#plusHelp").attr("style").indexOf("none") >= 0) {
+                $("#plusHelp").attr("style", "display:block");
+                $("#minusHelp").attr("style", "display:none");
+            }
+            else {
+                $("#plusHelp").attr("style", "display:none");
+                $("#minusHelp").attr("style", "display:block");
+            }
+        });
+    });
+</script>
+
+
+
+
+
+</div>
+<script class="ng-scope">
+    
+    $("#signInUserName, #signInPassword").keyup(function (event) {
+        if (event.keyCode == 13) {
+            
+            var signUserName = document.getElementById("signInUserName").value;
+            var signPassword = document.getElementById("signInPassword").value;
+
+            if (signUserName != null && signUserName != "" && signPassword != null && signPassword != "") {
+                $("#signInFormSubmit").click();
+            }
+        }      
+    });
+
+     $("#inputUsername,#inputPassword,#inputConfirmPassword").keyup(function (event) {
+        var _scope = angular.element("#registerForm").scope();
+        if (event.keyCode == 13) {
+
+            if (!_scope.registerForm.$invalid && !_scope.isValidUserName && !_scope.isUserNameDigit && !_scope.isAndSpecialCharFlag) {
+                $("#registerFormSubmit").click();
+            }
+        }
+    });
+    
+</script></div></div>
+        </div>
+    </div>
+    <global-loading id="loadingWidget" class="loading" style="display: block; z-index: 13000;">Loading…</global-loading>
+
+    <!--<script src="https://www.google.com/recaptcha/api.js?onload=vcRecaptchaApiLoaded&render=explicit" async defer></script>-->
+
+    <script src="script/bower_components.min.js"></script>
+    <script src="script/app/app.min.js?v=1.0.1"></script>
+	<script src="script/js.min.js"></script>
+	<script src="script/vendor.min.js"></script>
+
+    <script>
+        window._notLodash = window._; // backup to avoid Lodash conflict
+    </script>
+
+    <script>
+		var url = window.location.href;
+		var custom = getURLParameterByName("q", url);
+		var printFlow = url.indexOf("print");	
+	</script>
+
+    <script>
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, '\\$&');
+            var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
+        }
+        var cnsrpt = getParameterByName('cnsrpt');
+        if (cnsrpt)
+        {
+            sessionStorage.setItem("cnsrpt", cnsrpt);
+        }
+        sessionStorage.removeItem("externalid");
+        var externalid = getParameterByName('externalid');
+        if (externalid)
+        {
+            sessionStorage.setItem("externalid", externalid);
+        }
+    </script>
+
+    <script>
+        (function () {
+            (function () {
+                var appSecureProfile = angular.module('appSecureProfile');
+                var initInjector = angular.injector(['ng']);
+                var $http = initInjector.get('$http');
+
+                return $http.get('wa.json').then(function (response) {
+                    appSecureProfile.constant('waConfig', response.data.wa);
+                });
+            })()
+                .then(function () {
+                    angular.bootstrap(document.body, ['appSecureProfile'], { strictDi: true });
+                });
+        })();
+    </script>
+
+    <script type="text/javascript">
+
+        function getBrowserData(nav) {
+            var data = {};
+
+            var ua = data.uaString = nav.userAgent;
+            var browserMatch = ua.match(/(edge|opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*([\d\.]+)/i) || [];
+            if (browserMatch[1]) { browserMatch[1] = browserMatch[1].toLowerCase(); }
+            var operaMatch = browserMatch[1] === 'chrome';
+            if (operaMatch) { operaMatch = ua.match(/\bOPR\/([\d\.]+)/); }
+
+            if (/trident/i.test(browserMatch[1])) {
+                var msieMatch = /\brv[ :]+([\d\.]+)/g.exec(ua) || [];
+                data.name = 'msie';
+                data.version = msieMatch[1];
+            }
+            else if (operaMatch) {
+                data.name = 'opera';
+                data.version = operaMatch[1];
+            }
+            else if (browserMatch[1] === 'safari') {
+                if (ua.match(/CriOS\/([\d\.]+)/i) != null)
+                    var safariVersionMatch = ua.match(/CriOS\/([\d\.]+)/i);
+                else if (ua.match(/version\/([\d\.]+)/i) != null)
+                    var safariVersionMatch = ua.match(/version\/([\d\.]+)/i);
+                else if (ua.match(/FxiOS\/([\d\.]+)/i) != null)
+                    var safariVersionMatch = ua.match(/FxiOS\/([\d\.]+)/i);
+
+                data.name = 'safari';
+                data.version = safariVersionMatch[1];
+            }
+            else if (browserMatch[1] === 'edge') {
+                var edgeVersionMatch = ua.match(/version\/([\d\.]+)/i);
+                data.name = 'edge';
+                data.version = edgeVersionMatch[1];
+            }
+            else {
+                data.name = browserMatch[1];
+                data.version = browserMatch[2];
+            }
+
+            var versionParts = [];
+            if (data.version) {
+                var versionPartsMatch = data.version.match(/(\d+)/g) || [];
+                for (var i = 0; i < versionPartsMatch.length; i++) {
+                    versionParts.push(versionPartsMatch[i]);
+                }
+                if (versionParts.length > 0) { data.majorVersion = versionParts[0]; }
+            }
+            data.name = data.name || '(unknown browser name)';
+            data.version = {
+                full: data.version || '(unknown full browser version)',
+                parts: versionParts,
+                major: versionParts.length > 0 ? versionParts[0] : '(unknown major browser version)'
+            };
+
+            return data;
+        };
+
+        var brData = getBrowserData(window.navigator || navigator);
+        var browserVersions = (function () {
+            var json = null;
+            $.ajax({
+                'async': false,
+                'global': false,
+                'url': "config.json",
+                'dataType': "json",
+                'success': function (data) {
+                    browserVersions = data;
+                }
+            });
+            return browserVersions;
+        })()
+
+        if (brData.name == 'firefox' && parseInt(brData.version.major) < parseInt(browserVersions[0].version)) {
+
+            $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+            document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+        }
+        if (brData.name == 'chrome' && parseInt(brData.version.major) < parseInt(browserVersions[1].version)) {
+
+            $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+            document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+        }
+        if (brData.name == 'safari' && parseInt(brData.version.major) < parseInt(browserVersions[2].version)) {
+
+            $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+            document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+        }
+        if (brData.name == 'edge' && parseInt(brData.version.major) < parseInt(browserVersions[5].version)) {
+            $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+            document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+        }
+
+
+        if (brData.name == 'msie' && parseInt(brData.version.major) < parseInt(browserVersions[3].version)) {
+
+            $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+            document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+        }
+        function iOSversion() {
+            if (/iP(hone|od|ad)/.test(navigator.platform)) {
+
+                var v = (navigator.appVersion).match(/OS (\d+)_(\d+)_?(\d+)?/);
+                return [parseInt(v[1], 10), parseInt(v[2], 10), parseInt(v[3] || 0, 10)];
+            }
+        }
+
+        var ver = iOSversion();
+        if (ver) {
+            if (ver[0] < browserVersions[4].version) {
+                $('#browserUpdate').append(' <p id="h1">You are using an <strong>outdated</strong> browser. Please upgrade your browser.</p>');
+                document.write('<meta http-equiv="REFRESH" content="0; url=upgrade.html">');
+            }
+        }
+
+		//ECSI Live Chat Channel             */
+			(function (i, s, o, r, g, v, a, m) {
+			g = v ? g + '?v=' + v : g; i['BrandEmbassy'] = r;
+			i[r] = i[r] || function () { (i[r].q = i[r].q || []).push(arguments) }; i[r].l = +new Date();
+			a = s.createElement(o); m = s.getElementsByTagName(o)[0]; a.async = 1;
+			a.src = g + '?' + Math.round(Date.now() / 1000 / 3600); m.parentNode.insertBefore(a, m)
+			}) (window, document, 'script', 'brandembassy', 'https://livechat-static-de-na1.niceincontact.com/4/chat.js');
+
+			brandembassy('init', 2612, 'chat_993e645b-822c-4050-84e0-b8d5bc3b4771');			
+
+		//SHOW SEND BUTTON*/
+			brandembassy('showSendButton');
+
+		//END CHAT button color*/
+			brandembassy('setCustomCss', '[data-selector="SECONDARY_BUTTON"] div{color: white !important; background: #104685 !important}');
+
+		//Customizes the width and height of the chat window*/
+			let h = window.innerHeight;
+			let w = window.innerWidth;
+			let doc = document;
+			if (w < 525) {
+				brandembassy('setWindowWidth', '85');
+				brandembassy('setWindowHeight', '90%');
+			} else {
+				brandembassy('setWindowHeight', '75%');
+			}
+
+			screen.orientation.addEventListener("change", function(e) {
+				if (window.orientation == 90) {
+					document.querySelector('#be-frame').classList.remove('be-frame-mobile');
+						}
+			});
+
+			brandembassy('setTranslation', 'noAgentOnlineForQueue', ' ');
+			brandembassy('setTranslation', 'waitingDescription', 'One moment please…');
+			brandembassy('setTranslation', 'allAgentsForQueueAreBusy', 'Thank you for your patience.  We will be with you as soon as possible.');
+
+    </script>
+
+<!-- OneTrust Cookies Consent Notice start for heartland.ecsi.net -->
+<script type="text/javascript" src="https://cdn.cookielaw.org/consent/a9778a5b-4302-40f1-b29e-03e01872bc86-test/OtAutoBlock.js" integrity="sha384-k6w/MZGzw+i2OuijTDuDj6cSq9YqvI4Got0Xp7BKkBQJAA/hXRrFm0TN1NC+akte" crossorigin="anonymous"></script>
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="a9778a5b-4302-40f1-b29e-03e01872bc86-test" integrity="sha384-g0bXmS7BtYnzsCF7uvyzfYSMF8bFGGXZA3DFe805Sc1XN1/Jb8NrFpIL9Slf0qrF" crossorigin="anonymous"></script>
+
+<script type="text/javascript">
+function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for heartland.ecsi.net -->	
+
+<script>
+    var cookieHandler = function(e) {
+        var cookieBtn = document.getElementsByClassName('ot-floating-button__open');
+        if (cookieBtn)
+        {
+            cookieBtn[0].click(e); 
+        }
+    }
+</script>
+	
+
+<iframe sandbox="allow-scripts allow-same-origin" id="d195d1a9-b50c-47e1-a7b6-4226a10c3a97" tabindex="-1" src="https://web-modules-de-na1.niceincontact.com/storage/shared.html#d195d1a9-b50c-47e1-a7b6-4226a10c3a97" hidden=""></iframe><iframe sandbox="allow-scripts allow-same-origin" tabindex="-1" hidden=""></iframe><iframe sandbox="allow-scripts allow-same-origin" tabindex="-1" src="https://web-modules-de-na1.niceincontact.com/chat/comm.html#e95786e1-f45c-4fc8-86cd-5a51b22e2b54" hidden=""></iframe><div id="be-chat-container"><div id="be-frame" class="be-frame-minimized" style="right: 20px; bottom: 20px;"><iframe id="BrandEmbassy-iframe-8a6514499c" allowfullscreen="" aria-label="Customer Chat" title="Customer Chat" aria-live="assertive" srcdoc="&lt;!DOCTYPE html&gt;
+    &lt;html lang=&quot;en-US&quot;&gt;
+      &lt;head&gt;
+        &lt;meta charset=&quot;utf-8&quot;&gt;
+        &lt;title&gt;Customer Chat&lt;/title&gt;
+        
+        &lt;link rel=&quot;stylesheet&quot; href=&quot;https://web-modules-de-na1.niceincontact.com/chat/styles.css?v=4.2501.0&quot;&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        &lt;div id=&quot;be-app&quot;&gt;&lt;/div&gt;
+        &lt;script nonce=&quot;yqjxqd1z0p2tw1q7y2e712v1qtm&quot;&gt;window['BrandEmbassy'] = parent.window['BrandEmbassy'];
+window[window['BrandEmbassy']] = parent.window[parent.window['BrandEmbassy']];
+window['CXoneDfo'] = parent.window['CXoneDfo'];
+window[window['CXoneDfo']] = parent.window[parent.window['CXoneDfo']];
+window['cxone'] = parent.window['cxone'];
+window[parent.window['cxone']] = parent.window[parent.window['cxone']]&lt;/script&gt;
+        
+        &lt;script nonce=&quot;yqjxqd1z0p2tw1q7y2e712v1qtm&quot; data-reactroot=&quot;&quot;&gt;const alertMessages = [];
+alertMessages[0] = &quot;Please fill in the entire form before submitting.&quot;;
+alertMessages[1] = &quot;Please check the zip code. A proper zip code should be the standard 5 digit code, or the 9 digit extension&quot;;
+alertMessages[2] = &quot;Please check the ID you entered.&quot;;
+alertMessages[3] = &quot;Please type Yes or No to opt into the email survey.&quot;;
+alertMessages[4] = &quot;Please enter a valid email.&quot;;
+
+alertMessage = 0;
+
+const getUUID = () =&gt;
+    (String(1e7) + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =&gt;
+        (
+            Number(c) ^
+            (crypto.getRandomValues(new Uint8Array(1))[0] &amp; (15 &gt;&gt; (Number(c) / 4)))
+        ).toString(16)
+    );
+function disableButton() {
+    var randId = Math.floor(Math.random() * 90000) + 10000;
+    document.getElementById('btn').id = randId;
+    var btn = document.getElementById(randId);
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+}
+
+const randomID = () =&gt;
+    (Math.floor(Math.random() * 90000) + 10000);
+
+function idReset(formVal){
+    var randId = Math.floor(Math.random() * 90000) + 10000;
+    document.getElementById(formVal).id = randId;
+    return document.getElementById(randId);
+}
+
+
+function customFunctionRefund(studentID, date, zip, contactID) {
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var list = [studentID, date, zip];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+    if(validInput === 1){
+        // window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var sID = idReset('studentID-input');
+        var dte = idReset('date-input');
+        var zp = idReset('zip-input');
+        var inputGuid = &quot;&quot;;
+        inputGuid = getUUID();
+        disableButton();
+        //console.log(&quot;12345&quot;);
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + sID.value + &quot;&amp;p3=&quot; + dte.value + &quot;&amp;p4=&quot; + zp.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        //console.log(getUUID());
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+function customFunctionLoan(studentID, date, zip, contactID) {
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [studentID, date, zip];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+    }
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var sID = idReset('studentID-input');
+        var dte = idReset('date-input');
+        var zp = idReset('zip-input');
+        console.log(sID.value);
+        console.log(dte.value);
+        console.log(zp.value);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + sID.value + &quot;&amp;p3=&quot; + dte.value + &quot;&amp;p4=&quot; + zp.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(url);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Tax escalation form with survey opt in
+
+function TaxEscFormFunction(firstname,lastname,streetaddress,city,state,zip,emailaddress,schoolname,studentID,survey,contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, zip, emailaddress, schoolname, survey, studentID];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste= idReset('state-input');
+        var zp = idReset('zip-input');
+        var ea = idReset('emailaddress-input');
+        var sn = idReset('schoolname-input');
+        var sID = idReset('studentID-input');
+        var sur = idReset('survey-input');
+
+        console.log(studentID);
+        console.log(zip);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + zp.value + &quot;&amp;p3=&quot; + &quot;|&quot; + ea.value + &quot;|&quot; + sn.value + &quot;|&quot; + sID.value + &quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Auth Esc Form with survey opt in
+
+function AuthEscFormFunction(firstname, lastname, streetaddress, city, state, phonenumber, emailaddress, schoolname, survey, contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, phonenumber, emailaddress, schoolname, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+    }
+
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste = idReset('state-input');
+        var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+        var sn = idReset('schoolname-input');
+        var sur = idReset('survey-input');
+
+        console.log(fn.value);
+        console.log(ln.value);
+        console.log(sa.value);
+        console.log(cty.value);
+        console.log(ste.value);
+        console.log(pn.value);
+        console.log(ea.value);
+        console.log(sn.value);
+        console.log(sur.value);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + pn.value + &quot;&amp;p3=&quot; + &quot;|&quot; +  ea.value + &quot;|&quot; + sn.value + &quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Non Auth Esc Esc Form with survey opt in
+
+function NonAuthEscFormFunction(firstname,lastname,streetaddress,city,state,zip,phonenumber,emailaddress,schoolname,studentID,date,survey,contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, zip, phonenumber, emailaddress, schoolname, studentID, date, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste= idReset('state-input');
+        var zp = idReset('zip-input');
+        var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+        var sn = idReset('schoolname-input');
+        var sID = idReset('studentID-input');
+        var dte = idReset('date-input');
+        var sur = idReset('survey-input');
+        console.log(studentID);
+        console.log(date);
+        console.log(zip);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + zp.value + &quot;&amp;p3=&quot; + pn.value + &quot;|&quot; + ea.value + &quot;|&quot; + sn.value + &quot;|&quot; + sID.value + &quot;|&quot; + dte.value +&quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Auth Esc Form with survey opt in and no school name 
+
+function AuthEscNoSchoolFormFunction(firstname, lastname, streetaddress, city, state, phonenumber, emailaddress, survey, contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, phonenumber, emailaddress, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+    }
+
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste = idReset('state-input');
+        var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+        var sur = idReset('survey-input');
+
+        console.log(fn.value);
+        console.log(ln.value);
+        console.log(sa.value);
+        console.log(cty.value);
+        console.log(ste.value);
+        console.log(pn.value);
+        console.log(ea.value);
+        console.log(sur.value);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + pn.value + &quot;&amp;p3=&quot; + &quot;|&quot; +  ea.value + &quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Non Auth Esc Esc Form with survey opt in and no school name
+
+function NonAuthNoSchoolEscFormFunction(firstname,lastname,streetaddress,city,state,zip,phonenumber,emailaddress,studentID,date,survey,contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, zip, phonenumber, emailaddress, studentID, date, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste= idReset('state-input');
+        var zp = idReset('zip-input');
+        var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+        var sID = idReset('studentID-input');
+        var dte = idReset('date-input');
+        var sur = idReset('survey-input');
+        console.log(studentID);
+        console.log(date);
+        console.log(zip);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + zp.value + &quot;&amp;p3=&quot; + pn.value + &quot;|&quot; + ea.value + &quot;|&quot; + sID.value + &quot;|&quot; + dte.value +&quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+//Recovery escalation form with survey opt in
+
+function RecoveryEscFormFunction(firstname,lastname,streetaddress,city,state,zip,schoolname,studentID,phonenumber,emailaddress,survey,contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, zip, schoolname, studentID, phonenumber, emailaddress, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste= idReset('state-input');
+        var zp = idReset('zip-input');
+        var sn = idReset('schoolname-input');
+        var sID = idReset('studentID-input');
+	var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+	var sur = idReset('survey-input');
+
+        console.log(studentID);
+        console.log(zip);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + zp.value + &quot;&amp;p3=&quot; + &quot;|&quot; + sn.value + &quot;|&quot; + sID.value + &quot;|&quot; + pn.value + &quot;|&quot; + ea.value + &quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+//Recovery escalation form with survey opt in and no school name
+
+function RecoveryEscNoSchoolFormFunction(firstname,lastname,streetaddress,city,state,zip,studentID,phonenumber,emailaddress,survey,contactID){
+
+
+    var validInput = 1;
+    var zipCheck = 1;
+    var inputGuid = &quot;&quot;;
+    var list = [firstname, lastname, streetaddress, city, state, zip, studentID, phonenumber, emailaddress, survey];
+    for(i = 0;i &lt; list.length; i++){
+        if(list[i].length === 0){
+            validInput = 0;
+            zipCheck = 0;
+        }
+
+    }
+
+    if(zipCheck === 1){
+        if(zip.length &lt; 5 | zip.length &gt; 9){
+            validInput = 0;
+            alertMessage = 1;
+        }
+
+        if(studentID.length &lt; 4 &amp; alertMessage === 1){
+            validInput = 0;
+            alertMessage = 0;
+        }
+
+        if(!emailaddress.includes(&quot;@&quot;)){
+            validInput = 0;
+            alertMessage = 4;
+        }
+        if(survey != 'Yes' &amp;&amp; survey != 'yes' &amp;&amp; survey != 'No' &amp;&amp; survey != 'no'){
+            validInput = 0;
+            alertMessage = 3;
+        }
+
+        else if (studentID.length &lt; 4){
+            validInput = 0;
+            alertMessage = 2;
+        }
+    }
+
+
+    if(validInput == 1){
+        //window.alert(&quot;Thank you for entering your information. One moment please while I verify your account.&quot;);
+        var fn = idReset('firstname-input');
+        var ln = idReset('lastname-input');
+        var sa = idReset('streetaddress-input');
+        var cty = idReset('city-input');
+        var ste= idReset('state-input');
+        var zp = idReset('zip-input');
+        var sID = idReset('studentID-input');
+	var pn = idReset('phonenumber-input');
+        var ea = idReset('emailaddress-input');
+	var sur = idReset('survey-input');
+
+        console.log(studentID);
+        console.log(zip);
+        console.log(contactID);
+        inputGuid = getUUID();
+        console.log(inputGuid);
+        disableButton();
+        let url = &quot;https://home-c4.incontact.com/inContact/Manage/Scripts/Spawn.aspx?scriptName=FormSpawn_PROD&amp;bus_no=4592970&amp;scriptId=108153070&amp;skill_no=126300&amp;p1=&quot; + contactID + &quot;&amp;p2=&quot; + fn.value + &quot;|&quot; + ln.value + &quot;|&quot; + sa.value + &quot;|&quot; + cty.value + &quot;|&quot; + ste.value + &quot;|&quot; + zp.value + &quot;&amp;p3=&quot; + &quot;|&quot; + sID.value + &quot;|&quot; + pn.value + &quot;|&quot; + ea.value + &quot;|&quot; + sur.value + &quot;|&quot; + inputGuid + &quot;&amp;Guid=2c7cfc40-5078-4049-a9a0-1d71cfdacdac&quot;;
+        console.log(inputGuid);
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = false;
+        xhr.addEventListener(&quot;readystatechange&quot;, function() {
+            if(this.readyState === 4) {
+                console.log(this.responseText);
+            }
+        });
+        xhr.open(&quot;GET&quot;, url);
+        xhr.send();
+    } else{
+        window.alert(alertMessages[alertMessage]);
+        alertMessage = 0;
+    }}
+
+
+
+
+
+
+function enableReplyBox() {
+    const textarea = document.querySelector('[data-selector=&quot;REPLY_BOX&quot;] textarea');
+    if (textarea) {
+        textarea.removeAttribute('disabled', 'disabled');
+    }
+}
+function disableReplyBox() {
+    const textarea = document.querySelector('[data-selector=&quot;REPLY_BOX&quot;] textarea');
+    if (textarea) {
+        textarea.setAttribute('disabled', 'disabled');
+    }
+}
+
+function nodeMatchesOrContains(node, selector) {
+    return node.matches(selector) || node.querySelector(selector) !== null;
+}
+
+
+// window.addEventListener('load', function() {
+//   parent.brandembassy('onPushUpdate', ['MessageCreated'], function(data) {
+//        const messageContentAsString = JSON.stringify(data.data.message.messageContent);
+//       const isFormMessage = messageContentAsString.includes('tG1GQQVAZq');
+//        if (isFormMessage) {
+//            disableReplyBox();
+//       }
+//        if (messageContentAsString.includes('Thank you for your patience.')) {
+//           enableReplyBox();
+//        }
+
+//    });
+// });
+
+let chatHistroy = false;
+let startSession = false;
+let lockReply = false;
+let formFound = false;
+let agentJoined = false;
+
+function startMonitoringChanges (mutations) {
+    mutations.forEach(mutation =&gt; {
+        for(let node of mutation.addedNodes) {
+            // If the added node is not an HTML element then skip
+            if (!document.querySelector('[class^=UserProfile_Name_]')) {
+                agentJoined = false;
+            }
+            else if (document.querySelector('[class^=UserProfile_Name_]') &amp;&amp; document.querySelector('[class^=UserProfile_Name_]').textContent !== 'Virtual Assistant' &amp;&amp; !agentJoined) {
+                agentJoined = true;
+                lockReply = false;
+                enableReplyBox();
+            }
+            if(!(node instanceof HTMLElement)) continue;
+
+            if (nodeMatchesOrContains(node, &quot;[data-selector=AGENT_MESSAGE]&quot;) &amp;&amp; lockReply) {
+                lockReply = false;
+                formFound = false;
+                enableReplyBox();
+            }
+
+            if (nodeMatchesOrContains(node, '[class^=StartSession_StartSession_]')) {
+                document.querySelector('[class^=StartSession_StartSession_]').addEventListener('click', function (event) {
+                    chatHistroy = false;
+                    startSession = true;
+                    agentJoined = false;
+                });
+            }
+            else if((nodeMatchesOrContains(node, '[data-selector=WINDOW]') &amp;&amp; document.querySelector(&quot;[data-cy=back-to-conversations]&quot;)) || document.querySelector(&quot;[data-cy=closed-session]&quot;)) {
+                document.querySelector(&quot;[data-cy=back-to-conversations]&quot;).addEventListener('click', function (event) {
+                    chatHistroy = true;
+                    startSession = false;
+                    agentJoined = false;
+                });
+                document.querySelector(&quot;[data-cy=start-new-chat]&quot;).addEventListener('click', function (event) {
+                    startSession = true;
+                    chatHistroy = false;
+                    agentJoined = false;
+                });
+            }
+            else if (nodeMatchesOrContains(node, &quot;[data-selector=AGENT_MESSAGE]&quot;) &amp;&amp; document.querySelector('[data-selector=&quot;AGENT_MESSAGE&quot;] [data-selector=&quot;BUTTON&quot;]') &amp;&amp; !agentJoined) {
+                if (startSession) {
+                    disableActiveChatButtons();
+                } else if (chatHistroy) {
+                    disableChatHistoryButtons();
+                } else {
+                    disableActiveChatButtons();
+                }
+            }
+            else if (nodeMatchesOrContains(node, &quot;[data-cy=more-button]&quot;) &amp;&amp; document.querySelector('[data-selector=&quot;AGENT_MESSAGE&quot;] [data-selector=&quot;BUTTON&quot;]') &amp;&amp; !agentJoined) {
+                if (startSession) {
+                    disableActiveChatButtons();
+                } else if (chatHistroy) {
+                    disableChatHistoryButtons();
+                } else {
+                    disableActiveChatButtons();
+                }
+            }
+            if (document.querySelector('#be-messenger form') &amp;&amp; (document.querySelector(&quot;#firstname-input&quot;) || document.querySelector(&quot;#studentID-input&quot;)) &amp;&amp; !formFound &amp;&amp; !agentJoined) {
+                formFound = true;
+                lockReply = true;
+                disableReplyBox();
+            }
+            if (document.querySelector('[title=&quot;Click to Continue&quot;]') &amp;&amp; !document.querySelector('[title=&quot;Click to Continue&quot;]').classList.contains('preventDoubleClickListenerAdded') &amp;&amp; !agentJoined) {
+                lockReply = true;
+                disableReplyBox();
+            }
+        }
+    });
+}
+
+function disableChatHistoryButtons () {
+    setTimeout(() =&gt; {
+        document.querySelectorAll('[data-selector=&quot;AGENT_MESSAGE&quot;] [data-selector=&quot;BUTTON&quot;]').forEach(function(button) {
+            if (!button.classList.contains('preventDoubleClickListenerAdded')) {
+                button.setAttribute('disabled', true);
+                button.classList.add('preventDoubleClickListenerAdded');
+            }
+        });
+    }, &quot;300&quot;);
+}
+
+function disableActiveChatButtons () {
+    document.querySelectorAll('[data-selector=&quot;AGENT_MESSAGE&quot;] [data-selector=&quot;BUTTON&quot;]').forEach(function(button) {
+        if (!button.classList.contains('preventDoubleClickListenerAdded')) {
+            button.addEventListener( 'click', function (event) {
+                for(let btn of document.querySelectorAll('[data-selector=&quot;AGENT_MESSAGE&quot;] [data-selector=&quot;BUTTON&quot;]')) {
+                    if (!btn.classList.contains('preventDoubleClickListenerAdded')) {
+                        btn.setAttribute('disabled', true);
+                        btn.classList.add('preventDoubleClickListenerAdded');
+                    }
+                }
+                lockReply = true;
+                disableReplyBox();
+            });
+        }
+    });
+
+    if (document.querySelector('[data-cy=QUICK_REPLIES] button')) {
+        document.querySelectorAll('[data-cy=QUICK_REPLIES] button').forEach(function(button) {
+            if (!button.classList.contains('preventDoubleClickListenerAdded')) {
+                button.addEventListener( 'click', function (event) {
+                    for(let btn of document.querySelectorAll('[data-cy=QUICK_REPLIES] button')) {
+                        if (!btn.classList.contains('preventDoubleClickListenerAdded')) {
+                            btn.setAttribute('disabled', true);
+                            btn.classList.add('preventDoubleClickListenerAdded');
+                        }
+                    }
+                    lockReply = true;
+                    disableReplyBox();
+                });
+            }
+        });
+    }
+}
+
+setTimeout(() =&gt; {
+    let beMessengerWindow = document.getElementById('be-messenger');
+    let observer = new MutationObserver(startMonitoringChanges);
+    if (document.querySelector('[data-selector=WIDGET]')) {
+        document.querySelector('[data-selector=WIDGET]').addEventListener(&quot;click&quot;, function() {
+            observer.observe(beMessengerWindow, {
+                childList: true,
+                subtree: true,
+            });
+        });
+    }
+    else {
+        startSession = true;
+        agentJoined = false;
+        if (document.querySelector('[class^=UserProfile_Name_]') &amp;&amp; document.querySelector('[class^=UserProfile_Name_]').textContent !== 'Virtual Assistant' &amp;&amp; !agentJoined) {
+            agentJoined = true;
+            lockReply = false;
+            enableReplyBox();
+        }
+        observer.observe(beMessengerWindow, {
+            childList: true,
+            subtree: true,
+        });
+    }
+
+}, &quot;300&quot;);&lt;/script&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;"></iframe></div></div><script async="" defer="" src="https://www.google.com/recaptcha/api.js?onload=vcRecaptchaApiLoaded&amp;render=explicit"></script></body></html>

@@ -1,0 +1,1 @@
+rakuten_design="slide";rakuten_affiliateId="13dd5a15.243260f6.13dd5a16.c74e7103";rakuten_items="ranking";rakuten_genreId=0;rakuten_size="300x250";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";

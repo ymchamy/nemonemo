@@ -1,0 +1,1 @@
+(function(w,d){(function(){d.querySelectorAll("sign-up").forEach(pk=>{w.zaraz._al(pk,"submit",pl=>{pk.checkValidity()&&zaraz.fulfilTrigger("kAhT","YlIF")})});})();;w.zarazData.executed.push("JUtX");;w.zarazData.executed.push("Pageview");})(window,document)

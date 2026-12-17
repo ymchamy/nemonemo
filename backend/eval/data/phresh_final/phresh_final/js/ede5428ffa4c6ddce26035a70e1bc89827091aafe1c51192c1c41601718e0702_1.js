@@ -1,0 +1,1 @@
+(function(){function g(){};(function(){return g();})();})();

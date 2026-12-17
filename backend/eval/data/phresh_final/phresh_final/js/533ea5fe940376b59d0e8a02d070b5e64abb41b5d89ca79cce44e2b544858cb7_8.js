@@ -1,0 +1,1 @@
+if(getcookie('fastpostrefresh') == 1) {$('fastpostrefresh').checked=true;}

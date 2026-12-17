@@ -1,0 +1,1 @@
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments)};gtag("js", new Date());gtag("set", "developer_id.dMDhkMT", true);gtag("config", "G-1LF6KXTYBD", {"groups":"default","page_placeholder":"PLACEHOLDER_page_location"});

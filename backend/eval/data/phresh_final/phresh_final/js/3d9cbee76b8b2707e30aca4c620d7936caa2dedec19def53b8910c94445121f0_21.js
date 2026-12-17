@@ -1,0 +1,1 @@
+fbq("track",google_tag_manager["rm"]["838182"](28),{currency:google_tag_manager["rm"]["838182"](29),contents:google_tag_manager["rm"]["838182"](30),order_id:google_tag_manager["rm"]["838182"](31),value:google_tag_manager["rm"]["838182"](32)},{eventID:"event-fcaca42c-6a07-45f8-967e-6013780826e4"});

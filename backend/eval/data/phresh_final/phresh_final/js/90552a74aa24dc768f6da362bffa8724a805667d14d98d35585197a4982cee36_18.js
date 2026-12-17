@@ -1,0 +1,1 @@
+function myInit(){ StampedFn.init({ apiKey: 'pubkey-39BBx04dHXi5I2a98Thyp5lc3S25c3', sId: '5064' }); }

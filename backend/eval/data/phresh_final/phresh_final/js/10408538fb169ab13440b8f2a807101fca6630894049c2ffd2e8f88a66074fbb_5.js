@@ -1,0 +1,1 @@
+window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"NRBR-ab8ba09401fde78208c","applicationID":"986007881","transactionName":"NAYGZEJSCEQFV0VeXA1MJ0VDRwlaS2dYWVQPBkQdEGMJRBA=","queueTime":0,"applicationTime":223,"atts":"GEEREgpIGxtGVRMNSB4e","errorBeacon":"bam.nr-data.net","agent":""}

@@ -1,0 +1,1 @@
+global_enabled_ads_report = '1';facebook_tracking_way = "all"

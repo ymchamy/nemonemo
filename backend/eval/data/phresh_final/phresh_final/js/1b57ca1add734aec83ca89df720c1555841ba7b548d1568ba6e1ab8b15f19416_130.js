@@ -1,0 +1,1 @@
+self.__next_f.push([1,"c/chunks/5615-c64043fa137ca6b8.js\",\"5878\",\"static/chunks/5878-f6e06323d6670e03.js\",\"9573\",\"static/chunks/9573-9b7db48cc9c5504c.js\",\"5107\",\"static/chunks/app/(navigation)/movie-theatres/%5BmarketSlug%5D/%5BtheatreSlug%5D/page-0c93ad22c69db51f.js\"],\"default\"]\n"])

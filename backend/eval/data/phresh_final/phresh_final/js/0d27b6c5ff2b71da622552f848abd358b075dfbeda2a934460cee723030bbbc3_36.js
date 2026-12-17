@@ -1,0 +1,1 @@
+(new AdelphicUniversalPixel(107189,"https://ad.ipredictive.com/d/track/event",{p1:"false",p2:"false",p3:"false",ps:"0"})).fire();

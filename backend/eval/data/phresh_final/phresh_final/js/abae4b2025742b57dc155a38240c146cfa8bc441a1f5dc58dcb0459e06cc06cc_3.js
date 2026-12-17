@@ -1,0 +1,11 @@
+var Shopify = Shopify || {};
+Shopify.shop = "blundstone.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"CAD","rate":"1.0"};
+Shopify.country = "CA";
+Shopify.theme = {"name":"Update Navigation - Production","id":137262956738,"schema_name":"iamota Theme Foundation","schema_version":"2.0.0","theme_store_id":null,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "www.blundstone.ca/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";

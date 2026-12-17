@@ -1,0 +1,1 @@
+$(document).ready(function(){-1<window.location.href.indexOf("idfrom\x3dSEA")&&(document.cookie="performicsSEACookie\x3d1")});

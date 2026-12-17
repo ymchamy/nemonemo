@@ -1,0 +1,1 @@
+document.getElementById( "ak_js_2" ).setAttribute( "value", ( new Date() ).getTime() );

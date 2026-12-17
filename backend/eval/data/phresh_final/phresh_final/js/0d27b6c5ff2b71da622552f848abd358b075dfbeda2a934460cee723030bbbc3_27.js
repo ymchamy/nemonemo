@@ -1,0 +1,1 @@
+var d=document,s="https://a.smtrk.net/trk?t\x3ds\x26i\x3d62e9749aea692f1e6f605979\x26p\x3dt,i,x\x26s\x3d34ee74c85582cd155c566a6d334b049f\x26r\x3d"+escape(d.referrer)+"\x26u\x3d"+escape(d.URL),n=d.createElement("script"),e=d.getElementsByTagName("script")[0];n.async=!0;n.src=s;e.parentNode.insertBefore(n,e);

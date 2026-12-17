@@ -113,3 +113,10 @@ node_modules/
 /backend/worker_sandbox/run_tests.py
 /backend/worker_sandbox/train_dynamic.py
 /backend/worker_sandbox/train_with_extra.py
+
+# 성능 평가: 스크립트(run_eval.py, aggregate.py)와 데이터(data/)만 Git에 둔다
+/backend/eval/.venv/
+/backend/eval/out_*/
+/backend/eval/__pycache__/
+/backend/eval/share/
+/backend/eval/*.log

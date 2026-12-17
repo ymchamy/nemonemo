@@ -1,0 +1,1 @@
+(function(a,b,c,d){a[c]=a[c]||[];a[c].push({eventType:"init",value:d,dc:""});a=b.getElementsByTagName("script")[0];b=b.createElement("script");b.async=!0;b.src="https://tags.creativecdn.com/p0TLv8408XU7WtlrF72m.js";a.parentNode.insertBefore(b,a)})(window,document,"rtbhEvents","p0TLv8408XU7WtlrF72m");

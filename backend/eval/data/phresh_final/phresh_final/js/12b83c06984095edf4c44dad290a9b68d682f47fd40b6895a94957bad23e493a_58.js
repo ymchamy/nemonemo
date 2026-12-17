@@ -1,0 +1,1 @@
+(function(){var a=document.createElement("script");a.type="text/javascript";a.id="AVANSERjs";a.src=("https:"==document.location.protocol?"https://":"http://")+"adriano-au.avanser.com/aa.js?t\x3d"+(new Date).getTime();var b=document.getElementsByTagName("head")[0];b.parentNode.appendChild(a)})();

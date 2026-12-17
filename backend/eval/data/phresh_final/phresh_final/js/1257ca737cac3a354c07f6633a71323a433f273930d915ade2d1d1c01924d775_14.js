@@ -1,0 +1,1 @@
+var omnisend_woo_data = {"ajax_url":"https:\/\/bestread.net\/wp-admin\/admin-ajax.php","contact_id":null,"nonce":"525cfbde6a"};

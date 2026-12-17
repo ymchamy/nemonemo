@@ -1,0 +1,11 @@
+var Shopify = Shopify || {};
+Shopify.shop = "infinity-cable-products.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"USD","rate":"1.0"};
+Shopify.country = "US";
+Shopify.theme = {"name":"Live Theme","id":134255378676,"schema_name":"Wokiee","schema_version":"1.9.0","theme_store_id":null,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "infinity-cable-products.com/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";

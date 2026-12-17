@@ -1,0 +1,1 @@
+gform.initializeOnLoaded((function(){jQuery(document).on("gform_post_render",(function(o,n,e){40==n&&"undefined"!=typeof Placeholders&&Placeholders.enable()})),jQuery(document).on("gform_post_conditional_logic",(function(o,n,e,i){}))}));

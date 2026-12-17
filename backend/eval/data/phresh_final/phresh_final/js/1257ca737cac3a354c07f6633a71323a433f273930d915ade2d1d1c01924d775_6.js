@@ -1,0 +1,2 @@
+var dataLayer_content = {"pagePostType":"product","pagePostType2":"single-product","pagePostAuthor":"BEST READ","productRatingCounts":[],"productAverageRating":0,"productReviewCount":0,"productType":"simple","productIsVariable":0};
+	dataLayer.push( dataLayer_content );

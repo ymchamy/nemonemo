@@ -1,0 +1,1 @@
+var now=new Date,minutes=1440;now.setTime(now.getTime()+6E4*minutes);function getClientId(b){try{var c=ga.getAll(),d;var a=0;for(d=c.length;a<d;a+=1)if(c[a].get("trackingId")===b)return c[a].get("clientId")}catch(e){}return"false"}window.onload=function(){var b=getClientId("UA-2738872-1");document.cookie="gaClientId\x3d"+b+"; expires\x3d"+now.toUTCString()+"; path\x3d/"};

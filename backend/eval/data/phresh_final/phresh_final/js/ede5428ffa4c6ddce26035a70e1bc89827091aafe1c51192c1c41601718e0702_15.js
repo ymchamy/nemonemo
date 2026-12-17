@@ -1,0 +1,1 @@
+(function(){const n=(1+1)-2;void n})();

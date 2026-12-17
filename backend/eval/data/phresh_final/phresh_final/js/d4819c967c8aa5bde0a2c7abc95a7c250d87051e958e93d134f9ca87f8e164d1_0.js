@@ -1,0 +1,2 @@
+!function(e,n){"object"==typeof exports&&"undefined"!=typeof module?n():"function"==typeof define&&define.amd?define("bundleActionnetworkLabels",n):n()}(0,function(){"use strict";var e=document.documentElement,n=e.style,t="flexWrap"in n||"WebkitFlexWrap"in n||"msFlexWrap"in n?"supports-flex-wrap":"no-flex-wrap";e.className=e.className.replace("no-js","js "+t);var o=function(){var e=.01*window.innerHeight;n.setProperty("--vh",e+"px")};o(),window.setVHUnit=o});
+//# sourceMappingURL=bundle-header.min.js.map

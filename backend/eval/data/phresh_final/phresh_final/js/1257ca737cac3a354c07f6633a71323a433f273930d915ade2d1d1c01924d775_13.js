@@ -1,0 +1,1 @@
+var omnisend_snippet_inputs = {"brand_id":"6526d5b58530cf73f8d2e3dc"};

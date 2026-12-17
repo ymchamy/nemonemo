@@ -1,0 +1,4 @@
+var sbInventorySettings = {
+                usedIncludeCPO: 'enabled',
+            
+        }

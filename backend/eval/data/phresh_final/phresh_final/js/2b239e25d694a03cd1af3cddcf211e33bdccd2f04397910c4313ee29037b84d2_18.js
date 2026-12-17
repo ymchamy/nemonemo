@@ -1,0 +1,1 @@
+self.__next_f.push([1,"1a:I[57150,[],\"\"]\n1c:I[24431,[],\"OutletBoundary\"]\n1e:I[15278,[],\"AsyncMetadataOutlet\"]\n20:I[24431,[],\"ViewportBoundary\"]\n22:I[24431,[],\"MetadataBoundary\"]\n23:\"$Sreact.suspense\"\n"])

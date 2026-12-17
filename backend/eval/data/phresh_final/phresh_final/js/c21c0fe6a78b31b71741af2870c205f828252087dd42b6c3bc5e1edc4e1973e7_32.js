@@ -1,0 +1,1 @@
+var vars = {"ajaxurl":"https:\/\/lawyerist.com\/wp-admin\/admin-ajax.php","query_vars":"{\"page\":\"\",\"name\":\"fix-microsoft-word-formatting-instantly\"}"};

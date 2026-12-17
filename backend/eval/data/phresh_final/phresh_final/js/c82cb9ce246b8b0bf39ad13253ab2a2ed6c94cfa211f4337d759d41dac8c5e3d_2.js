@@ -1,0 +1,1 @@
+var woo_exchange_rate = {"ajax_url":"https:\/\/www.louiehinkle.shop\/wp-admin\/admin-ajax.php"};

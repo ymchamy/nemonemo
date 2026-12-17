@@ -1,0 +1,1 @@
+(rtbhEvents=window.rtbhEvents||[]).push({eventType:"listing",offerIds:google_tag_manager["rm"]["168915177"](51)});

@@ -1,0 +1,1 @@
+document.onkeyup = function(e){keyPageScroll(e, 0, 0, 'forum.php?mod=viewthread&tid=13585&amp;extra=page%3D1', 1);}

@@ -1,0 +1,1 @@
+const dhtml_v2_seed = JSON.parse( '{"nscID":null,"delay":null,"link_dhtml_display_option":null}' );

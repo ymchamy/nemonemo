@@ -1,0 +1,1 @@
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("set","linker",{domains:"shop.rcn.com shopnow.rcn.com shop.mygrande.com shop.entouch.net shop.wavebroadband.com business.wavebroadband.com".split(" ")});

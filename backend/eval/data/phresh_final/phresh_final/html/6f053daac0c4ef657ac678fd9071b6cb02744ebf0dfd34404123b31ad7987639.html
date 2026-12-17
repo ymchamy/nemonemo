@@ -1,0 +1,251 @@
+<!DOCTYPE html><html xmlns:wicket="http://wicket.sourceforge.net/" lang="de" class="standard-css target csstransforms json svg no-isios wf-opensans-n4-active wf-active"><head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta name="author" content="softgarden e-recruiting GmbH">
+     	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+		<link rel="icon" href="https://static.softgarden.de/favicon/favicon-32x32.png"><!--[if IE]><link rel="shortcut icon" href="https://static.softgarden.de/favicon/favicon.ico"><![endif]--><script nomodule="" src="/thirdparty/friendlycaptcha/0.9.7/widget.polyfilled.min.js" async="" defer=""></script><script type="module" src="/thirdparty/friendlycaptcha/0.9.7/widget.module.min.js" async="" defer=""></script><script> window.addEventListener('load', function() {
+ function createWidget() { 
+document.querySelector('.captcha-wrapper').style.display = 'block';
+const widgetElement = document.querySelector("#my-widget");
+widgetElement.style.color = "#111111";
+widgetElement.style.background = 'inherit';
+const myCustomWidget = new friendlyChallenge.WidgetInstance(widgetElement, {
+   startMode: "auto",
+   puzzleEndpoint: "https://eu-api.friendlycaptcha.eu/api/v1/puzzle,https://api.friendlycaptcha.com/api/v1/puzzle",
+   sitekey: "FCMU7SKGA03JKCHQ",
+   startedCallback: function () { document.querySelector(".frc-banner a").style.color = "#111111"},   doneCallback: function (solutionString) { setFriendlyCaptchaSolution(solutionString); window.friendlyCaptchaSolution = solutionString; },
+   language: 'de'
+})
+ }
+if ($('.input-username').val()) {createWidget();} else { $('.input-username').one('input', createWidget);} 
+}); </script><title>Login</title><meta name="description" content="career board | © softgarden">
+<meta name="robots" content="noindex, follow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Login">
+<meta name="twitter:site" content="@softgarden">
+<meta name="twitter:description" content="career board | © softgarden">
+<meta property="og:title" content="Login">
+<meta property="og:description" content="career board | © softgarden">
+<meta property="og:type" content="website">
+<script type="text/javascript" src="./wicket/resource/com.softgarden.staffit.webclient.webfrontend.pages.main.js.JavaScriptReference/modernizr-ver-BBD564F40D2D602049100DC76FE17C37.js"></script>
+<script type="text/javascript" id="sg_config">
+/*<![CDATA[*/
+var SG = SG || {};
+/*]]>*/
+</script>
+<link rel="stylesheet" type="text/css" href="//static.softgarden.de/thirdparty/fonts/css/dosis.css">
+<link rel="stylesheet" type="text/css" href="//static.softgarden.de/thirdparty/fonts/css/dosis-vietnamese_latin-ext_latin.css">
+<link rel="stylesheet" type="text/css" href="./wicket/resource/com.softgarden.staffit.webclient.webfrontend.pages.main.css.CssReference/webfrontend-v2-ver-4FD9BF3177FD5EB589175D6BE9D35CC5.css">
+<style type="text/css" id="companyCss">
+body { background:  #E8E8E8 no-repeat 0% 0%; } 
+.content-wrapper, .narrow-page, header.image-header { background-color: #FFFFFF; } 
+.sgn-teaser { background-color: #FFFFFF; } 
+.content-box { background: #EEF1F2; } 
+a, label i, label em { color: #004a7d; } 
+a:visited { color: #EC8D00; } 
+a:hover, .btn-link:hover, .btn-link:focus, .btn-link:active { color: #004A7D; } 
+body, h1, h2, h3 { color: #111111; } 
+.secondary-color, label, .control-group.error .control-label { color: #9FABB3; } 
+textarea:focus, select:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="datetime"]:focus, input[type="datetime-local"]:focus, input[type="date"]:focus, input[type="month"]:focus, input[type="time"]:focus, input[type="week"]:focus, input[type="number"]:focus, input[type="email"]:focus, input[type="url"]:focus, input[type="search"]:focus, input[type="tel"]:focus, input[type="color"]:focus, .uneditable-input:focus, .chosen-container-active .chosen-single, .chosen-container-active .chosen-choices, .chosen-container .chosen-drop { border-color: #004A7D; } 
+.btn, .btn:visited, .btn-primary, .btn-primary:visited, .upload-item { background-color: #004A7D; color: #FFFFFF; background-image: none; } 
+.btn-link, .btn-link:visited { color: #004a7d; } 
+.upload-item a, .upload-item a:visited { color: #FFFFFF; } 
+.thirdparty-btn.thirdparty-btn--cv-upload > * { color: #FFFFFF !important; } 
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: #004a7d; color: #FFFFFF; } 
+.thirdparty-btn.thirdparty-btn--cv-upload:hover > *, .thirdparty-btn.thirdparty-btn--cv-upload:active > *, .thirdparty-btn.thirdparty-btn--cv-upload:focus > * { color: #FFFFFF !important; } 
+.navbar .btn-navbar, .navbar .btn-navbar.active, .navbar .btn-navbar:active, .navbar .btn-navbar:focus, .navbar .btn-navbar:hover { background-color: #FFFFFF; background-image: none; } 
+.navbar .btn-navbar .icon-bar, .navbar .btn-navbar.active .icon-bar, .navbar .btn-navbar:active .icon-bar, .navbar .btn-navbar:focus .icon-bar, .navbar .btn-navbar:hover .icon-bar { background-color: #555555; } 
+.sg-rating__star-icn.is-active, .sg-rating__star.is-hover .sg-rating__star-icn { color: #004A7D; } 
+.navbar .navbar-inner, .navbar .dropdown-menu { background-color: #FFFFFF; } 
+.navbar .nav > li > .dropdown-menu:after { border-bottom-color: #FFFFFF; } 
+.navbar .nav > li > a, .nav-collapse .dropdown-menu a, .navbar a, .navbar a:visited { color: #555555; } 
+.navbar .nav li.dropdown > .dropdown-toggle .caret { border-color: #555555; } 
+.navbar .nav > li > a.active, .navbar .nav > li > a:focus, .navbar .nav > li > a:hover, .navbar .nav li.dropdown.open > .dropdown-toggle, .nav-collapse .dropdown-menu a:focus, .nav-collapse .dropdown-menu a:hover, .nav-collapse .nav > li > a:focus, .nav-collapse .nav > li > a:hover { background-color: #004A7D; color: #FFFFFF; } 
+.navbar .nav li.dropdown > a:focus .caret, .navbar .nav li.dropdown > a:hover .caret, .navbar .nav li.dropdown.open > .dropdown-toggle .caret { border-color: #FFFFFF; } 
+</style>
+<meta name="wicket.header.items">
+    </head>
+    <body>
+		<a href="#content" class="visually-hidden">Skip to main content</a>
+		
+		<div id="navbar" class="navbar navbar-fixed-top">
+			<div class="navbar-inner">
+				<div class="container">
+					<button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse" aria-label="main menu">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					
+					<a class="brand" href="./de/vacancies">
+						
+						<img src="https://app.softgarden.io/assets/public/media/get/179f5f0e-9655-461c-9c81-4f546787a070/1630926812788/0x45/logo_Karthaus_(2).jpg" alt="Tierklinik Karthaus">
+					</a>
+					
+					<div class="nav-public-collapse nav-collapse collapse">
+						<ul class="nav-public nav">
+					    	<li><a href="./de/vacancies" class="link-jobs external navlink">Stellenangebote</a></li><li></li><li><a href="./get-connected?l=de" class="link-getconnected external navlink">In Kontakt treten</a></li><li></li><li></li>
+						</ul>
+					</div>
+					
+					<div class="nav-personal-collapse nav-collapse collapse">
+						<ul class="nav-personal nav pull-right">
+							<li><a href="./sign-in?l=de" class="link-signin navlink active">Login</a></li><li><a href="./sign-up?l=de" class="link-register navlink">Registrierung</a></li><li></li>
+							
+							
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+
+		<div id="content" class="page-wrapper">
+			<div class="container">
+
+					
+		
+			<header class="image-header">
+				<div class="img-wrap">
+					<img src="" alt="">
+				</div>
+			</header>
+		
+
+		
+		
+
+		
+		
+	
+					<div class="body-wrapper">
+						
+		
+			<div class="signin-page">
+				<header class="content-wrapper">
+					<h1 class="section-wrapper page-title">
+						Login
+					</h1>
+				</header>
+
+				<div class="signin-container">
+					<div class="content-wrapper">
+						<div class="section-wrapper" id="id4">
+	<div class="signin-panel">
+		<form id="id1" method="post" action="./sign-in?0-1.-signInPanel-signInForm&amp;l=de"><div style="display:none"><input type="hidden" name="SECURE_FORM_TOKEN" id="SECURE_FORM_TOKEN" value="f38e4458-6391-4f1d-86c4-5929e18cbfc3"></div><div id="id1_hf_0" hidden="" class="hidden-fields"></div>
+
+			<div id="id5" hidden="" data-wicket-placeholder=""></div>
+
+			<div class=" control-group">
+	<label>Benutzername <em>*</em></label>
+	<div class="controls">
+		
+				<input aria-label="User name text" class="input-xlarge input-username" type="text" value="" name="usernameGroup:usernameGroup_body:username" id="id6">
+			
+
+		
+		
+	</div>
+</div>
+
+			<div class=" control-group">
+	<label>Passwort <em>*</em></label>
+	<div class="controls">
+		
+				<input aria-label="Password" class="input-xlarge input-password" type="password" value="" name="passwordGroup:passwordGroup_body:password" autocomplete="off">
+				<br><br><a href="./reset-password?l=de">
+				Passwort vergessen?
+			</a>
+			
+
+		
+		
+	</div>
+</div>
+
+			
+
+			<div class="captcha-group captcha-wrapper" id="id7" style="display: none;">
+		<div id="my-widget"></div>
+	</div>
+
+			<div class="submit-ct">
+				<label class="pull-right">
+					*
+					Pflichtfeld
+				</label>
+				<button class="btn btn-primary btn-large btn-signin" name="submitButton" id="id2">
+					Login
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+					</div>
+
+					<div class="social-signin-container content-wrapper">
+						<div>
+							<h2 class="section-wrapper title">
+								Melden Sie sich über ein Soziales Netzwerk an
+							</h2>
+						</div>
+						<div class="section-wrapper"><ul class="social-provider thirdparty-lst"><li class="thirdparty-lst__itm"><div class="thirdparty thirdparty--xing"><a class="thirdparty-btn thirdparty-btn--xing" href="javascript:;" title="Mit XING anmelden" onclick="javascript:window.open('https://api.softgarden.io/api/rest/oauth/frontend/authorize?response_type=code&amp;client_id=a2b671f7-15d6-46d2-b984-e3822262fe9c&amp;state=2bf63904-f46a-4a34-ac22-eb8ff2a008c6&amp;redirect_uri=https%3A%2F%2Ftierklinik-karthaus.softgarden.io%2Foauthsuccess%3Fprovider%3DXING%26l%3Dde&amp;sg_login_provider=XING', 'XINGConnect', 'width=640,height=940'); return false;"><i class="thirdparty-btn__icn icon-tp icon-tp--xing"></i><span class="thirdparty-btn__lbl">XING</span></a></div></li></ul></div>
+					</div>
+				</div>
+			</div>
+		
+	
+					</div>
+
+
+				
+		<footer id="footer">
+			<ul class="inline">
+				<li><a href="./de/imprint" target="_blank" class="sg_imprint_link">Impressum</a></li>
+				<li><a href="./de/data-security" target="_blank" class="sg_data_privacy_link">Datenschutzhinweise</a></li>
+				<li class="powered-by-taloom">
+	<span>
+		powered by 
+		<a href="https://softgarden.com" target="_blank">softgarden</a>
+		
+	</span>
+</li>
+			</ul>
+		</footer>
+	
+			</div>
+		</div>
+
+		
+
+		<div id="sg_modal" hidden="" data-wicket-placeholder=""></div>
+
+		
+		<script type="text/javascript" src="./wicket/resource/com.softgarden.staffit.webclient.webfrontend.core.WebFrontendApplication/core-ver-AED7761451998751FB6113EF9F2543B6.js"></script>
+<script type="text/javascript" id="wicket-ajax-base-url">
+/*<![CDATA[*/
+Wicket.Ajax.baseUrl="sign-in?0&amp;l=de";
+/*]]>*/
+</script>
+<script type="text/javascript" id="setFriendlyCaptchaSolution_ajax_id">
+/*<![CDATA[*/
+var setFriendlyCaptchaSolution = function (dataValue) {   try {       Wicket.Ajax.post({u:'./sign-in?0-1.0-signInPanel-signInForm-captcha&l=de', ep:{ data: dataValue}});   } catch (e) {     console.error(e)   }}
+/*]]>*/
+</script>
+<script type="text/javascript" id="frontend-font">
+/*<![CDATA[*/
+WebFont.load({custom:{families:['Open Sans']}});
+/*]]>*/
+</script>
+<script type="text/javascript">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+Wicket.Ajax.ajax({"u":"./sign-in?0-1.0-signInPanel-signInForm-submitButton&l=de","m":"POST","c":"id2","f":"id1","sc":"submitButton","e":"click","pd":true});;
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+
+    
+
+</body></html>

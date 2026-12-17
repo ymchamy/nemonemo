@@ -1,0 +1,16 @@
+var domain = "bpi.com.ph";
+    var address = "wss:\/\/webrtcpdc.bpi.com.ph:443,wss:\/\/webrtcsdc.bpi.com.ph:443";
+	var addressArray = address.split(',');
+    var callDestination = "+63288910011";
+    var caller = "\x27Sapient123";
+    var callerDN = "";
+    var videoCheckboxDefault = "FALSE";
+    var pingInteral = "10";
+    var pongTimeout = "true";
+    var timerThrottlingBestEffort = "true";
+    var keepAliveStats = "60";
+    var keepAliveDist = "FALSE";
+    var type = "";
+    var autoStart = "";
+    var displayTime = "";
+    var restoreCallDelay = "";

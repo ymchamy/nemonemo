@@ -1,0 +1,4 @@
+sample_id,url,label,url_sha256
+PT01,https://example.com/,정상,
+PT02,https://nemonemo-test-nonexistent-12345.com/,정상,
+PT03,http://127.0.0.1/,정상,

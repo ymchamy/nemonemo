@@ -1,0 +1,1 @@
+(function(){let z=2*3-6;void z})();

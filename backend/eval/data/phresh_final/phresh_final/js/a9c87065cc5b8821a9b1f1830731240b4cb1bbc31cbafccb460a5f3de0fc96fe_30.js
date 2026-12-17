@@ -1,0 +1,1 @@
+ttd_dom_ready(function(){if("function"===typeof TTDUniversalPixelApi){var a=new TTDUniversalPixelApi;a.init("0ofee5v",["wo0gwvg"],"https://insight.adsrvr.org/track/up")}});

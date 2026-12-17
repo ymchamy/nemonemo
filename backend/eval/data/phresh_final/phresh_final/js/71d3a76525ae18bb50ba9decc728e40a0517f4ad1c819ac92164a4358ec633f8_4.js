@@ -1,0 +1,1 @@
+ga(function(tracker) { dataLayer[0].gaClientId = tracker.get('clientId'); dataLayer[0].pageView = '{ page: '+ location.pathname + location.search + location.hash + ' }'; });

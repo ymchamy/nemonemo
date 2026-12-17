@@ -1,0 +1,1 @@
+(function(){try{document.location.host.match(/.everydayhealth.com|localhost|.waterfrontmedia.net|.cvsedge.com/)===null&&(document.location.href="https://www.everydayhealth.com/")}catch(a){}})();

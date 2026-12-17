@@ -1,0 +1,1 @@
+!function(t,e){t.addEventListener("beforeprint",(function(){let t=e.getElementsByTagName("img");for(let e of t)e.dataset.optSrc&&(e.src=e.dataset.optSrc,delete e.dataset.optSrc)}))}(window,document);

@@ -1,0 +1,1 @@
+AppRegistry.registerInitialState('12.1760fa2c18f37a5f77610b31',{"appVersion":"6.1.3","appIdentifier":"fontAwesomeFree","route":"/"});

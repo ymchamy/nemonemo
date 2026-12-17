@@ -1,0 +1,1 @@
+var wffnUtm = {"utc_offset":"60","site_url":"https:\/\/bestread.net","genericParamEvents":"{\"domain\":\"bestread.net\",\"user_roles\":\"guest\",\"plugin\":\"Funnel Builder\"}","cookieKeys":["flt","timezone","is_mobile","browser","fbclid","gclid","referrer","fl_url","utm_source","utm_medium","utm_campaign","utm_term","utm_content"]};

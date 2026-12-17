@@ -1,0 +1,1 @@
+import { jarallax} from "jarallax";

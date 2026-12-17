@@ -1,0 +1,1 @@
+if(-1!==navigator.userAgent.indexOf("GreenSnap")){var elements=document.querySelectorAll(".PremiumSupport_buttonArea__ZBwmR");elements.forEach(function(a){a.style.display="none"})};

@@ -1,0 +1,1 @@
+var params=new URLSearchParams(window.location.search);if(params.has("refcode")){var refcode=params.get("refcode"),source=params.get("source"),action_url=document.getElementsByName("signup")[0].action;document.getElementsByName("signup")[0].action+="/?source\x3d"+source+"\x26subsource\x3d"+refcode};

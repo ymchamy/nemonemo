@@ -1,0 +1,1 @@
+zoomstatus = parseInt(1);var imagemaxwidth = '845';var aimgcount = new Array();

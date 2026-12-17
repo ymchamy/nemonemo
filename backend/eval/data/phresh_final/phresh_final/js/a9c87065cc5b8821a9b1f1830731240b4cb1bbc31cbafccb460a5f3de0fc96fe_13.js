@@ -1,0 +1,1 @@
+window.addEventListener("message",function(a){a.origin==="https://calculators.everydayhealth.com"&&a.data==="REQUEST_URL"&&a.source.postMessage({type:"PARENT_URL",url:window.location.href},a.origin)});

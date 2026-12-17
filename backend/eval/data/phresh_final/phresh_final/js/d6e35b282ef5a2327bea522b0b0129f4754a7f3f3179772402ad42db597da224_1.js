@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var emlv_customscript = {"responsive":"1","nav_menu":"both"};;;var params = {"clearLogRestUrl":"https:\/\/qdromasters.com\/wp-json\/nf-file-uploads\/debug-log\/delete-all","clearLogButtonId":"file_uploads_clear_debug_logger","downloadLogRestUrl":"https:\/\/qdromasters.com\/wp-json\/nf-file-uploads\/debug-log\/get-all","downloadLogButtonId":"file_uploads_download_debug_logger"};
+/* ]]> */

@@ -1,0 +1,1 @@
+window.ga = window.ga || function () { /* do nothing */ }

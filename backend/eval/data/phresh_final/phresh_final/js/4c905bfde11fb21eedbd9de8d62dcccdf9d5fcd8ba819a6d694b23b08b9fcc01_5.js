@@ -1,0 +1,1 @@
+var initApp = document.querySelector('#initApp');

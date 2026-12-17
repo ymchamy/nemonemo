@@ -1,0 +1,1 @@
+function handleEvent(a){var b=["https://static.carfax.com"];b.includes(a.origin)&&"asc_cta_interaction"===a.data.event&&(a=a.data,dataLayer.push(a))}window.addEventListener("message",handleEvent,!1);

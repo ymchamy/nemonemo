@@ -1,0 +1,1 @@
+loadCSS('//fonts.googleapis.com/css?family=Montserrat:500,600,700,800,italic,regular|');

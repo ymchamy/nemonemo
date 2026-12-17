@@ -1,0 +1,951 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>受信トレイ｜SNS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta property="og:image" content="http://sns-pair.net/img/images/social.png">
+<meta property="og:site_name" content="SNS">
+<meta property="fb:page_id" content="">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link type="text/css" rel="stylesheet" href="/img/css/style.css?20130827">
+<link type="text/css" rel="stylesheet" href="/img/css/reset.css">
+<link rel="shortcut icon" href="/img/images/favicon.ico">
+<script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.PLtFj_-5DjQ.O/m=plusone/rt=j/sv=1/d=1/ed=1/rs=AHpOoo-J85zQk73PCqZPyWTydWEIq3_4KA/cb=gapi.loaded_0?le=scs" async=""></script><script src="/img/js/jquery.js" type="text/javascript"></script>
+<!--[if IE]><script src="http://css3-mediaqueries-js.googlecode.com/svn/trunk/css3-mediaqueries.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+<script type="text/javascript" src="/img/js/jquery.addplaceholder.js"></script>
+<script src="/img/js/chromeinput.js" type="text/javascript"></script>
+<script src="/img/js/jquery.lazyload.js" type="text/javascript"></script>
+<script type="text/javascript"> //$(function(){$("img").lazyload({placeholder:"/img/images/spacer.gif", effect:"fadeIn", failurelimit:"50"});});</script>
+<script type="text/javascript" src="https://apis.google.com/js/plusone.js" gapi_processed="true">{lang: 'ja'}</script>
+<link type="text/css" rel="stylesheet" href="/img/css/icon-font.css">
+<link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
+<script type="text/javascript">
+<!--
+$(function(){
+	$("#selectAll").click(function(){
+		$('.delCheck').attr('checked', this.checked);
+	});
+});
+
+function check(){
+	if(window.confirm('選択項目を削除します。')){ // 確認ダイアログを表示
+		return true;
+	}
+	else{ // 「キャンセル」時の処理
+		return false; // 送信を中止
+	}
+}
+
+-->
+</script>
+</head>
+<body>
+<noscript>
+<div style="border:1px solid red; padding:20px; margin:10px auto; color:red; width:940px; background:#ffd4d4;">
+<p><b>JavaScriptについて</b><br> 
+<span style="font-size:13px;">ご利用のブラウザはJavaScriptが無効に設定されています。お手数ですが、ブラウザのJavaScriptを有効にして再度アクセスして下さい。</span>
+</p>
+<br>
+<p>
+<b>推奨ブラウザについて</b> <br>
+<span style="font-size:13px;">Internet Explorer最新版、Firefox最新版、GooglgeChrome最新版、Safari最新版をご利用下さい。<br>
+それ以外のブラウザはサポート対象外となります。	</span>
+</p>
+</div>
+</noscript>
+
+<header>
+	<hgroup>
+				<h1><a href="/home">SNS</a></h1>
+				<h2>SNSは新しいソーシャルコミュニティサイトです。<br>
+ネット上のコミュニティを利用した新しいマッチングが可能です。</h2>
+		<ul class="headerMenu">
+			<li><a href="/pages/help"><span class="icons icn_18">■</span>ヘルプ</a></li>
+						<li><a href="/logout"><span class="icons icn_20">■</span>ログアウト</a></li>
+					</ul>
+	</hgroup>
+	<nav id="globalmenu">
+		<ul>
+			<li><a href="/home">マイページ</a></li>
+						<li><a href="/mailbox">メール</a></li>
+									<li><a href="/footprint?type=target">足あと</a></li>
+									<li><a href="/profile/search/">プロフィール検索</a></li>
+																		<li><a href="/sitemail">お問い合わせ履歴</a>
+					</li></ul>
+	</nav>
+</header>
+<!--[if lt IE 8]>
+<div id="updateBrowser">
+<div id="icoWarning">危険</div>
+<div id="textWarning">
+<strong>WARNING!!</strong><br />
+<p>
+アナタは惰弱姓の多い、危険な旧バージョンのブラウザを使用しています。<br />
+古いブラウザは処理速度も遅く、セキュリティも弱く大変危険です。<br />
+快適で安全な最新ブラウザを右から選んでダウンロードして下さい。<br />
+SNSでは<a href="http://www.google.co.jp/chrome/" target="_blank"><em>Google Chrome</em></a>を使用するのを推奨します。
+</p>
+</div>
+<ul>
+	<li class="ie"><a href="http://windows.microsoft.com/ja-JP/internet-explorer/downloads/ie" target="_blank" title="最新版Internet Explorer">最新版Internet Explorer</a></li>
+	<li class="gc"><a href="http://www.google.co.jp/chrome/" target="_blank" title="最新版Google Chrome">最新版Google Chrome</a></li>
+	<li class="ff"><a href="http://mozilla.jp/firefox/" target="_blank" title="最新版Firefox">最新版Firefox</a></li>
+	<li class="sf"><a href="http://www.apple.com/jp/safari/" target="_blank" title="最新版Safari">最新版Safari</a></li>
+</ul>
+<div class="clear"></div>
+</div>
+<![endif]--><div id="main">
+	<div id="mailbox">
+				<nav id="tab">
+			<ul>
+				<li class="selected"><a href="/mailbox/inbox/">受信トレイ</a></li>
+								<li><a href="/mailbox/sent/">送信トレイ</a></li>
+							</ul>
+		</nav>
+				<div class="filter">
+							絞り込み：<a class="selected" href="/mailbox/">全て表示</a>|<a href="/mailbox?filter=unread">未読のみ</a>
+					</div>
+				<div class="select">
+			<label><input type="checkbox" id="selectAll">　全て選択</label>
+		</div>
+		
+				<form action="/mailbox/inbox/delete" method="post">
+		<table class="mailList" width="100%">
+															<tbody><tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368879954">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 23:32<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368879954">▽送受信10pt▽★切替時刻★明日の朝8時！利用状...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368879954">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368877921">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=711180&amp;via=inbox">
+					<img src="/photo/125408.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=360992973876caf8a93d3ab8c31652cb" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 23:31<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=711180">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368877921">※最終連絡※後悔したくないのであれば必ずご確認下さ...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=711180&amp;via=inbox">【S】INFO</a>　
+						<span class="info">未設定 30代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368877921">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368861859">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 22:31<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368861859">▽送受信10pt▽★最終1通★最後となります。【2...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368861859">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368852525">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 22:18<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368852525">残りの確認を済ませてしまえば、始まる初月分「10,...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368852525">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368850589">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 22:09<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368850589">◆完全無料◆葉山海です！僕が用意した「￥62,00...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368850589">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368833099">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 21:42<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368833099">▽送受信10pt▽「3,000,000pt」の使い...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368833099">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368831832">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 21:39<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368831832">『定額救済制度』の利用に伴う必要確認が終わる事で、...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368831832">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368827494">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 21:32<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368827494">◆完全無料◆まさか「￥62,000,000-」の受...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368827494">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368813416">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 21:01<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368813416">お時間が限られておりますので、救済金(毎月1000...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368813416">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368812927">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:56<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368812927">▽送受信10pt▽この時間からでも十分「3,000...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368812927">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368812401">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:54<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368812401">‐完全無料‐「￥62,000,000-」を受け取り...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368812401">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368809539">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=711180&amp;via=inbox">
+					<img src="/photo/125408.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=360992973876caf8a93d3ab8c31652cb" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:50<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=711180">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368809539">【朗報】「ペア送受信10ptチケット」に当選されま...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=711180&amp;via=inbox">【S】INFO</a>　
+						<span class="info">未設定 30代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368809539">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368795906">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:23<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368795906">時間を掛けても何も変わりませんよ？迅速な行動で初回...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368795906">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368792958">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:15<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368792958">●完全無料●まさか僕に遠慮されているのでしょうか？...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368792958">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368789840">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 20:12<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368789840">▽送受信10pt▽【2025年09月20日】の送付...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368789840">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368781979">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:46<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368781979">毎月1000万円×12回(1年間)＝救済金であなた...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368781979">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368777627">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:38<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368777627">●完全無料●お金に困っているからこそ…「￥62,0...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368777627">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368775051">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=711180&amp;via=inbox">
+					<img src="/photo/125408.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=360992973876caf8a93d3ab8c31652cb" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:31<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=711180">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368775051">【朗報】おめでとう御座います！ゲスト様に素敵なプレ...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=711180&amp;via=inbox">【S】INFO</a>　
+						<span class="info">未設定 30代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368775051">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368771139">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:28<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368771139">▽送受信10pt▽今の生活を変えたい…そう願われた...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368771139">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368762935">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:09<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368762935">早速ですが…初月分の「10,000,000円」を支...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368762935">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368758484">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 19:00<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368758484">『完全無料』寄付金である「￥62,000,000-...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368758484">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368756534">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 18:42<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368756534">▽送受信10pt▽ゲストさん？どうされたのですか？...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368756534">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368752341">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 18:29<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368752341">「￥10,000,000-」×12ヶ月の受給に必要...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368752341">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368747957">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 18:22<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368747957">●完全無料●僕からのメールは届いていますか？お返事...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368747957">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368742053">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:52<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368742053">▽送受信10pt▽全てはゲストさんの為…私も公正管...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368742053">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368741161">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:52<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368741161">自宅付近のコンビニATMで構いません！初月分として...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368741161">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368740765">
+				</td>
+				<td class="mailStat">
+									<span title="既読" class="icons icn_02">■</span><strong class="r2">既読</strong>
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=91683500660&amp;via=inbox">
+					<img src="/photo/112148.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=97020c164e935bc7c73ba03ce8cfffe4" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:44<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=91683500660">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368740765">◆完全無料◆お金に悩まされる日々を終わりにしたいか...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=91683500660&amp;via=inbox">葉山 海</a>　
+						<span class="info">未設定 40代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368740765">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368734852">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=711180&amp;via=inbox">
+					<img src="/photo/125408.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=360992973876caf8a93d3ab8c31652cb" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:31<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=711180">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368734852">見て得をしますか？見ずに損をしますか？
+</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=711180&amp;via=inbox">【S】INFO</a>　
+						<span class="info">未設定 30代後半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368734852">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368728517">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=32182228840&amp;via=inbox">
+					<img src="/photo/126794.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=185a6807b01658bd7819811a9d5ea9b9" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:14<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=32182228840">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368728517">『定額救済制度』のご利用は取消し？違いますよね？ご...</a>
+										</h3>
+					<p class="profile">
+											<span class="male">♂</span>
+											<a href="/profile?id=32182228840&amp;via=inbox">湊 龍之介</a>　
+						<span class="info">未設定 50代以上</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368728517">メールを見る</a>
+				</td>
+			</tr>
+											<tr style="background:#FFFFFF;">
+				<td class="check">
+					<input class="delCheck" type="checkbox" name="recv_id[]" value="2368726415">
+				</td>
+				<td class="mailStat">
+									<span title="未読" class="icons icn_01">■</span><strong class="r0">未読</strong> 
+								</td>
+				<td class="profImg">
+									<a href="/profile?id=1760145233&amp;via=inbox">
+					<img src="/photo/70304.jpg?type=profile&amp;size=50&amp;form=s&amp;signature=4aa0b8830d9c0a65240ffff48907a808" width="50" height="50"></a>
+								</td>
+				<td>
+					<p class="date">受信日時：2025/09/20 17:12<br>
+					プロフィール送信
+										<br><a href="/mailbox/history?from=1760145233">受信メール一覧</a>
+					</p>
+					<h3><a href="/mailbox/inbox/read?id=2368726415">▽送受信10pt▽朝からずっと【2025年09月2...</a>
+										</h3>
+					<p class="profile">
+											<span class="female">♀</span>
+											<a href="/profile?id=1760145233&amp;via=inbox">朝倉  ふみこ</a>　
+						<span class="info">未設定 40代前半</span>
+					</p>
+					<a class="readMail" href="/mailbox/inbox/read?id=2368726415">メールを見る</a>
+				</td>
+			</tr>
+						</tbody></table>
+				<div id="pagenation">
+			<span>&lt;&lt;</span>
+<span>1</span>
+<a href="/mailbox?&amp;page=2">2</a>
+<a href="/mailbox?&amp;page=3">3</a>
+<a href="/mailbox?&amp;page=4">4</a>
+<a href="/mailbox?&amp;page=5">5</a>
+<a href="/mailbox?&amp;page=2" rel="next">&gt;&gt;</a>		</div>
+		<input class="button" type="submit" value="選択したメールを削除する">
+		</form>
+	</div>
+
+	<div id="rightContents">
+	
+<div class="point">
+	<h2>ゲストさんのポイント</h2>
+		<section class="pointStat">
+		<p class="currentPoint"><strong>0</strong>ポイント</p>
+				<p class="limit">有効期限：2026/03/21</p>
+						<a class="getPoint" href="/buy/">購入する</a>
+		<a class="pointGuide" href="/pages/price">⇒ 料金案内</a>
+	</section>
+</div>
+
+	
+
+
+	</div>
+</div>
+
+<footer>
+	<div>
+		<nav>
+			<ul>
+				<li><a href="/home">マイページ</a></li>
+				<li><a href="/pages/price">料金案内</a></li>
+				<li><a href="/pages/verify/">年齢認証について</a></li>
+				<li><a href="/buy">ポイント購入</a></li>
+				<li><a href="/pages/help">ヘルプ</a></li>
+				<li><a href="/pages/company">運営会社</a></li>
+				<li><a href="/contact/">お問い合わせ</a></li>
+			</ul>
+			<ul>
+				<li><a href="/pages/term">利用規約</a></li>
+				<li><a href="/pages/privacy">プライバシーポリシー</a></li>
+				<li><a href="/pages/settlement">資金決済法に関する表示</a></li>
+				<li><a href="/pages/transactions">特定商取引法に関する表示</a></li>
+			</ul>
+		</nav>
+		<p class="copy">Copyright&nbsp;©&nbsp;SNS&nbsp;Allright&nbsp;Reserved.</p>
+    </div>
+</footer>
+
+</body></html>

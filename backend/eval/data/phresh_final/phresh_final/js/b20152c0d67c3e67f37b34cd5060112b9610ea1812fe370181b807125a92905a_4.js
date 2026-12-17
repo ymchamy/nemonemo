@@ -1,0 +1,1 @@
+let selectedBackgroundImage = focusHtml.getAttribute('data-focus-bg'); setBackgroundImageSrc(selectedBackgroundImage);

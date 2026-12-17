@@ -1,0 +1,1 @@
+window.dataLayer=window.dataLayer||[];document.addEventListener("ph:gdpr:OptanonWrapperUpdated",function onEvt(a){window.__phOptanonPushed||(window.__phOptanonPushed=!0,dataLayer.push({event:"ph:gdpr:OptanonWrapperUpdated",detail:a&&a.detail||{}}),document.removeEventListener("ph:gdpr:OptanonWrapperUpdated",onEvt))});

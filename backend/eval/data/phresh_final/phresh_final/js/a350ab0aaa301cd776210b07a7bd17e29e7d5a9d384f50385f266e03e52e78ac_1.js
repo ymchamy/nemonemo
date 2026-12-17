@@ -1,0 +1,1 @@
+DarkModeSwitch.applyTheme();

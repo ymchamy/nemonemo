@@ -1,0 +1,1 @@
+window.autoplay = true;

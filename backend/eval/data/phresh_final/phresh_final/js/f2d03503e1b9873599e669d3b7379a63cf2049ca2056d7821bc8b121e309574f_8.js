@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var gforms_recaptcha_recaptcha_strings = {"nonce":"0fd41acfe4","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https:\/\/careersourcebfv.com\/wp-content\/plugins\/gravityforms\/images\/spinner.svg","connection_type":"classic","disable_badge":"1","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6Le2ZKkqAAAAABIEkLZcdJDBkEmkz3Jd4pAl_HoJ"};
+/* ]]> */

@@ -1,0 +1,3 @@
+/* <![CDATA[ */
+var yith_woocompare = {"ajaxurl":"\/?wc-ajax=%%endpoint%%","actionadd":"yith-woocompare-add-product","actionremove":"yith-woocompare-remove-product","actionview":"yith-woocompare-view-table","actionreload":"yith-woocompare-reload-product","add_nonce":"bf491306e0","remove_nonce":"e98da59a09","reload_nonce":"69eee977db","added_label":"Aggiunto","table_title":"Comparazione Prodotto","auto_open":"yes","loader":"https:\/\/www.torrefazionesalento.com\/wp-content\/plugins\/yith-woocommerce-compare\/assets\/images\/loader.gif","button_text":"Compara","cookie_name":"yith_woocompare_list","close_label":"Chiudi"};
+/* ]]> */

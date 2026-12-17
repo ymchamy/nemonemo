@@ -1,0 +1,1 @@
+(function(){let n=0**2;void n})();

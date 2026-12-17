@@ -1,0 +1,1 @@
+piAId="1071322";piCId="155077";piHostname="info.tiphaus.com";(function(){var a=document.createElement("script");a.type="text/javascript";a.src=("https:"==document.location.protocol?"https://":"http://")+piHostname+"/pd.js";var b=document.getElementsByTagName("script")[0];b.parentNode.insertBefore(a,b)})();

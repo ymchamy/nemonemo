@@ -1,0 +1,2 @@
+var _tvq=window._tvq=window._tvq||[];
+(function(){var c="https:"==document.location.protocol?"https://collector-20462.tvsquared.com/":"http://collector-20462.tvsquared.com/";_tvq.push(["setSiteId","TV-7290543672-1"]);_tvq.push(["setTrackerUrl",c+"tv2track.php"]);_tvq.push([function(){this.deleteCustomVariable(5,"page")}]);_tvq.push(["trackPageView"]);var a=document,b=a.createElement("script");a=a.getElementsByTagName("script")[0];b.type="text/javascript";b.defer=!0;b.async=!0;b.src=c+"tv2track.js";a.parentNode.insertBefore(b,a)})();

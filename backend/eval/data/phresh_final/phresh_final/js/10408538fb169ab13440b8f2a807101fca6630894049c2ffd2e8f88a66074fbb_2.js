@@ -1,0 +1,1 @@
+const LIVE_FEED = {"ajaxUrl":"https:\/\/iowacapitaldispatch.com\/livefeed-socials\/","nonce":"ae7eb63aef"}

@@ -1,0 +1,1 @@
+(function(d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)){ return; }js = d.createElement(s); js.id = id;js.async = true;js.src="//alive5.com/js/a5app.js";js.setAttribute("data-widget_code_id", "a02b73c5-4beb-47f5-b5d6-15513305ede6");fjs.parentNode.insertBefore(js, fjs);}(document, "script", "a5widget"));

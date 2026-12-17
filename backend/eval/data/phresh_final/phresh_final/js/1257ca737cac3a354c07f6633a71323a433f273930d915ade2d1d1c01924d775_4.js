@@ -1,0 +1,1 @@
+var wpm = {"ajax_url":"https:\/\/bestread.net\/wp-admin\/admin-ajax.php","root":"https:\/\/bestread.net\/wp-json\/","nonce_wp_rest":"024b34394a","nonce_ajax":"f998bac29e"};

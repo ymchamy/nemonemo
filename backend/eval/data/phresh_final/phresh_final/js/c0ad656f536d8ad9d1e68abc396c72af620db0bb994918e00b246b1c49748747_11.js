@@ -1,0 +1,1 @@
+freestar.config.enabled_slots.push({ placementName: "pro-football-reference_300x250_BTF-1-1", slotId: "pro-football-reference_300x250_BTF-1-1" });

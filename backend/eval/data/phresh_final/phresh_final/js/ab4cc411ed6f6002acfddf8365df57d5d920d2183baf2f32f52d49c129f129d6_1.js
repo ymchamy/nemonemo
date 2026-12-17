@@ -1,0 +1,1 @@
+window.gMobileEnabled = 0;

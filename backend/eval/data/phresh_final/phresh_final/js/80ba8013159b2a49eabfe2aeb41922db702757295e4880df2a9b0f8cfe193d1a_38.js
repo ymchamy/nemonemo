@@ -1,0 +1,1 @@
+var config={apiKey:"AIzaSyBz9ZBmBJXqap7yxg520W6kXD1mscpwdJI",authDomain:"zakzak-coins.firebaseapp.com",databaseURL:"https://zakzak-coins.firebaseio.com",projectId:"zakzak-coins",storageBucket:"zakzak-coins.appspot.com",messagingSenderId:"32000039877"};firebase.initializeApp(config);

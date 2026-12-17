@@ -1,0 +1,1 @@
+AppRegistry.registerBootstrapData('12.535d931118f5376b5ee2c687','12.535d931118f5376b5ee2c687','AGNOSTIC_RENDERER');

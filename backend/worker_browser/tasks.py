@@ -1,4 +1,6 @@
 """browser 큐 작업: 수집 + URL 모델 + JS 정적 모델 + 동적 분석 호출."""
+import time
+
 from common.celery_app import app  # noqa: F401  (celery -A tasks 가 app을 찾음)
 from common.netguard import url_is_public
 
@@ -37,12 +39,22 @@ def deep_scan(self, url):
     if not url_is_public(url):
         return {"scan_id": scan_id, "url": url, "error": "blocked_non_public_url"}
 
+    timing = {}
+    t = time.perf_counter()
     result = {"scan_id": scan_id, "url": url, "url_model": score_url(url)}
+    timing["url_ms"] = round((time.perf_counter() - t) * 1000, 1)
 
+    t = time.perf_counter()
     col = collect(url, scan_id)
+    timing["collect_ms"] = round((time.perf_counter() - t) * 1000, 1)
     result["collect"] = {k: v for k, v in col.items() if k != "js_dir"}
 
+    t = time.perf_counter()
     result["static_js"] = score_js_dir(col["js_dir"]) if col.get("js_dir") else None
+    timing["static_ms"] = round((time.perf_counter() - t) * 1000, 1)
     result["cloaking"] = None
+    t = time.perf_counter()
     result["dynamic_js"] = run_dynamic(scan_id) if col.get("js_files") else {"status": "no_js"}
+    timing["dynamic_ms"] = round((time.perf_counter() - t) * 1000, 1)
+    result["timing"] = timing
     return result

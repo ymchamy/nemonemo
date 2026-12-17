@@ -1,0 +1,1 @@
+for(var latestFeedTitles=document.querySelectorAll("span.latest-feed-item__title"),i=0;i<latestFeedTitles.length;i++)latestFeedTitles[i].style.hyphens="unset",latestFeedTitles[i].style.wordBreak="unset";

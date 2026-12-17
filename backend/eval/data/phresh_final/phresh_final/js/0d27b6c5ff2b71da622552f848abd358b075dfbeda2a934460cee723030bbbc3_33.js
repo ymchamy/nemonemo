@@ -1,0 +1,2 @@
+(function(a,e,g,h,k,b,l,c,d){a[b]={};a[b].uid="b9b79cb2-bc87-453c-88d9-c3055adcc6b7";a[b].m="getReferrerInfo identify integrationsReady on ready track".split(" ");a[b].queue=[];a[b].f=function(m){return function(){var f=Array.prototype.slice.call(arguments);f.unshift(m);a[b].queue.push(f);return a[b].queue}};for(c=0;c<a[b].m.length;c++)d=a[b].m[c],a[b][d]=a[b].f(d);c=e.createElement(h);c.src=k+"/us-"+a[b].uid+".js";c.async=l;e.getElementsByTagName(g)[0].appendChild(c)})(window,document,"head","script",
+"https://ambassador-snippet.astound.com","mbsy",!0);

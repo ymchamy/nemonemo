@@ -1,0 +1,1 @@
+var dpsp_ajax_send_save_this_email = {"ajax_url":"https:\/\/lawyerist.com\/wp-admin\/admin-ajax.php","dpsp_token":"4d4a9e5821"};

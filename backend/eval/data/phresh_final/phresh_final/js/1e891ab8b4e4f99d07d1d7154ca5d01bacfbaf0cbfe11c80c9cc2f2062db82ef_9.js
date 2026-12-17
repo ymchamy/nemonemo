@@ -1,0 +1,1 @@
+window.criteo_q=window.criteo_q||[];window.criteo_q.push({event:"setAccount",account:google_tag_manager["rm"]["168915177"](45)},{event:"setEmail",email:google_tag_manager["rm"]["168915177"](46),hash_method:"sha256"},{event:"setSiteType",type:google_tag_manager["rm"]["168915177"](47)},{event:"viewList",item:google_tag_manager["rm"]["168915177"](49)});

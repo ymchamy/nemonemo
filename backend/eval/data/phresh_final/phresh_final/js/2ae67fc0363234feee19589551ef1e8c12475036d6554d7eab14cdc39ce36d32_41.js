@@ -1,0 +1,1 @@
+jQuery("body.page-vehicle-results-page").on("vrp-ready", function(e){ DealerInspireInventory.ready = true; });

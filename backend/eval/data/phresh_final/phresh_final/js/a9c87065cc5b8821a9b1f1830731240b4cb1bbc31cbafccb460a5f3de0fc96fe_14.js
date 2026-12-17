@@ -1,0 +1,1 @@
+(function(){var a=String(Math.floor(1E16*Math.random()));(new Image).src="https://pubads.g.doubleclick.net/activity;xsp\x3d5186486;ord\x3d"+a+"?"})();

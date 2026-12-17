@@ -1,0 +1,1 @@
+AppRegistry.registerApp({applicationId:'select-lst|0.0.2',htmlElementId:'svid12_535d931118f5376b5ee2c687',route:'/',portletId:'12.535d931118f5376b5ee2c687',locale:'sv',defaultLocale:'en',webAppId:'select-lst',webAppVersion:'0.0.2',webAppAopId:'360.24b6403c1927095bd29a8a7',webAppImportTime:'1730997905404',requiredLibs:{"react":"17.0.2"}});

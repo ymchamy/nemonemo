@@ -1,0 +1,1 @@
+window._tfa=window._tfa||[];window._tfa.push({notify:"event",name:"page_view",id:1883459});!function(a,b,d,c){document.getElementById(c)||(a.async=1,a.src=d,a.id=c,b.parentNode.insertBefore(a,b))}(document.createElement("script"),document.getElementsByTagName("script")[0],"//cdn.taboola.com/libtrc/unip/1883459/tfa.js","tb_tfa_script");

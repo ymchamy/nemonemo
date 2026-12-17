@@ -1,0 +1,1 @@
+const wplmiNodeList=document.querySelectorAll('time.entry-date');for(let i=0;i<wplmiNodeList.length;i++){wplmiNodeList[i].outerHTML=document.querySelector('.wplmi-frontend-template').innerHTML;}

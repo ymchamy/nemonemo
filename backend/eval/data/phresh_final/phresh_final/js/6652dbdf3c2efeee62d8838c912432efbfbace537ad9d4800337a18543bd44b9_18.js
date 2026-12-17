@@ -1,0 +1,1 @@
+window.authenticationPopup = {"autocomplete":"off","customerRegisterUrl":"https:\/\/www.fabricsandpapers.com\/customer\/account\/create\/","customerForgotPasswordUrl":"https:\/\/www.fabricsandpapers.com\/customer\/account\/forgotpassword\/","baseUrl":"https:\/\/www.fabricsandpapers.com\/","customerLoginUrl":"https:\/\/www.fabricsandpapers.com\/customer\/ajax\/login\/"}

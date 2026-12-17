@@ -1,0 +1,3 @@
+var _iub = _iub || [];
+_iub.csConfiguration = {"askConsentAtCookiePolicyUpdate":true,"countryDetection":true,"enableLgpd":true,"enableUspr":true,"floatingPreferencesButtonDisplay":"bottom-left","lgpdAppliesGlobally":false,"perPurposeConsent":true,"preferenceCookie":{"expireAfter":183},"rebuildIframe":false,"reloadOnConsent":true,"siteId":2967204,"whitelabel":false,"cookiePolicyId":23055386,"banner":{"acceptButtonDisplay":true,"closeButtonDisplay":false,"customizeButtonDisplay":true,"explicitWithdrawal":true,"listPurposes":true,"position":"float-top-center","rejectButtonDisplay":true,"showPurposesToggles":true}};
+_iub.csLangConfiguration = {"it":{"cookiePolicyId":23055386}};

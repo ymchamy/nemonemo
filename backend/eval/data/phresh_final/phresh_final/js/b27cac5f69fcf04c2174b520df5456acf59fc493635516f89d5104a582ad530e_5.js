@@ -1,0 +1,1 @@
+var lgxcarousel = {"owl_navigationTextL":"https:\/\/www.futurefilmfestival.it\/wp-content\/plugins\/lgx-owl-carousel\/public\/assets\/img\/arrow-left.png","owl_navigationTextR":"https:\/\/www.futurefilmfestival.it\/wp-content\/plugins\/lgx-owl-carousel\/public\/assets\/img\/arrow-right.png"};

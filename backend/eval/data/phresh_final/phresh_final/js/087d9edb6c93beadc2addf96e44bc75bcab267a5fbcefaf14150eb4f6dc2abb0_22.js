@@ -1,0 +1,1 @@
+window.WishlistKingAppLoaderURL = "https://cdn.shopify.com/extensions/63140fee-89b1-4cba-a81e-2c06103a4948/swish-formerly-wishlist-king-213/assets/app-loader.js";

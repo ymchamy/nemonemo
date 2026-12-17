@@ -1,0 +1,1 @@
+var bellows_data = {"config":{"main":{"folding":"multiple","current":"off","slide_speed":400}},"v":"1.4.4"};

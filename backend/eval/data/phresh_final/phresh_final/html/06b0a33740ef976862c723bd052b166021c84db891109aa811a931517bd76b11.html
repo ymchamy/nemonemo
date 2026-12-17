@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="de"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmelden - Kleinanzeigen</title>
+    
+    <!-- Фавиконки для разных устройств и браузеров -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    
+    <style>
+        /* Подключение шрифта Nunito Sans */
+        @font-face {
+            font-family: 'Nunito Sans';
+            src: url('fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* Базовые стили для страницы */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f7f7f7;
+            color: #152233;
+            line-height: 1.5;
+        }
+        
+        /* Шапка */
+        .header {
+            background-color: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo img {
+            height: 32px;
+        }
+        
+        /* Основной контейнер */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Контейнер формы логина */
+        .login-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #152233;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+        
+        /* Форма */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            color: #152233;
+            font-weight: 500;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input[type="email"] {
+            padding: 14px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            height: 48px;
+            transition: all 0.3s;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+        
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .password-container input[type="password"],
+        .password-container input[type="text"] {
+            padding: 14px 12px;
+            padding-right: 40px; /* Место для иконки */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            height: 48px;
+            transition: all 0.3s;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+        
+        input[type="email"]:focus,
+        .password-container input[type="password"]:focus,
+        .password-container input[type="text"]:focus {
+            border-color: #b5e941;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(181, 233, 65, 0.25);
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        
+        .toggle-password:hover {
+            opacity: 1;
+        }
+        
+        .eye-icon {
+            width: 22px;
+            height: 22px;
+            stroke: #555;
+            stroke-width: 2px;
+        }
+        
+        .forgot-password {
+            margin-top: 8px;
+            text-align: left;
+        }
+        
+        .forgot-password a {
+            color: #666;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+            color: #609f28;
+        }
+        
+        /* Кнопки */
+        .form-actions {
+            margin-top: 24px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px 12px;
+            background-color: #b5e941;
+            color: #1d4b00;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            box-shadow: 0 2px 4px rgba(181, 233, 65, 0.3);
+        }
+        
+        .login-btn:hover {
+            background-color: #d3f28d;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #609f28;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Сообщение об ошибке */
+        .error-message {
+            background-color: #f9f9d6;
+            border-radius: 8px;
+            padding: 16px;
+            color: #152233;
+            margin-bottom: 24px;
+            border: 1px solid #f5f5c0;
+        }
+        
+        .error-message p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .register-now {
+            margin-top: 16px;
+        }
+        
+        .register-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: transparent;
+            border: 1px solid #b5e941;
+            color: #152233;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .register-btn:hover {
+            background-color: #f5f5c0;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 16px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="images/logo.png" alt="Kleinanzeigen">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="login-container">
+            <h1>Willkommen bei Kleinanzeigen</h1>
+            <p class="subtitle">
+                Logge dich ein, um gebrauchte Schätze zu finden und zu verkaufen.
+            </p>
+            
+            <form method="post" action="" class="login-form">
+                <div class="form-group">
+                    <label for="email">E-Mail <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Passwort</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" required="">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">
+                            <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Passwort vergessen?</a>
+                    </div>
+                </div>
+                
+                                
+                <div class="form-actions">
+                    <button type="submit" class="login-btn">Einloggen →</button>
+                </div>
+                
+                <div class="register-link">
+                    <p>Noch nicht registriert? <a href="https://www-kleinanzeigen.de.kana-wein.de/m-benutzer-anmeldung/">Erstelle ein Konto</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+    // Функция для переключения видимости пароля
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const toggleButton = document.querySelector('.toggle-password');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleButton.innerHTML = `
+                <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+            `;
+        } else {
+            passwordInput.type = 'password';
+            toggleButton.innerHTML = `
+                <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            `;
+        }
+    }
+    
+    // Если показывается ошибка, через 5 секунд перенаправляем на оригинальный сайт
+        </script>
+
+
+</body></html>

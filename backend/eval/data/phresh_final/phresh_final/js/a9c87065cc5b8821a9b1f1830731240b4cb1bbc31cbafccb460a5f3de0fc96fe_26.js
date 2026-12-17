@@ -1,0 +1,1 @@
+var width=window.innerWidth;if(width<577)for(var ctaButtons=document.querySelectorAll(".eh-large-promo__content-block a.eh-large-promo__button"),i=0;i<ctaButtons.length;i++)ctaButtons[i].style.fontSize="12px";

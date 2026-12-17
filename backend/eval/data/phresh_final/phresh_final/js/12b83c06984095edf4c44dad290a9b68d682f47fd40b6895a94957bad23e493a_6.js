@@ -1,0 +1,2 @@
+window.addToCartData =
+            {"url":"https:\/\/www.highgrovebathrooms.com.au\/fbe\/pixel\/tracker\/","eventName":"facebook_businessextension_ssapi_add_to_cart","fbAgentVersion":"adobe_commerce-0.0.0-1.3.2-dev","fbPixelId":"1125514931301343","source":"adobe_commerce","pluginVersion":"1.3.2-dev","track":"track","event":"AddToCart"}

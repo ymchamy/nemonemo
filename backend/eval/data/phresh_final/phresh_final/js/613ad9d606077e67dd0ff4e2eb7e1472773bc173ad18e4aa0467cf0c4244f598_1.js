@@ -1,0 +1,1 @@
+(function(d, src){if(!src)return;var js=d.createElement('script');js.src=src;js.defer=true;d.head.appendChild(js);})(document,window.kbConfig?window.kbConfig.DYNATRACE_URI:'');

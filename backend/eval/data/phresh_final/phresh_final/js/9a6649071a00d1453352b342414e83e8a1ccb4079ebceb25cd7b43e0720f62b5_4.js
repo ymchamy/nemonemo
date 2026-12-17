@@ -1,0 +1,1 @@
+window._notLodash = window._; // backup to avoid Lodash conflict

@@ -1,0 +1,1 @@
+$(document).ready(function() {$('div.leftcol').theiaStickySidebar({additionalMarginTop: 65});});

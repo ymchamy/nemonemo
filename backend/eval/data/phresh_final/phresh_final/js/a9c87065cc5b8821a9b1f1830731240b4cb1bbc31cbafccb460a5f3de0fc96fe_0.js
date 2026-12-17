@@ -1,0 +1,1 @@
+(function(docElement){docElement.className=docElement.className.replace(/\bno-js\b/,'')+' js';})(document.documentElement);

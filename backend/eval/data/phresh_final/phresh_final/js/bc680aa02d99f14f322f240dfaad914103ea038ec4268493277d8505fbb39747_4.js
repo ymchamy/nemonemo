@@ -1,0 +1,1 @@
+freestar.config.enabled_slots.push({ placementName: "officeholidays_right_rail_1", slotId: "officeholidays_right_rail_1" });

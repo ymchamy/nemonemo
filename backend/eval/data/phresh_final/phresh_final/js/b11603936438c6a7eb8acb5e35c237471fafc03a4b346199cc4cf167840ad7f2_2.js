@@ -1,0 +1,11 @@
+var Shopify = Shopify || {};
+Shopify.shop = "fatshackvintage.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"AUD","rate":"1.0"};
+Shopify.country = "AU";
+Shopify.theme = {"name":"fsv\/dist\/main V 0.0.3","id":137054912771,"schema_name":"10SQ Starter","schema_version":"0.0.1","theme_store_id":null,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "www.fatshackvintage.com.au/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";

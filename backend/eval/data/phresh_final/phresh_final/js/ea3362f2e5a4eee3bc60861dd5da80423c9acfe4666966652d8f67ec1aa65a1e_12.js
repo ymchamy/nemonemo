@@ -1,0 +1,1 @@
+window.WPCOM_sharing_counts = {"https:\/\/mediachomp.com\/we-knew-them\/":63244};
