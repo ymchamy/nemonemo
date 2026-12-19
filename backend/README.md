@@ -18,16 +18,18 @@ Android 서비스는 선택적 `android` Compose profile로 실행하며 기존 
 | 컨테이너 | 네트워크 | 역할 |
 | --- | --- | --- |
 | redis | public + internal | Celery 작업 큐, 결과 저장 |
-| flask | public | 1차 검사, 2차 작업 등록, 결과 조회 (:5000) |
+| mysql | db(인터넷 차단) | 검사 결과 저장 (`url_reputation`, URL당 1행) |
+| flask | public + db | 1차 검사, 2차 작업 등록, 결과 조회 (:5000) |
 | worker-browser | public | Playwright JS 수집, URL 모델, JS 정적 모델 |
-| worker-sandbox | internal(인터넷 차단) | 동적 분석 자리 (현재 더미) |
+| worker-sandbox | internal(인터넷 차단) | JS 동적 분석 (방문 페이지 HTML + 폼 입력, `dynamic_rf_form44.pkl`) |
 
 ## 실행 (Windows, Docker Desktop)
 ```powershell
 copy .env.example .env      # 비밀번호 수정
 copy server.env.example server.env   # 외부 API 키 입력 (flask 전용)
+copy db.env.example db.env           # MySQL 계정 (mysql, flask 전용)
 docker compose up -d --build
-docker compose ps           # 4개 모두 running 확인
+docker compose ps           # redis, mysql, flask, worker-browser, worker-sandbox 모두 running 확인
 docker compose logs -f worker-browser
 ```
 
@@ -55,7 +57,11 @@ docker compose exec worker-sandbox python -c "import socket;socket.create_connec
 Python 3.11과 `worker_browser/requirements-url-model.lock.txt`의 버전을 사용합니다.
 모델·코드·의존성 변경 후에는 `docker compose up -d --build worker-browser flask`로 반영하세요.
 - `url_model.pkl` : URL 문자열 모델 (없으면 `model_missing`, 불일치·로드 실패는 검사 불가)
-- `js_static.bin`, `js_static.json` : JS 정적 모델 (없으면 `model_missing`)
+- `js_static.bin`(약 800MB), `js_static.json` : JS 정적 모델 (없으면 `model_missing`)
+- `dynamic_rf_form44.pkl` : JS 동적 모델, 피처 44개, 임계값 0.832 (없으면 `model_missing`)
+
+`url_model.pkl` 외의 모델 파일은 Git에 없으므로 직접 받아 `models/`에 넣고
+`docker compose restart worker-browser worker-sandbox`로 반영합니다.
 
 교체해야 할 자리 표시 코드
 - `worker_browser/static_model/js_features.py` → 학습에 쓴 AST 토큰화 코드
@@ -64,16 +70,18 @@ Python 3.11과 `worker_browser/requirements-url-model.lock.txt`의 버전을 사
 URL 직접 입력과 QR 이미지에서 추출한 URL은 모두 `POST /api/scan`으로 전송됩니다.
 1차 검사는 외부 API 3개의 결과만 응답하며 모델 작업을 자동 등록하지 않습니다. DB 조회는 추후 연결 예정입니다.
 일부 외부 API만 성공하면 `PARTIAL`, 전체 실패는 HTTP 502입니다.
-앱은 1차 결과를 먼저 표시하고, 사용자가 "추가 검사"를 눌렀을 때만 `POST /api/scan/url-model`을 호출합니다.
-이 요청은 `browser.url_scan`을 등록하며, 앱은 반환된 `scan_id`로 `GET /api/scan/<scan_id>`를 조회합니다.
-모델은 URL의 71개 특징만 추출하고 브라우저 방문이나 JS 수집은 하지 않습니다.
+앱은 1차 결과를 먼저 표시하고, 사용자가 "추가 검사"를 눌렀을 때만 추가 검사를 시작합니다.
+추가 검사 버튼 하나로 `POST /api/scan/deep`(URL 문자열 모델·페이지 방문·JS 정적·동적)과
+`POST /api/scan/cloaking`(Android 클로킹)을 동시에 등록하고, 각 `scan_id`로 `GET /api/scan/<scan_id>`를 조회합니다.
+deep은 최대 200초, 클로킹은 최대 46분 기다립니다. `/api/scan/url-model`(URL 모델만)은 서버에 남아 있지만 앱은 쓰지 않습니다.
+결과는 끝나는 순서대로 표시합니다. 클로킹 검사는 오래 걸리므로 진행 중에도 URL 입력은 열려 있고, URL을 바꾸면 조회를 취소합니다.
+URL 문자열 모델은 URL의 71개 특징만 추출하고 브라우저 방문이나 JS 수집은 하지 않습니다.
 추가 결과의 `url_model`에 있는 `score`, `phishing`, `threshold`로 점수(백분율)·피싱 의심/미탐지·50% 기준을 표시합니다.
 모델은 동결된 HGB31/0.5를 그대로 사용하며 판정은 반올림 전 확률 기준입니다.
-모델 누락·오류·45초 대기 시간 초과는 확인 불가로 표시하고 기존 1차 결과는 유지합니다.
+모델 누락·오류·대기 시간 초과는 확인 불가로 표시하고 기존 1차 결과는 유지합니다.
 외부 API가 전부 실패해도 유효한 URL의 응답을 받았다면 추가 검사를 실행할 수 있습니다.
 URL이나 QR 이미지를 바꾸면 이전 결과와 추가 검사 버튼을 초기화합니다.
 
-페이지 수집까지 수행하는 기존 `/api/scan/deep`은 별도 경로로 유지합니다.
 서버 재빌드에는 `.env`와 외부 API 키가 담긴 `server.env`가 필요합니다.
 
 검증 명령:
@@ -95,6 +103,27 @@ adb shell am start -n com.example.myapplication/.MainActivity
 ```
 개발 서버 주소는 에뮬레이터의 `http://10.0.2.2:5000`입니다.
 Android 37에서 로컬 네트워크 권한을 요청하면 허용한 뒤 1차 검사를 다시 누르세요.
+
+## 성능 평가 (`eval/`)
+문자열·JS 정적·JS 동적 모델과 OR 결합의 성능을 측정합니다. 서비스 코드와 모델을 그대로 쓰는
+worker-browser 일회성 컨테이너에서 실행하므로, 위 모델 파일과 `.env`가 있고 redis·worker-browser·worker-sandbox가 떠 있어야 합니다.
+- 스냅샷: `eval/data/phresh_final/phresh_final/` (PhreshPhish 200개, 저장된 HTML·JS, 접속 없음)
+- 라이브: `eval/data/test_dataset_200_20261123.csv` (실제 사이트 200개 방문)
+
+```powershell
+# backend/에서. 먼저 --limit 3으로 확인한 뒤 전체 실행. 끊기면 같은 명령으로 이어서 실행됩니다.
+docker compose run --rm --no-deps -e PYTHONPATH=/app -v ./eval:/eval worker-browser python /eval/run_eval.py run --mode snapshot
+docker compose run --rm --no-deps -e PYTHONPATH=/app -v ./eval:/eval worker-browser python /eval/run_eval.py run --mode live
+
+# 집계 (eval/에서, matplotlib 필요) → exp1_metrics.csv 등 CSV와 그래프
+python aggregate.py --in-dir out_snapshot
+python aggregate.py --in-dir out_live
+```
+- 결과는 `eval/out_snapshot/`, `eval/out_live/`(Git 제외). 1회 실행에 스냅샷 약 30분, 라이브 약 1시간.
+- 판정: `1`/`0`, 분석할 JS가 없거나 서비스가 점수에서 제외한 JS(300KB 초과, 외부 공용 스크립트)뿐이면 `N/A`, 접속 실패는 `ERROR`. 지표는 N/A·ERROR를 빼고 계산합니다.
+- 라이브는 사라진 사이트가 늘수록 ERROR(`dns_fail`)가 많아지므로 실행 날짜를 함께 기록하세요.
+- 평가 중 DNS가 잠깐 실패하면 `common/netguard.py`의 `host_is_public` 캐시 때문에 워커를 재시작할 때까지 같은 호스트가 계속 차단됩니다.
+  정상 사이트가 `blocked`로 몰려 나오면 `docker compose restart worker-browser` 후 해당 샘플을 다시 돌리세요.
 
 ## 폰(안드로이드 앱)에서 접속할 때
 기본값은 내 PC에서만 접속 가능(`FLASK_BIND=127.0.0.1`). 폰 테스트할 때만 `.env`에서

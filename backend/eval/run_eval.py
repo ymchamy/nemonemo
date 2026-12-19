@@ -91,18 +91,26 @@ HEAD_CHARS = 300
 
 def static_recheck(js_dir, static=None):
     """score_js_dir와 같은 방식으로 파일을 읽어(중복 제거) 크기 범위 안 파일 수를 센다.
-    no_scorable_js를 '전부 크기 제외'(N/A)와 '파싱 실패 포함'(ERROR)으로 나누는 데 쓴다."""
+    no_scorable_js를 '전부 제외'(N/A)와 '파싱 실패 포함'(ERROR)으로 나누는 데 쓴다.
+    score_js_dir는 크기 범위를 보기 전에 _skip_reason(300KB 초과, 외부 공용 스크립트, 데이터 전용)으로
+    먼저 거르므로 같은 순서로 세야 한다. 거른 파일은 service_skipped로 따로 센다."""
+    from static_model import _skip_reason
     from static_model.js_features import MAX_BYTES, MIN_BYTES
 
     js_dir = Path(js_dir)
     if not js_dir.is_dir():
         return {"available": False}
     seen, small, large, in_range = set(), 0, 0, 0
+    service_skipped = Counter()
     files = sorted(js_dir.glob("*.js"))
     for f in files:
         try:
             code = f.read_text(encoding="utf-8", errors="ignore")
         except OSError:
+            continue
+        reason = _skip_reason(code)
+        if reason:
+            service_skipped[reason] += 1
             continue
         b = code.encode("utf-8", "ignore")
         h = hashlib.sha256(b).hexdigest()
@@ -128,6 +136,7 @@ def static_recheck(js_dir, static=None):
         top_info.append(info)
     return {"available": True, "files": len(files), "unique": len(seen),
             "too_small": small, "too_large": large, "in_range": in_range,
+            "service_skipped": dict(service_skipped),
             "min_bytes": MIN_BYTES, "max_bytes": MAX_BYTES, "top_scripts": top_info}
 
 
@@ -320,8 +329,9 @@ def judge_static(static, recheck, exception=None):
             return "", "ERROR", "recheck_unavailable"
         if recheck.get("in_range", 0) > 0:
             return "", "ERROR", f"parse_fail(in_range={recheck['in_range']})"
+        skipped = sum((recheck.get("service_skipped") or {}).values())
         return "", "N/A", (f"no_scorable_js(too_small={recheck.get('too_small')},"
-                           f"too_large={recheck.get('too_large')})")
+                           f"too_large={recheck.get('too_large')},service_skipped={skipped})")
     return "", "ERROR", str(status or "invalid_result")
 
 
@@ -376,7 +386,9 @@ def to_row(rec):
         else:
             col = deep.get("collect") or {}
             row["final_url"] = col.get("final_url") or ""
-            if col.get("error"):
+            # 수집 에러(예: load 이벤트 타임아웃)여도 JS를 모았으면 서비스는 정적·동적 결과로 판정한다
+            # (deep_malicious). JS가 하나도 없을 때만 수집 실패로 본다.
+            if col.get("error") and not col.get("js_files"):
                 st = dy = ("", "ERROR", f"collect:{col['error']}")
             elif not col.get("js_files"):
                 st = dy = ("", "N/A", "no_js")
